@@ -233,11 +233,14 @@ section { padding: clamp(40px, 7vw, 80px) clamp(16px, 5vw, 48px); }
 }
 .tier-title { text-align: left; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tier-badge {
-  font-size: 9px;
+  font-size: 13px;
+  line-height: 1;
   background: var(--pink);
   color: var(--bg);
-  padding: 6px 8px;
+  padding: 9px 11px;
+  letter-spacing: 1px;
   box-shadow: 3px 3px 0 #000;
+  white-space: nowrap;
 }
 .tier-badge.alt { background: var(--purple); }
 .tier-badge.fantasy { background: var(--green); }
