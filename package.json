@@ -1,0 +1,12 @@
+{
+  "name": "romdev-website",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "sitemill build",
+    "start": "sitemill serve",
+    "dev": "sitemill serve & node --watch-path=pages --watch-path=partials --watch-path=static --watch-path=config.js -e 'require(\"sitemill\").build(require(\"./config\"))'"
+  },
+  "dependencies": {
+    "sitemill": "^0.4.1"
+  }
+}

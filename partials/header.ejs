@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= pageConfig.description || config.description %>">
+  <title><%= pageConfig.title %> | <%= config.title %></title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="<%= pageConfig.title %> | <%= config.title %>">
+  <meta property="og:description" content="<%= pageConfig.description || config.description %>">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230b0b1f'/><rect x='3' y='3' width='10' height='10' fill='%23ff5277'/><rect x='5' y='5' width='6' height='6' fill='%2342e5c9'/></svg>">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-cursor">&gt;</span><span class="brand-name">romdev</span><span class="blink">_</span>
+    </a>
+    <nav class="site-nav">
+      <a href="/">Home</a>
+      <a href="/systems.html">Systems</a>
+      <a href="/features.html">Features</a>
+      <a href="<%= config.github %>" target="_blank" rel="noopener">GitHub&nbsp;&#8599;</a>
+    </nav>
+  </header>
+
+  <main>

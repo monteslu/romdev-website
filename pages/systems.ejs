@@ -1,0 +1,106 @@
+<%#
+{
+  "title": "Systems",
+  "description": "18 systems supported by romdev — from Atari 2600 and NES to Game Boy Advance, the 3D consoles (N64/PS1/Dreamcast), and PICO-8. Pick your platform."
+}
+%>
+<%- include(partials + 'header.ejs', { config, pageConfig }) %>
+
+<section class="page-head">
+  <p class="hero-kicker">&#9654; SELECT&nbsp;YOUR&nbsp;PLATFORM</p>
+  <h1 class="page-title">18 systems, one server</h1>
+  <p class="page-lead">Every console below builds, runs, and inspects through the exact same tools. Difficulty is the honest "how hard to <em>build</em> a game" rating from an agent that actually shipped across the lineup.</p>
+</section>
+
+<section class="tier">
+  <h2 class="tier-title"><span class="tier-badge">8-BIT &amp; 16-BIT</span> The classics</h2>
+  <div class="grid">
+    <% [
+      ['Game Boy','1989','C / SM83','easy','The recommended start. Simple hardware, mature tooling.'],
+      ['Game Boy Color','1998','C / SM83','easy','The Game Boy with a real color palette.'],
+      ['Commodore 64','1982','C / 6502','easy','40 years of docs, forgiving hardware. A great first 8-bit.'],
+      ['Sega Master System','1985','C / Z80','easy','Simple Z80 + VDP. Near-twin of the Game Gear.'],
+      ['Game Gear','1990','C / Z80','easy','Same VDP as the Master System, smaller window.'],
+      ['MSX / MSX2','1983','C / Z80','easy','Boots on the open C-BIOS — no proprietary ROM.'],
+      ['NES / Famicom','1983','C / 6502','hard','Everyone knows it; the PPU is unforgiving. Friendlier to hack.'],
+      ['Super Nintendo','1990','C / 65816','med','65816 + Mode 7. Big ROMs often skip compression.'],
+      ['Sega Genesis','1988','C (SGDK) / 68000','med','SGDK is a real C engine. The easiest system to HACK.'],
+      ['PC Engine','1987','C / HuC6280','med','65C02 superset + HuC6270 VDC. HuCards need no BIOS.'],
+      ['Game Boy Advance','2001','C (libtonc)','med','32-bit ARM, comfy C with the well-documented Tonc lib.'],
+      ['Atari Lynx','1989','C / 6502','med','Color handheld; Suzy/Mikey display-list sprite engine.'],
+      ['Atari 7800','1986','C / 6502','hard','MARIA display-list graphics, ~100 sprites, sparse docs.'],
+      ['Atari 2600','1977','6502 asm (dasm)','hardest','Race the beam. 128 B RAM, every scanline counted. Brutal, iconic.'],
+      ['GameTank','2024','C / 6502','med','Clyde Shaffer&#39;s OPEN-hardware W65C02S console. Modern &amp; friendly.']
+    ].forEach(function (s) { %>
+    <article class="sys-card diff-<%= s[3] %>">
+      <div class="sys-top">
+        <span class="sys-year"><%= s[1] %></span>
+        <span class="sys-diff"><%= s[3].toUpperCase() %></span>
+      </div>
+      <h3 class="sys-name"><%= s[0] %></h3>
+      <p class="sys-tool"><%= s[2] %></p>
+      <p class="sys-desc"><%- s[4] %></p>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="tier">
+  <h2 class="tier-title"><span class="tier-badge alt">3D</span> The deep end</h2>
+  <div class="grid grid-3">
+    <% [
+      ['Nintendo 64','1996','C (mips-gcc)','MIPS R4300 + RDP/RSP. Renders on glide64 through the real GPU.'],
+      ['Sony PlayStation','1994','C (mips-gcc)','MIPS R3000. Beetle PSX HW on the GPU; OpenBIOS embedded.'],
+      ['Sega Dreamcast','1998','C (sh-gcc)','SH-4 + PowerVR2. Boots an ELF on Flycast reios HLE.']
+    ].forEach(function (s) { %>
+    <article class="sys-card diff-hard">
+      <div class="sys-top">
+        <span class="sys-year"><%= s[1] %></span>
+        <span class="sys-diff">3D</span>
+      </div>
+      <h3 class="sys-name"><%= s[0] %></h3>
+      <p class="sys-tool"><%= s[2] %></p>
+      <p class="sys-desc"><%= s[3] %></p>
+    </article>
+    <% }) %>
+  </div>
+  <p class="tier-note">3D consoles render through your <strong>real GPU</strong> (headless OpenGL/EGL, no browser) and get full analysis + decompile — not byte-exact reassembly yet.</p>
+</section>
+
+<section class="tier">
+  <h2 class="tier-title"><span class="tier-badge fantasy">FANTASY</span> Pure vibes</h2>
+  <div class="grid grid-3">
+    <article class="sys-card diff-easy">
+      <div class="sys-top">
+        <span class="sys-year">2015</span>
+        <span class="sys-diff">EASIEST</span>
+      </div>
+      <h3 class="sys-name">PICO-8</h3>
+      <p class="sys-tool">Lua (FAKE-08)</p>
+      <p class="sys-desc">The gentlest on-ramp: carts are plain-text Lua. Runs on the open-source FAKE-08 player — no BIOS.</p>
+    </article>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2 class="cta-title">Grab a platform and go</h2>
+  <div class="terminal terminal-sm">
+    <div class="terminal-body">
+      <p><span class="prompt">$</span> <span class="cmd"><%= config.install %></span></p>
+    </div>
+    <button class="copy-btn" data-copy="<%= config.install %>">COPY</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
+        var old = btn.textContent; btn.textContent = 'COPIED!'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1400);
+      });
+    });
+  });
+</script>
+
+<%- include(partials + 'footer.ejs', { config }) %>

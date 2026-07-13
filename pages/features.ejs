@@ -1,0 +1,103 @@
+<%#
+{
+  "title": "Features",
+  "description": "The full romdev tool surface: build, run, see, drive, inspect, romhack, decompile, and byte-exact rebuild — over MCP, an Agent Skill, or plain HTTP."
+}
+%>
+<%- include(partials + 'header.ejs', { config, pageConfig }) %>
+
+<section class="page-head">
+  <p class="hero-kicker">&#128736; THE&nbsp;FULL&nbsp;LOOP</p>
+  <h1 class="page-title">One tool surface, whole pipeline</h1>
+  <p class="page-lead">Build &#8594; run &#8594; see &#8594; drive &#8594; inspect &#8594; patch &#8594; iterate. Every capability is a tool your editor's AI can drive over <strong>MCP</strong> &mdash; or, with no MCP, via the <strong>Agent&nbsp;Skill</strong> the server ships, which calls the tools over <strong>plain HTTP</strong>.</p>
+</section>
+
+<section class="feat-list">
+  <div class="feat">
+    <div class="feat-num">01</div>
+    <div class="feat-body">
+      <h3>Building</h3>
+      <p>Bundled per-platform toolchains compiled to WebAssembly — <span class="code">cc65</span>, <span class="code">SDCC</span>, <span class="code">RGBDS</span>, <span class="code">asar</span>, <span class="code">vasm</span>, <span class="code">SGDK</span>, <span class="code">PVSnesLib</span>, <span class="code">libtonc</span>, and more. The agent writes source, compiles it, and gets a real ROM. No PATH fiddling, no "Linux only."</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-num">02</div>
+    <div class="feat-body">
+      <h3>Running &amp; seeing</h3>
+      <p>Load the ROM into an emulated console (libretro cores as WASM) and step it frame by frame. Capture the framebuffer as a PNG and hand it straight to the agent — so what it "sees" is exactly what the hardware draws.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-num">03</div>
+    <div class="feat-body">
+      <h3>Driving</h3>
+      <p>Emit controller input, run input scripts, replay recorded sequences. Deterministic, headless, and scriptable — the same run/see/drive loop every time.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-num">04</div>
+    <div class="feat-body">
+      <h3>Asset conversion</h3>
+      <p>Turn external art and audio into native data without leaving the server: PNG &#8594; platform tiles/tilemaps (row-major or hardware sprite order), quantize-to-palette, sprite-sheet/Aseprite/GIF loaders, and audio importers — BRR for SNES, XGM2 PCM for Genesis. Path in, native data out.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-num">05</div>
+    <div class="feat-body">
+      <h3>Reverse-engineering &amp; romhacking</h3>
+      <p>A full RE kit for modifying existing games: the Cheat-Engine value-search loop (<span class="code">memory(&#123;op:'search'&#125;)</span> &#8594; <span class="code">searchNext</span>), <span class="code">memory(&#123;op:'classify'&#125;)</span> (is this "table" really ASCII?), <span class="code">breakpoint(&#123;on:'write'&#125;)</span> (the exact instruction that wrote a byte), a bundled cheat database as a free labeled RAM map, and a cross-platform ROM-hacking playbook.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-num">06</div>
+    <div class="feat-body">
+      <h3>Structural analysis &amp; decompilation</h3>
+      <p>An open-source Rizin&nbsp;+&nbsp;Ghidra engine (as WASM) across <strong>all 18 platforms</strong> — control-flow graphs, deep cross-refs, auto-detected functions, and C-like pseudocode with hardware registers named. Plus the differentiator no static tool has: <strong>live computed-jumptable recovery</strong> — running the emulator to resolve the dispatchers static analysis gives up on. No $3,000 IDA license.</p>
+    </div>
+  </div>
+
+  <div class="feat highlight">
+    <div class="feat-num">07</div>
+    <div class="feat-body">
+      <h3>Byte-exact rebuild <span class="tag-new">v<%= config.version %></span></h3>
+      <p>Disassemble a whole ROM into a rebuildable project, edit a region, then <span class="code">build(&#123;output:'reassemble'&#125;)</span> rebuilds it into a <strong>byte-identical ROM in one call</strong> — on all 15 classic platforms. A same-length edit rebuilds a valid modified ROM; a length-changing edit is refused, not silently corrupted. The "cmp before commit" gate for any structural hack.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-num">08</div>
+    <div class="feat-body">
+      <h3>Native game runtimes</h3>
+      <p>The same run/see/drive/debug loop also hosts two <em>native</em> formats, not only libretro cores: <strong>wasmcart</strong> (<span class="code">.wasc</span> — WASM games from any language) and <strong>jsgame</strong> (<span class="code">.jsgame</span> — JavaScript canvas/WebGL games) — with V8/WASM introspection an emulator can't give.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2 class="cta-title">The deliverable is the ROM</h2>
+  <p class="cta-note">A standard, hardware-valid <span class="code">.nes</span> / <span class="code">.gba</span> / <span class="code">.md</span> that runs on RetroArch, native emulators, flash carts, and real hardware. The bundled WASM cores are the dev instrument, not the distribution runtime.</p>
+  <div class="terminal terminal-sm">
+    <div class="terminal-body">
+      <p><span class="prompt">$</span> <span class="cmd"><%= config.install %></span></p>
+    </div>
+    <button class="copy-btn" data-copy="<%= config.install %>">COPY</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
+        var old = btn.textContent; btn.textContent = 'COPIED!'; btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1400);
+      });
+    });
+  });
+</script>
+
+<%- include(partials + 'footer.ejs', { config }) %>
