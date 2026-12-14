@@ -119,16 +119,35 @@ nav a[aria-current] { border-color: var(--red); }
 .screen-note { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--on-plum-2); font-size: 14px; padding: 12px 6px 2px; }
 .led { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); display: inline-block; margin-right: 8px; }
 
-/* ---------- how a game gets made ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.step { background: var(--plum-2); border-radius: var(--radius); padding: 22px; display: grid; gap: 12px; align-content: start; }
-.step h3 { color: #fff; }
-.step p { color: var(--on-plum-2); }
-.step code { color: #fff; background: rgba(0,0,0,.25); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
-.step .say { font-style: italic; color: #fff; }
-.step .thumb { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; }
-.step .thumb img { position: absolute; inset: 0; }
-.step .thumb img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+/* ---------- how a game gets made: a real session ---------- */
+.ask { display: flex; gap: 14px; align-items: baseline; font-size: clamp(20px, 2.2vw, 26px); font-style: italic; color: #fff; margin-bottom: clamp(24px, 3vw, 40px); }
+.ask span { flex: none; font: 700 15px/1 'Pixelify Sans', sans-serif; font-style: normal; color: var(--plum); background: #f2b31b; padding: 6px 9px; border-radius: 6px; transform: translateY(-3px); }
+.run { list-style: none; margin: 0; padding: 0; counter-reset: run; display: grid; gap: 18px; }
+.run > li {
+  counter-increment: run; position: relative;
+  background: var(--plum-2); border-radius: var(--radius);
+  padding: clamp(20px, 2.6vw, 32px); padding-left: clamp(64px, 7vw, 92px);
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center;
+}
+.run > li::before {
+  content: counter(run); position: absolute; left: clamp(20px, 2.4vw, 32px); top: clamp(18px, 2.4vw, 28px);
+  font: 700 clamp(30px, 3.4vw, 44px)/1 'Pixelify Sans', sans-serif; color: #ff6b7d;
+}
+.run > li.last { grid-template-columns: minmax(0, 1fr); }
+.run-text { display: grid; gap: 12px; align-content: start; align-self: start; }
+.run > li.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.run-text h3 { color: #fff; font-size: 24px; }
+.run-text p { color: var(--on-plum-2); max-width: 60ch; }
+.run-text code { color: #fff; background: rgba(0,0,0,.25); padding: 2px 6px; border-radius: 5px; }
+.run pre { background: #17112c; font-size: 13.5px; }
+.run pre b { color: #ffd166; font-weight: 500; }
+.run pre .del { color: #ff8a98; }
+.run pre .add { color: #7ee2a4; }
+.run-pic { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.run-pic img { width: 100%; max-width: 320px; height: auto; image-rendering: pixelated; border-radius: 6px; box-shadow: 0 0 0 6px #17112c; }
+.run-pic.strip > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #17112c; padding: 6px; border-radius: 8px; width: 100%; }
+.run-pic.strip img { box-shadow: none; border-radius: 3px; max-width: none; }
+.run-pic figcaption { font-size: 14px; color: var(--on-plum-2); text-align: center; }
 
 /* ---------- figures ---------- */
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -208,12 +227,16 @@ footer small { color: var(--on-plum-2); font-size: 14px; display: block; margin-
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .hero .wrap, .two, .fsec { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .run > li, .run > li.wide { grid-template-columns: minmax(0, 1fr); }
   .ways { grid-template-columns: minmax(0, 1fr); }
   .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .steps, .figs, .items { grid-template-columns: minmax(0, 1fr); }
+  .run > li { padding-left: clamp(20px, 2.6vw, 32px); padding-top: 64px; }
+  .ask { flex-direction: column; gap: 8px; }
+  .run-pic.strip > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .run-pic.strip img:nth-child(2) { display: none; }
+  .figs, .items { grid-template-columns: minmax(0, 1fr); }
   .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mosaic .tile:nth-child(n+7) { display: none; }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }

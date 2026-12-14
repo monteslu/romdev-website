@@ -43,29 +43,63 @@
   <div class="wrap">
     <div class="head">
       <h2>How a game gets made</h2>
-      <p class="sub">Your agent drives the whole loop through romdev&rsquo;s tools, and you can watch every call live at <code>/livestream</code>.</p>
+      <p class="sub">A real session, not a mock-up: one prompt, three tool calls, and the frames romdev handed back. The replies are shortened; nothing is redrawn.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <h3>You ask</h3>
-        <p class="say">&ldquo;Make me a Game&nbsp;Boy platformer where a cat collects fish.&rdquo;</p>
-        <p>Any agent that speaks MCP or HTTP.</p>
-      </div>
-      <div class="step">
-        <h3>It starts from a working game</h3>
-        <p><code>examples({op:'fork', example:'gb/platformer'})</code></p>
-        <p>Never a blank file: every classic platform has a platformer, shoot-&rsquo;em-up, puzzle, sports and racing game to fork.</p>
-      </div>
-      <div class="step">
-        <h3>It builds and looks</h3>
-        <div class="thumb"><img src="<%= config.shot('gb') %>" alt="The Game Boy platformer example running"></div>
-        <p><code>build({output:'run'})</code> compiles, loads, runs and screenshots in one call.</p>
-      </div>
-      <div class="step">
-        <h3>You play it</h3>
-        <p><code>playtest()</code> opens a window you can play with a gamepad while the agent keeps working. It reads memory, drives input and checks its own changes.</p>
-      </div>
-    </div>
+    <p class="ask"><span>You</span>&ldquo;Make me a Game&nbsp;Boy platformer where a cat collects fish.&rdquo;</p>
+    <ol class="run">
+      <li>
+        <div class="run-text">
+          <h3>It forks a working game</h3>
+          <p>Never a blank file. Every classic platform has a platformer, shoot-&rsquo;em-up, puzzle, sports and racing game to start from, with the hardware setup already right.</p>
+<pre><b>examples</b>({op:'fork', example:'gb/platformer',
+          name:'catfish', path:'catfish'})
+<span class="c">{ "platform": "gb", "forkedFrom": "gb/platformer",
+  "toolchain": "C (SDCC sm83)", "fileCount": 10,
+  "sourceFile": "catfish/main.c", ... }</span></pre>
+        </div>
+        <figure class="run-pic"><img src="/img/loop/fork.png" width="160" height="144" alt="The forked Game Boy platformer's title screen, already reading CATFISH" loading="lazy"><figcaption>The fork&rsquo;s first run. It already carries the new name.</figcaption></figure>
+      </li>
+      <li>
+        <div class="run-text">
+          <h3>It edits the code, builds and looks</h3>
+          <p>The player and coin tiles become a cat and a fish. One call compiles with SDCC, loads the ROM, runs it and returns a screenshot; a mistake comes back as file, line and message.</p>
+<pre><span class="c">  static const uint8_t tile_coin[16] = {</span>
+<span class="del">-   0x3C,0x00, 0x7E,0x3C, 0xFF,0x66, 0xFF,0x5A,</span>
+<span class="add">+   0x00,0x00, 0x39,0x39, 0x7F,0x47, 0xFE,0xA2,</span>
+
+<b>build</b>({output:'run', platform:'gb', path:'catfish'})
+<span class="c">{ "ok": true, "core": "gambatte", "toolchain": "sdcc",
+  "binaryBytes": 32768, "framesRun": 120,
+  "framebuffer": { "width": 160, "height": 144 }, ... }</span></pre>
+        </div>
+        <figure class="run-pic"><img src="/img/loop/edit.png" width="160" height="144" alt="The rebuilt game: a cat standing on the grass with three fish floating above the platforms" loading="lazy"><figcaption>The rebuilt ROM, a second into play.</figcaption></figure>
+      </li>
+      <li class="wide">
+        <div class="run-text">
+          <h3>It plays its own game</h3>
+          <p>An input script presses Start, runs right and jumps. The agent reads the frames and the score to check that fish can actually be caught.</p>
+<pre><b>input</b>({op:'sequence', steps:[
+  {input:{ports:[{start:true}]}, frames:6},
+  {input:{ports:[{right:true}]}, frames:24},
+  {input:{ports:[{right:true, a:true}]}, frames:4}, ...]})
+<span class="c">{ "stepsRun": 16, "framesRun": 208, ... }</span></pre>
+        </div>
+        <figure class="run-pic strip">
+          <div>
+            <img src="/img/loop/play-112.png" width="160" height="144" alt="Frame 112: the cat in the air beside a fish, score 11" loading="lazy">
+            <img src="/img/loop/play-136.png" width="160" height="144" alt="Frame 136: the cat at the top of a jump, score 21" loading="lazy">
+            <img src="/img/loop/play-160.png" width="160" height="144" alt="Frame 160: the cat landing on a platform past a spike, score 42" loading="lazy">
+          </div>
+          <figcaption>Frames from that run. The score climbs from 11 to 42.</figcaption>
+        </figure>
+      </li>
+      <li class="last">
+        <div class="run-text">
+          <h3>You play it</h3>
+          <p><code>playtest()</code> opens a window on the same running game, with gamepad support, while the agent keeps working. Every call it makes shows up live at <code>/livestream</code>. The file it built is an ordinary 32&nbsp;KB Game&nbsp;Boy ROM.</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
