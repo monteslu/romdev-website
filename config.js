@@ -40,5 +40,5 @@ module.exports = {
   systems,
   // frames from romdev's own example games, captured through romdev (static/img/games)
   shot: (id) => `/img/games/${id}.png`,
-  hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame'].includes(id),
+  hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank'].includes(id),
 };
