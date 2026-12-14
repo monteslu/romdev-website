@@ -1,6 +1,6 @@
 # romdev website
 
-Marketing site for [romdev](https://github.com/monteslu/romdev) — `npx romdevtools`.
+Marketing site for [romdev](https://github.com/monteslu/romdev): `npx romdevtools`.
 8-bit styled, built with [sitemill](https://github.com/monteslu/sitemill).
 
 ## Development
@@ -19,10 +19,10 @@ also rebuild on file changes.
 config.js       # Site config (title, install command, links)
 pages/          # EJS templates → HTML pages
   index.ejs     # Hero + how-it-works + feature cards
-  systems.ejs   # 18-system "select your platform" grid
+  systems.ejs   # system grid (19 systems, PICO-8, wasmcart, jsgame)
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
-static/css/     # 8-bit stylesheet (Press Start 2P + VT323)
+static/         # copied to dist/: css/style.css (8-bit stylesheet) and llms.txt (setup steps for agents)
 dist/           # Generated output (gitignored)
 ```
 
@@ -32,7 +32,7 @@ dist/           # Generated output (gitignored)
 npm run build
 ```
 
-Output goes to `dist/` — deployable to GitHub Pages, Cloudflare Pages, Netlify,
+Output goes to `dist/`, deployable to GitHub Pages, Cloudflare Pages, Netlify,
 Vercel, or any static host.
 
 ## Editing
@@ -40,6 +40,6 @@ Vercel, or any static host.
 - **Site-wide values** (install command, version, links) live in `config.js`.
 - **Content** is plain EJS in `pages/`. Each page carries its own frontmatter in
   the leading `<%# { ... } %>` comment (title + description for SEO).
-- **The system list** on `pages/systems.ejs` is a data array — add a row to
+- **The system list** on `pages/systems.ejs` is a data array: add a row to
   update the grid.
 - **Styling** is one hand-written stylesheet at `static/css/style.css`.

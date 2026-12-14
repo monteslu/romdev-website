@@ -1,36 +1,36 @@
 <%#
 {
   "title": "Systems",
-  "description": "18 systems supported by romdev — from Atari 2600 and NES to Game Boy Advance, the 3D consoles (N64/PS1/Dreamcast), and PICO-8. Pick your platform."
+  "description": "The 19 consoles and computers romdev supports, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8 and two native WebAssembly game runtimes. Pick your platform."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
 
 <section class="page-head">
   <p class="hero-kicker">&#9654; SELECT&nbsp;YOUR&nbsp;PLATFORM</p>
-  <h1 class="page-title">18 systems, one server</h1>
-  <p class="page-lead">Every console below builds, runs, and inspects through the exact same tools. Difficulty is the honest "how hard to <em>build</em> a game" rating from an agent that actually shipped across the lineup.</p>
+  <h1 class="page-title">19 systems, one server</h1>
+  <p class="page-lead">Every system below builds, runs and inspects through the same tools. The rating is how much friction to expect <em>building a new game</em> with romdev's examples and libraries today. To ship something fast, start with Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, Master&nbsp;System, Game&nbsp;Gear, C64 or PICO-8. To modify an existing game, Genesis and Game&nbsp;Boy are the gentlest.</p>
 </section>
 
 <section class="tier">
   <h2 class="tier-title"><span class="tier-badge">8-BIT &amp; 16-BIT</span> The classics</h2>
   <div class="grid">
     <% [
-      ['Game Boy','1989','C / SM83','easy','The recommended start. Simple hardware, mature tooling.'],
-      ['Game Boy Color','1998','C / SM83','easy','The Game Boy with a real color palette.'],
-      ['Commodore 64','1982','C / 6502','easy','40 years of docs, forgiving hardware. A great first 8-bit.'],
-      ['Sega Master System','1985','C / Z80','easy','Simple Z80 + VDP. Near-twin of the Game Gear.'],
-      ['Game Gear','1990','C / Z80','easy','Same VDP as the Master System, smaller window.'],
-      ['MSX / MSX2','1983','C / Z80','easy','Boots on the open C-BIOS — no proprietary ROM.'],
-      ['NES / Famicom','1983','C / 6502','hard','Everyone knows it; the PPU is unforgiving. Friendlier to hack.'],
-      ['Super Nintendo','1990','C / 65816','med','65816 + Mode 7. Big ROMs often skip compression.'],
-      ['Sega Genesis','1988','C (SGDK) / 68000','med','SGDK is a real C engine. The easiest system to HACK.'],
-      ['PC Engine','1987','C / HuC6280','med','65C02 superset + HuC6270 VDC. HuCards need no BIOS.'],
-      ['Game Boy Advance','2001','C (libtonc)','med','32-bit ARM, comfy C with the well-documented Tonc lib.'],
-      ['Atari Lynx','1989','C / 6502','med','Color handheld; Suzy/Mikey display-list sprite engine.'],
-      ['Atari 7800','1986','C / 6502','hard','MARIA display-list graphics, ~100 sprites, sparse docs.'],
-      ['Atari 2600','1977','6502 asm (dasm)','hardest','Race the beam. 128 B RAM, every scanline counted. Brutal, iconic.'],
-      ['GameTank','2024','C / 6502','med','Clyde Shaffer&#39;s OPEN-hardware W65C02S console. Modern &amp; friendly.']
+      ['Game Boy','1989','C / SM83 asm (SDCC, RGBDS)','easy','The recommended start. Simple hardware, mature tooling, and easy to hack.'],
+      ['Game Boy Color','1998','C / SM83 asm (SDCC, RGBDS)','easy','The Game Boy toolchain plus CGB colour.'],
+      ['Commodore 64','1982','C / 6502 asm (cc65)','easy','Forgiving hardware and decades of docs. Boots on the open MEGA65 ROMs.'],
+      ['Master System','1985','C / Z80 asm (SDCC)','easy','Simple Z80 and VDP. Near twin of the Game Gear.'],
+      ['Game Gear','1990','C / Z80 asm (SDCC)','easy','The Master System VDP with a smaller window and 12-bit colour.'],
+      ['MSX / MSX2','1983','C / Z80 asm (SDCC)','easy','Z80 with the TMS9918/V9938 VDPs. Runs on the open C-BIOS.'],
+      ['Genesis / Mega Drive','1988','C (SGDK) / 68000 asm','med','SGDK is a real C engine. Flat addressing makes it the easiest to hack.'],
+      ['Super Nintendo','1990','C (PVSnesLib) / 65816 asm (asar)','med','65816 and Mode 7. The mental model lists PVSnesLib&#39;s &ldquo;renders nothing&rdquo; traps.'],
+      ['PC Engine','1987','C / HuC6280 asm (cc65)','med','A direct-register helper library ships with romdev. HuCards need no BIOS.'],
+      ['Game Boy Advance','2001','C (libtonc, libgba)','med','32-bit ARM with a large hardware surface; the clearest decompiler output.'],
+      ['Atari Lynx','1989','C / 6502 asm (cc65)','med','Colour handheld with the Suzy/Mikey sprite engine.'],
+      ['GameTank','2024','C / 6502 asm (cc65)','med','An open-hardware W65C02S console: a blitter-drawn 128x128 framebuffer and a second 65C02 for audio.'],
+      ['NES / Famicom','1983','C / 6502 asm (cc65)','hard','The PPU is unforgiving. Many games store data plainly, and the disassembler is mapper-aware.'],
+      ['Atari 7800','1986','C / 6502 asm (cc65)','hard','MARIA display-list graphics with sparse documentation.'],
+      ['Atari 2600','1977','6502 asm (dasm)','hardest','No framebuffer, 128 bytes of RAM, every scanline cycle-counted. Brutal, iconic.']
     ].forEach(function (s) { %>
     <article class="sys-card diff-<%= s[3] %>">
       <div class="sys-top">
@@ -43,15 +43,16 @@
     </article>
     <% }) %>
   </div>
+  <p class="tier-note">All 15 classic systems get byte-exact rebuildable disassembly, and NES, SNES, Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, GBA, Master&nbsp;System, Game&nbsp;Gear and Genesis ROMs can be <strong>statically recompiled</strong> into WebAssembly carts.</p>
 </section>
 
 <section class="tier">
   <h2 class="tier-title"><span class="tier-badge alt">3D</span> The deep end</h2>
   <div class="grid grid-3">
     <% [
-      ['Nintendo 64','1996','C (mips-gcc)','MIPS R4300 + RDP/RSP. Renders on glide64 through the real GPU.'],
-      ['Sony PlayStation','1994','C (mips-gcc)','MIPS R3000. Beetle PSX HW on the GPU; OpenBIOS embedded.'],
-      ['Sega Dreamcast','1998','C (sh-gcc)','SH-4 + PowerVR2. Boots an ELF on Flycast reios HLE.']
+      ['Nintendo 64','1996','C (mips gcc, libdragon)','MIPS R4300 with the RDP/RSP, drawn on your GPU through parallel-n64&#39;s glide64.'],
+      ['PlayStation','1994','C (mips gcc, PSn00bSDK)','MIPS R3000, drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.'],
+      ['Dreamcast','1998','C (sh gcc)','SH-4 and PowerVR2. Bare-metal C on Flycast with its reios HLE BIOS.']
     ].forEach(function (s) { %>
     <article class="sys-card diff-hard">
       <div class="sys-top">
@@ -60,15 +61,15 @@
       </div>
       <h3 class="sys-name"><%= s[0] %></h3>
       <p class="sys-tool"><%= s[2] %></p>
-      <p class="sys-desc"><%= s[3] %></p>
+      <p class="sys-desc"><%- s[3] %></p>
     </article>
     <% }) %>
   </div>
-  <p class="tier-note">3D consoles render through your <strong>real GPU</strong> (headless OpenGL/EGL, no browser) and get full analysis + decompile — not byte-exact reassembly yet.</p>
+  <p class="tier-note">The 3D consoles render through your <strong>real GPU</strong> (headless OpenGL ES, no browser) and get full analysis and decompilation. N64 and PlayStation also get <strong>matching decompilation</strong> projects with the original compilers.</p>
 </section>
 
 <section class="tier">
-  <h2 class="tier-title"><span class="tier-badge fantasy">FANTASY</span> Pure vibes</h2>
+  <h2 class="tier-title"><span class="tier-badge fantasy">NEW &amp; FANTASY</span> Pure vibes</h2>
   <div class="grid grid-3">
     <article class="sys-card diff-easy">
       <div class="sys-top">
@@ -77,7 +78,40 @@
       </div>
       <h3 class="sys-name">PICO-8</h3>
       <p class="sys-tool">Lua (FAKE-08)</p>
-      <p class="sys-desc">The gentlest on-ramp: carts are plain-text Lua. Runs on the open-source FAKE-08 player — no BIOS.</p>
+      <p class="sys-desc">The gentlest on-ramp: carts are Lua source, so building is packaging and hacking is editing. Runs on the open FAKE-08 player.</p>
+    </article>
+    <article class="sys-card diff-easy">
+      <div class="sys-top">
+        <span class="sys-year">2026</span>
+        <span class="sys-diff">EASY</span>
+      </div>
+      <h3 class="sys-name">sync32</h3>
+      <p class="sys-tool">C (arm-none-eabi, Cortex-M33)</p>
+      <p class="sys-desc">An open RP2350-based console: a flat framebuffer and a function-pointer ABI. No PPU, tilemaps or banking.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tier">
+  <h2 class="tier-title"><span class="tier-badge alt">NATIVE</span> WebAssembly and JavaScript games</h2>
+  <div class="grid grid-3">
+    <article class="sys-card diff-easy">
+      <div class="sys-top">
+        <span class="sys-year">2026</span>
+        <span class="sys-diff">EASY</span>
+      </div>
+      <h3 class="sys-name">wasmcart</h3>
+      <p class="sys-tool">Any language that targets WASM</p>
+      <p class="sys-desc">Bring your own compiler; romdev runs, measures, inspects and packs the <span class="code">.wasc</span> cart, with GL and WebGPU rendering.</p>
+    </article>
+    <article class="sys-card diff-easy">
+      <div class="sys-top">
+        <span class="sys-year">2024</span>
+        <span class="sys-diff">EASY</span>
+      </div>
+      <h3 class="sys-name">jsgame</h3>
+      <p class="sys-tool">JavaScript (canvas, WebGL2)</p>
+      <p class="sys-desc">JavaScript games run like carts in the same load, step, screenshot and input loop, with V8 introspection.</p>
     </article>
   </div>
 </section>

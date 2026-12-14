@@ -1,0 +1,41 @@
+# romdev
+
+> romdev is a local tool server that lets a coding agent build, run, debug, reverse-engineer and recompile retro console games: 19 consoles and computers from the Atari 2600 to the Dreamcast, plus PICO-8 and two native WebAssembly game runtimes (wasmcart, jsgame). Every compiler, emulator core and analysis engine ships as WebAssembly through npm. The output is a standard ROM that runs on other emulators, flash carts and real hardware.
+
+## Setup (for a coding agent)
+
+If a user pointed you at https://romdev.org, follow these steps.
+
+1. Check that Node.js 24 or newer is installed (`node --version`). Linux, Windows and macOS all work.
+2. Start the server and leave it running in the background: `npx romdevtools`. It listens on http://127.0.0.1:7331. The first run downloads the packages; a platform's binaries load the first time that platform is used.
+3. Connect to it in one of these ways:
+   - MCP (preferred if your client supports it). Streamable HTTP at `http://127.0.0.1:7331/mcp`.
+     - Claude Code: `claude mcp add --transport http romdev http://127.0.0.1:7331/mcp`
+     - Codex CLI: `codex mcp add romdev --url http://127.0.0.1:7331/mcp`
+     - opencode: add `"romdev": { "type": "remote", "url": "http://127.0.0.1:7331/mcp", "enabled": true }` under `mcp` in opencode.json.
+     - Other clients: register `http://127.0.0.1:7331/mcp` as a streamable-HTTP MCP server. A new MCP server usually needs the client restarted before its tools appear.
+   - Agent Skill: download `http://127.0.0.1:7331/skills/romdev/SKILL.md` into your skills folder (for example `.claude/skills/romdev/SKILL.md`) and read it.
+   - Plain HTTP, no setup: `POST http://127.0.0.1:7331/tool/{name}` with a JSON body. Every call needs an `x-romdev-session` header: pick one descriptive id (such as `nes-platformer-build`) and send the same one on every call, because the emulator you load lives under it. `GET /openapi.json` lists every tool and its arguments.
+4. Call `catalog` first. It describes the tools and the platforms, and points to each platform's docs.
+5. To make a game: fork a working example with `examples({op:'fork', example:'gb/platformer', name, path})`, edit it, then `build({output:'run', platform, path})` builds, loads, runs and screenshots it in one call. Look at the screenshot and iterate. Read the platform's mental model with `platform({op:'doc', platform, name})` before writing hardware code.
+6. Tell the user they can watch at http://127.0.0.1:7331/livestream, and that `playtest()` opens a window they can play in with a gamepad.
+
+Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Game Gear, C64, PICO-8. Easiest to modify an existing game: Genesis, Game Boy.
+
+## What the tools cover
+
+- Building: cc65, SDCC, RGBDS, asar, dasm, gcc for 68000/ARM/MIPS/SH-4, SGDK, PVSnesLib, libtonc, libdragon, PSn00bSDK; starter projects and genre examples per platform.
+- Assets and audio: PNG to tiles/tilemaps/palettes, Aseprite/Tiled/GIF/TexturePacker import, SNES BRR, Genesis XGM2, GBA maxmod, NES FamiTone2.
+- Running: libretro cores as WebAssembly (3D consoles on the GPU), frame stepping, screenshots, input schedules, save states, render verification.
+- Reverse engineering: value search, breakpoints, single-stepping, coverage, inspectors, a cheat database as a labeled RAM map, ROM patching, byte-exact rebuildable disassembly on 15 classic systems.
+- Analysis: Rizin and Ghidra's decompiler on 18 platforms (functions, control-flow graphs, cross-references, C pseudocode), live jump-table recovery.
+- Static recompilation of NES, SNES, Game Boy, Game Boy Color, GBA, Master System, Game Gear and Genesis ROMs into WebAssembly carts, verified frame by frame.
+- Matching decompilation for splat-based N64 and PlayStation projects.
+- Measuring: per-frame CPU/GPU timing, photosensitive-flash checks.
+
+## Links
+
+- Source and full README: https://github.com/monteslu/romdev
+- npm package: https://www.npmjs.com/package/romdevtools
+- Systems: https://romdev.org/systems.html
+- Features: https://romdev.org/features.html

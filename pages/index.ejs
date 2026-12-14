@@ -1,18 +1,19 @@
 <%#
 {
   "title": "Vibe-code real retro games",
-  "description": "romdev: one command and your coding agent builds actual working ROMs for NES, SNES, Game Boy, Genesis, Atari, C64 and more — that run on real hardware. No SDK installs. No emulator setup."
+  "description": "romdev: one command and your coding agent builds, runs, debugs, reverse-engineers and recompiles retro games for 19 consoles and computers from the Atari 2600 to the Dreamcast, plus PICO-8. Real ROMs that run on real hardware. No SDK installs."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <p class="hero-kicker">&#9733; 18 SYSTEMS &middot; ZERO INSTALLS &middot; RUNS ON REAL HARDWARE &#9733;</p>
+  <p class="hero-kicker">&#9733; 19 SYSTEMS + PICO-8 &middot; ZERO INSTALLS &middot; RUNS ON REAL HARDWARE &#9733;</p>
   <h1 class="hero-title"><%= config.tagline %></h1>
   <p class="hero-sub">
-    One command, and your coding agent can make <strong>actual working ROMs</strong> for NES, SNES, Game&nbsp;Boy,
-    Genesis, Atari, Commodore&nbsp;64, and more — that run on RetroArch, native emulators, flash carts, and real hardware.
+    One command, and your coding agent can build, run, debug and reverse-engineer games for the NES, SNES, Game&nbsp;Boy,
+    Genesis, Atari, Commodore&nbsp;64, N64, PlayStation, Dreamcast and more. The output is <strong>a real ROM</strong> that runs
+    on other emulators, flash carts and real hardware.
   </p>
 
   <div class="terminal" role="figure" aria-label="Install command">
@@ -23,12 +24,14 @@
     <div class="terminal-body">
       <p><span class="prompt">$</span> <span class="cmd" id="install-cmd"><%= config.install %></span><span class="blink">&#9608;</span></p>
       <p class="terminal-out">&#10003; tool server up on <span class="hl"><%= config.mcp %></span></p>
-      <p class="terminal-out dim">&#8618; point your coding assistant at it and describe the game you want.</p>
+      <p class="terminal-out dim">&#8618; point your coding agent at it and describe the game you want.</p>
     </div>
     <button class="copy-btn" data-copy="<%= config.install %>">COPY</button>
   </div>
 
-  <p class="hero-note">That's the whole setup. Emulators, assemblers, C&nbsp;compilers, starter libs, example projects, and hardware docs all ship as bundled WebAssembly via npm.</p>
+  <p class="hero-note">Or skip the setup and just tell your agent: <strong>&ldquo;Use https://romdev.org to make me a Game&nbsp;Boy game.&rdquo;</strong> It reads <a href="/llms.txt">the setup steps</a> here and does the rest.</p>
+
+  <p class="hero-note">Emulators, assemblers, C&nbsp;compilers, Rizin and Ghidra, starter libraries, example games and hardware docs all ship as WebAssembly through npm. Linux, Windows and macOS, Node&nbsp;24 or newer.</p>
 
   <div class="hero-actions">
     <a class="btn btn-primary" href="/systems.html">&#9654; PICK A SYSTEM</a>
@@ -48,34 +51,44 @@
     <span class="pipe-arrow">&#8594;</span>
     <div class="pipe-node win">YOUR&nbsp;GAME</div>
   </div>
-  <p class="band-note">Wire it to your editor's AI over <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener"><strong>MCP</strong></a>, or drop in the <a href="https://agentskills.io" target="_blank" rel="noopener"><strong>Agent&nbsp;Skill</strong></a> the server ships and let it call the tools over <strong>plain HTTP</strong>. Same tools either way.</p>
+  <p class="band-note">The agent forks a working example, edits it, and one <span class="code">build(&#123;output:'run'&#125;)</span> call builds, loads, runs and screenshots it. Then it looks at the frame and iterates. <strong><%= config.tools %> tools</strong>, over <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener"><strong>MCP</strong></a> or plain HTTP.</p>
 </section>
 
 <!-- ============ WAYS TO CONNECT ============ -->
 <section class="ways-section">
-  <h2 class="section-title">Two ways to connect</h2>
-  <div class="ways">
+  <h2 class="section-title">Three ways to connect</h2>
+  <div class="ways ways-3">
     <article class="way">
-      <div class="way-head"><span class="way-badge mcp">MCP</span><h3>Wire it to your editor's AI</h3></div>
-      <p>Register the server in your agent's MCP config. It auto-discovers every tool over the protocol and drives the whole loop for you &mdash; build, run, screenshot, inspect, patch. The fast path if your editor already speaks MCP.</p>
+      <div class="way-head"><span class="way-badge mcp">MCP</span><h3>Your agent's MCP config</h3></div>
+      <p>Any streamable-HTTP MCP client discovers every tool. One line for Claude Code or Codex CLI; opencode and the rest take the same URL.</p>
       <div class="mini-term">
-        <p><span class="prompt">#</span> add to your MCP config:</p>
-        <p><span class="hl">"romdev"</span>: &#123; "url":</p>
-        <p class="indent"><span class="hl">"http://localhost:7331/mcp"</span> &#125;</p>
+        <p><span class="prompt">$</span> claude mcp add --transport http</p>
+        <p class="indent">romdev <span class="hl"><%= config.mcp %></span></p>
+        <p><span class="prompt">$</span> codex mcp add romdev</p>
+        <p class="indent">--url <span class="hl"><%= config.mcp %></span></p>
       </div>
     </article>
     <article class="way">
-      <div class="way-head"><span class="way-badge skill">SKILLS</span><h3>Or a Skill over plain HTTP</h3></div>
-      <p>No MCP? The server serves its own <a href="https://agentskills.io" target="_blank" rel="noopener">Agent&nbsp;Skill</a> &mdash; save that <span class="code">SKILL.md</span> into your agent's skills dir and it reads it on demand (~100 tokens until invoked, no MCP client). The skill teaches it to call the tools over plain HTTP (<span class="code">POST /tool/&#123;name&#125;</span>).</p>
+      <div class="way-head"><span class="way-badge skill">SKILL</span><h3>An Agent Skill</h3></div>
+      <p>No MCP? The server generates its own <a href="https://agentskills.io" target="_blank" rel="noopener">Agent&nbsp;Skill</a>. Save the <span class="code">SKILL.md</span> into your agent's skills folder; it costs about 100 tokens until it is used, and it teaches the agent to call the tools over HTTP.</p>
       <div class="mini-term">
         <p><span class="prompt">#</span> served at:</p>
-        <p><span class="hl">http://localhost:7331/</span></p>
+        <p><span class="hl">http://127.0.0.1:7331/</span></p>
         <p class="indent"><span class="hl">skills/romdev/SKILL.md</span></p>
-        <p class="mini-out">&#8594; save to your skills dir</p>
+      </div>
+    </article>
+    <article class="way">
+      <div class="way-head"><span class="way-badge http">HTTP</span><h3>Plain HTTP</h3></div>
+      <p>Every tool is a route: <span class="code">POST /tool/&#123;name&#125;</span> with a JSON body and your session id in a header. <span class="code">/openapi.json</span> describes them and <span class="code">/documentation</span> is a console you can click through. Scripts and humans welcome.</p>
+      <div class="mini-term">
+        <p><span class="prompt">$</span> curl -X POST</p>
+        <p class="indent"><span class="hl">127.0.0.1:7331</span></p>
+        <p class="indent"><span class="hl">/tool/catalog</span></p>
+        <p class="indent">-H 'x-romdev-session: my-game'</p>
       </div>
     </article>
   </div>
-  <p class="band-note">Same tools either way &mdash; the MCP surface and the Skill are generated from one registry, so they never drift. You always just run <span class="code">npx romdevtools</span>.</p>
+  <p class="band-note">All three come from one tool registry, so they never drift. Open <span class="code">/livestream</span> in a browser to watch the agent's calls and running games live.</p>
 </section>
 
 <!-- ============ FEATURE CARDS ============ -->
@@ -85,32 +98,47 @@
     <article class="card">
       <div class="card-icon">&#128295;</div>
       <h3>Build</h3>
-      <p>Bundled per-platform toolchains — cc65, SDCC, RGBDS, asar, vasm, SGDK, PVSnesLib, libtonc — all as WASM. Write source, get a real ROM.</p>
+      <p>Per-platform toolchains as WASM: cc65, SDCC, RGBDS, asar, gcc for 68000, ARM, MIPS and SH-4, SGDK, PVSnesLib, libtonc, libdragon, PSn00bSDK. Starter projects and five genre examples per platform.</p>
     </article>
     <article class="card">
       <div class="card-icon">&#127918;</div>
-      <h3>Run &amp; see</h3>
-      <p>Load into an emulated console (libretro cores as WASM), step frame-by-frame, and grab the framebuffer as a PNG for your agent.</p>
-    </article>
-    <article class="card">
-      <div class="card-icon">&#127919;</div>
-      <h3>Drive</h3>
-      <p>Emit controller input, run input scripts, replay sequences — deterministic, headless, scriptable.</p>
+      <h3>Run, see &amp; play</h3>
+      <p>libretro cores as WASM, with the 3D consoles drawn on your real GPU. Step frames, screenshot, drive input, and open a gamepad window with <span class="code">playtest()</span> while the agent keeps working.</p>
     </article>
     <article class="card">
       <div class="card-icon">&#128269;</div>
       <h3>Inspect &amp; romhack</h3>
-      <p>Read CPU/video/save RAM, Cheat-Engine value search, write-breakpoints, sprite/palette inspectors, and a bundled cheat database as a free labeled RAM map.</p>
+      <p>Value search, read/write/execute breakpoints, single-stepping, sprite, palette, tilemap and sound-chip inspectors, and a bundled cheat database as a labeled RAM map.</p>
     </article>
     <article class="card">
       <div class="card-icon">&#129504;</div>
       <h3>Decompile</h3>
-      <p>An open-source Rizin&nbsp;+&nbsp;Ghidra RE engine across all 18 systems: control-flow graphs, cross-refs, and C-like pseudocode. No $3,000 IDA license.</p>
+      <p>Rizin&nbsp;+&nbsp;Ghidra as WASM on 18 platforms: functions, control-flow graphs, cross-references and C pseudocode. Live jump-table recovery resolves the dispatchers static tools give up on.</p>
     </article>
     <article class="card">
       <div class="card-icon">&#128190;</div>
       <h3>Rebuild byte-exact</h3>
-      <p>Disassemble a whole ROM into a rebuildable project, then <span class="code">build(&#123;output:'reassemble'&#125;)</span> rebuilds it byte-identical in one call — on all 15 classic platforms.</p>
+      <p>Disassemble a whole ROM into a rebuildable project; <span class="code">build(&#123;output:'reassemble'&#125;)</span> rebuilds it byte-identical in one call, on all 15 classic 2D systems.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">&#9881;</div>
+      <h3>Recompile</h3>
+      <p>Statically recompile a whole NES, SNES, Game&nbsp;Boy, GBA, Master&nbsp;System, Game&nbsp;Gear or Genesis ROM into a WebAssembly cart, checked against the emulator frame by frame.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">&#129513;</div>
+      <h3>Matching decomp</h3>
+      <p>Drive a splat-based N64 or PlayStation decomp project: candidate C from m2c, the original compilers as WASM, per-instruction compare and the permuter. No Python, no make.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">&#9201;</div>
+      <h3>Measure</h3>
+      <p>Per-frame CPU and GPU timing over a span of frames in one call, a photosensitive-flash check, and a recording of any range of frames to one file.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">&#128230;</div>
+      <h3>Native runtimes</h3>
+      <p>The same loop runs <strong>wasmcart</strong> (WebAssembly games in any language, GL and WebGPU) and <strong>jsgame</strong> (JavaScript canvas and WebGL) carts, with introspection an emulator cannot give.</p>
     </article>
   </div>
   <p class="cards-cta"><a href="/features.html">See the full tool surface &#8594;</a></p>
@@ -125,7 +153,7 @@
     </div>
     <button class="copy-btn" data-copy="<%= config.install %>">COPY</button>
   </div>
-  <p class="cta-note">The deliverable is <strong>the ROM</strong> — a standard, hardware-valid <span class="code">.nes</span>&nbsp;/&nbsp;<span class="code">.gba</span>&nbsp;/&nbsp;<span class="code">.md</span> that runs anywhere ROMs run.</p>
+  <p class="cta-note">The deliverable is <strong>the ROM</strong>: a standard, hardware-valid <span class="code">.nes</span>&nbsp;/&nbsp;<span class="code">.gb</span>&nbsp;/&nbsp;<span class="code">.md</span>&nbsp;/&nbsp;<span class="code">.sfc</span>&nbsp;/&nbsp;<span class="code">.gba</span> with the checksums and headers real hardware needs.</p>
 </section>
 
 <script>
