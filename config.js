@@ -19,11 +19,11 @@ const systems = [
   { id: 'atari2600', name: 'Atari 2600', year: 1977, kit: '6502 asm (dasm)', build: 'Hardest', hack: 'Hard', tier: 'classic', note: 'No framebuffer, 128 bytes of RAM, every scanline cycle-counted.' },
   { id: 'n64', name: 'Nintendo 64', year: 1996, kit: 'C (mips gcc, libdragon)', build: 'Hard', hack: '-', tier: '3d', note: 'Drawn on your GPU through parallel-n64’s glide64.' },
   { id: 'ps1', name: 'PlayStation', year: 1994, kit: 'C (mips gcc, PSn00bSDK)', build: 'Hard', hack: '-', tier: '3d', note: 'Drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.' },
-  { id: 'dreamcast', name: 'Dreamcast', year: 1998, kit: 'C (sh gcc)', build: 'Hard', hack: '-', tier: '3d', note: 'Bare-metal C on Flycast with its reios HLE BIOS, drawn on your GPU.' },
+  { id: 'dreamcast', name: 'Dreamcast', year: 1998, kit: 'C (sh gcc)', build: 'Hard', hack: '-', tier: '3d', note: 'Bare-metal C on Flycast with its reios HLE BIOS, drawn on your GPU.', credit: ['Gravity Wave', 'https://github.com/richstokes/dreamcast-homebrew', 'Rich Stokes, MIT'] },
   { id: 'sync32', name: 'sync32', year: 2026, kit: 'C (arm-none-eabi, Cortex-M33)', build: 'Easy', hack: '-', tier: 'new', note: 'An open RP2350-based console: a flat framebuffer and a function-pointer ABI. No PPU, tilemaps or banking.' },
   { id: 'pico8', name: 'PICO-8', year: 2015, kit: 'Lua (FAKE-08)', build: 'Easiest', hack: 'Easy', tier: 'new', note: 'Carts are Lua source, so building is packaging and hacking is editing.' },
-  { id: 'wasmcart', name: 'wasmcart', year: 2026, kit: 'Any language that targets WebAssembly', build: 'Easy', hack: '-', tier: 'native', note: 'Bring your compiler; romdev runs, measures, inspects and packs the .wasc cart, with GL and WebGPU.' },
-  { id: 'jsgame', name: 'jsgame', year: 2024, kit: 'JavaScript (canvas, WebGL2)', build: 'Easy', hack: '-', tier: 'native', note: 'JavaScript games run like carts, with V8 introspection.' },
+  { id: 'wasmcart', name: 'wasmcart', year: 2026, kit: 'Any language that targets WebAssembly', build: 'Easy', hack: '-', tier: 'native', note: 'Bring your compiler; romdev runs, measures, inspects and packs the .wasc cart, with GL and WebGPU.', credit: ['Bike Mesa', 'https://github.com/monteslu/cartwheel-examples', 'a cartwheel example, MIT'] },
+  { id: 'jsgame', name: 'jsgame', year: 2024, kit: 'JavaScript (canvas, WebGL2)', build: 'Easy', hack: '-', tier: 'native', note: 'JavaScript games run like carts, with V8 introspection.', credit: ['adventure-ai', 'https://github.com/monteslu/jsgames', 'from jsgames'] },
 ];
 
 module.exports = {
@@ -40,5 +40,5 @@ module.exports = {
   systems,
   // frames from romdev's own example games, captured through romdev (static/img/games)
   shot: (id) => `/img/games/${id}.png`,
-  hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8'].includes(id),
+  hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame'].includes(id),
 };

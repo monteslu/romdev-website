@@ -29,12 +29,13 @@
         <% config.systems.filter(s => s.tier === tier).forEach(s => { %>
         <article class="sys" id="<%= s.id %>">
           <div class="shot<%= s.id === 'atari2600' ? ' fit' : '' %>">
-            <% if (config.hasShot(s.id)) { %><img src="<%= config.shot(s.id) %>" alt="A frame from romdev's <%= s.name %> example game" loading="lazy"><% } else { %><span class="off"><%= s.name %></span><% } %>
+            <% if (config.hasShot(s.id)) { %><img src="<%= config.shot(s.id) %>" alt="<%= s.credit ? s.credit[0] + ' running in romdev' : 'A frame from romdev\'s ' + s.name + ' example game' %>" loading="lazy"><% } else { %><span class="off"><%= s.name %></span><% } %>
           </div>
           <div class="body">
             <div class="meta"><h3><%= s.name %></h3><span><%= s.year %></span></div>
             <span class="kit"><%= s.kit %></span>
             <p><%= s.note %></p>
+            <% if (s.credit) { %><p class="credit">Pictured: <a href="<%= s.credit[1] %>"><%= s.credit[0] %></a> (<%= s.credit[2] %>)</p><% } %>
             <div class="rate">
               <span class="r-<%= s.build %>">Build: <%= s.build %></span>
               <% if (s.hack !== '-') { %><span class="r-<%= s.hack %>">Hack: <%= s.hack %></span><% } %>

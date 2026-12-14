@@ -177,6 +177,7 @@ pre .c { color: var(--on-plum-2); }
 .sys .meta { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); font-size: 15px; }
 .sys .kit { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-2); }
 .sys p { font-size: 16px; }
+.sys .credit { font-size: 14px; color: var(--ink-2); }
 .rate { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .rate span { font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
 .rate .r-Easiest, .rate .r-Easy { background: #c9ecd5; border-color: #9fd8b2; color: #0f4a26; }
