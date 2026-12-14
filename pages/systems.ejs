@@ -35,7 +35,7 @@
             <div class="meta"><h3><%= s.name %></h3><span><%= s.year %></span></div>
             <span class="kit"><%= s.kit %></span>
             <p><%= s.note %></p>
-            <% if (s.credit) { %><p class="credit">Pictured: <a href="<%= s.credit[1] %>"><%= s.credit[0] %></a> (<%= s.credit[2] %>)</p><% } %>
+            <% if (s.credit) { %><p class="credit">Pictured: <a href="<%= s.credit[1] %>" target="_blank" rel="noopener"><%= s.credit[0] %></a> (<%= s.credit[2] %>)</p><% } %>
             <div class="rate">
               <span class="r-<%= s.build %>">Build: <%= s.build %></span>
               <% if (s.hack !== '-') { %><span class="r-<%= s.hack %>">Hack: <%= s.hack %></span><% } %>
