@@ -84,11 +84,137 @@
   ];
 %>
 
-<section class="band">
+<%
+  // Real output, captured from romdev's own examples on 2026-12-14 (romdev.org/img/features).
+  const palette = '#000000 #242424 #ff9224 #920000 #ffdb24 #db9200 #929292 #dbdbdb #ffffff #ffffff #ffffff #ffffff #ffffff #ffffff #ffffff #ffffff #000000 #24b649 #924924 #6d2400 #6d6d6d #b6b6b6 #db0000 #ff0000 #ff0000 #ff0000 #ff0000 #ff0000 #ff0000 #ff0000 #ff0000 #ff0000 #000000 #db6d24 #ffb692 #240049 #49246d #240024 #00db00 #00ff00 #00ff00 #00ff00 #00ff00 #00ff00 #00ff00 #00ff00 #00ff00 #00ff00 #000000 #000024 #000049 #00006d #000092 #0000b6 #0000db #0000ff #0000ff #0000ff #0000ff #0000ff #0000ff #0000ff #0000ff #0000ff'.split(' ');
+  const sprites = [[0,24,184,24],[1,120,168,26],[2,200,144,26],[3,280,120,26],[4,232,184,27],[5,304,184,27]];
+  const decompiled = `int4 fn_target(int4 param_1)
+{
+  uint2 *puVar1;
+
+  *puRam00001dc4 = *puRam00001dc0;
+  *puRam00001dc0 = ~*puRam00001dc8 & 0x3ff;
+  puVar1 = puRam00001dcc;
+  *puRam00001dcc = 0;
+  if (*(char *)((int4)puVar1 + 5) != '\\0') {
+    param_1 = func_0x00001c00(puVar1[1]);
+    if (param_1 == 0) {
+      *(char *)(puVar1 + 2) = *(char *)(puVar1 + 2) + -1;
+    }
+    else {
+      *(xunknown1 *)(puVar1 + 2) = *(xunknown1 *)((int4)puVar1 + 5);
+      *puVar1 = *puRam00001dc0;
+    }
+    ...
+  }
+  return param_1;
+}`;
+  const timing = [['Frame, end to end', 5.77, 8.02], ['CPU', 1.50, 2.83], ['GPU', 3.89, 4.69]];
+%>
+
+<section class="band hero-f">
   <div class="wrap">
     <div class="head">
-      <h1>Everything romdev does</h1>
-      <p class="sub"><%= config.tools %> tools, each a verb with an operation, such as <code>memory({op:'search'})</code> or <code>disasm({target:'cfg'})</code>. Your agent calls them; they work just as well by hand or from scripts. This page describes romdevtools <%= config.version %>, the current release on npm.</p>
+      <h1>What romdev does</h1>
+      <p class="sub"><%= config.tools %> tools that build, run, open up and prove retro games. Every picture on this page is real romdev output, captured from its own example games. The full list of tools is <a href="#kit">further down</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band plum show-band">
+  <div class="wrap show">
+    <div class="show-pic">
+      <div class="layers">
+        <figure><img src="/img/features/genesis-frame.png" alt="A frame of the Genesis platformer example"><figcaption>The frame</figcaption></figure>
+        <figure><img src="/img/features/genesis-plane-a.png" alt="Plane A of the same frame: the platforms and ground"><figcaption>Plane A</figcaption></figure>
+        <figure><img src="/img/features/genesis-plane-b.png" alt="Plane B of the same frame: the sunset and mountains"><figcaption>Plane B</figcaption></figure>
+      </div>
+      <div class="swatches" aria-label="The four live palette lines">
+        <% palette.forEach(c => { %><i style="background:<%= c %>"></i><% }) %>
+      </div>
+      <table class="oam">
+        <thead><tr><th>Sprite</th><th>x</th><th>y</th><th>Tile</th></tr></thead>
+        <tbody><% sprites.forEach(([n, x, y, t]) => { %><tr><td><%= n %></td><td><%= x %></td><td><%= y %></td><td><%= t %></td></tr><% }) %></tbody>
+      </table>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Inspect</p>
+      <h2>Take any frame apart</h2>
+      <p>Pause the Genesis platformer mid-run and ask what the video chip is drawing. romdev hands back each background plane as a picture, the four live palette lines and every sprite in the table, read straight from the emulator&rsquo;s memory.</p>
+      <p class="calls"><code>background({view:'map', plane:'A'})</code> <code>palette({source:'live'})</code> <code>sprites({op:'inspect'})</code></p>
+      <p class="muted">There are matching views for tiles, the CPU and the sound chips.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band show-band">
+  <div class="wrap show flip">
+    <div class="show-pic">
+<pre class="code"><%= decompiled %></pre>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Decompile</p>
+      <h2>Read code nobody left you</h2>
+      <p>This is romdev&rsquo;s decompiler on the GBA shoot-&rsquo;em-up&rsquo;s ROM, with no symbols. <code>0x1dc8</code> points at <code>0x04000130</code>, the GBA&rsquo;s KEYINPUT register: the function saves last frame&rsquo;s buttons, reads the new ones and handles key repeat.</p>
+      <p class="calls"><code>disasm({target:'functions'})</code> <code>disasm({target:'decompile'})</code></p>
+      <p class="muted">Rizin and Ghidra&rsquo;s decompiler, on 18 platforms. Where a jump table defeats it, <code>breakpoint({on:'jumptable'})</code> runs the game to find the targets.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band plum show-band">
+  <div class="wrap show">
+    <div class="show-pic">
+      <div class="evidence">
+        <img src="/img/features/nes-recompile-verify.png" alt="Three panels: the NES game on the emulator, the recompiled WebAssembly cart, and their difference, which is blank">
+        <div class="ev-labels"><span>Emulator</span><span>Recompiled to WebAssembly</span><span>Difference</span></div>
+      </div>
+      <div class="stats">
+        <div><b>100%</b><span>of pixels match, on all 4 checked frames</span></div>
+        <div><b>0</b><span>bytes differ in RAM, video RAM, palette or sprite table</span></div>
+        <div><b>600/600</b><span>audio frames identical</span></div>
+      </div>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Recompile</p>
+      <h2>Turn a ROM into native code, and prove it</h2>
+      <p>One call statically recompiled the NES platformer into a WebAssembly cart in under a second. A second call ran both side by side for 3,420 frames and compared everything, then fed the cart the wrong input to show the check can fail.</p>
+      <p class="calls"><code>disasm({target:'recompile', emit:'wasmcart'})</code> <code>frame({op:'verifyRecompile'})</code></p>
+      <p class="muted">NES, SNES, Game Boy, Game Boy Color, GBA, Master System, Game Gear and Genesis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band show-band">
+  <div class="wrap show flip">
+    <div class="show-pic">
+      <div class="bars">
+        <% timing.forEach(([name, p50, p95]) => { %>
+        <div class="bar-row">
+          <span class="bar-name"><%= name %></span>
+          <div class="bar-track"><i class="p95" style="width:<%= (p95 / 8.33 * 100).toFixed(1) %>%"></i><i class="p50" style="width:<%= (p50 / 8.33 * 100).toFixed(1) %>%"></i></div>
+          <span class="bar-val"><b><%= p50.toFixed(1) %></b> / <%= p95.toFixed(1) %> ms</span>
+        </div>
+        <% }) %>
+        <div class="bar-axis"><span>0</span><span>8.33 ms = 120 fps</span></div>
+        <p class="bar-key"><i class="k50"></i> median &nbsp; <i class="k95"></i> 95th percentile &nbsp;&middot;&nbsp; 240 frames, 1080p, WebGPU, Radeon 890M</p>
+      </div>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Measure</p>
+      <h2>Know where the frame time goes</h2>
+      <p>Bike Mesa, a 3D WebAssembly game, timed over 240 frames in one call: wall clock, CPU and GPU per frame, with the GPU&rsquo;s own timestamp queries and the card it ran on.</p>
+      <p class="calls"><code>frame({op:'timing'})</code> <code>frame({op:'flash'})</code></p>
+      <p class="muted">A/B variants interleave in the same run, and the flash check tests a stretch of play against photosensitivity limits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kit">
+  <div class="wrap">
+    <div class="head">
+      <h2>The full kit</h2>
+      <p class="sub">Each tool is a verb with an operation, such as <code>memory({op:'search'})</code> or <code>disasm({target:'cfg'})</code>. Your agent calls them; they work just as well by hand or from scripts. This describes romdevtools <%= config.version %>, the current release on npm.</p>
     </div>
     <nav class="jump" aria-label="Sections">
       <% sections.forEach(([id, title]) => { %><a href="#<%= id %>"><%= title %></a><% }) %>

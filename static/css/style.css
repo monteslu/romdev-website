@@ -220,3 +220,58 @@ footer small { color: var(--on-plum-2); font-size: 14px; display: block; margin-
   .cmd { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- features showcase ---------- */
+.hero-f { padding-bottom: clamp(24px, 3vw, 40px); }
+.show { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.show.flip .show-pic { order: 2; }
+.show-text { display: grid; gap: 16px; align-content: center; }
+.show-text p { font-size: 18px; }
+.eyebrow { font: 700 16px/1 'Pixelify Sans', sans-serif; color: var(--red); }
+.plum .eyebrow { color: #ff6b7d; }
+.calls { display: flex; flex-wrap: wrap; gap: 8px; }
+.calls code { background: rgba(127,127,160,.16); padding: 4px 8px; border-radius: 6px; font-size: 13.5px; }
+.plum .calls code { background: rgba(255,255,255,.1); color: #fff; }
+.show-text code { overflow-wrap: anywhere; }
+.layers { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 10px; align-items: end; }
+.layers figure { margin: 0; display: grid; gap: 6px; }
+.layers img { width: 100%; image-rendering: pixelated; border-radius: 8px; background: #000; }
+.layers figcaption { font-size: 13px; color: var(--on-plum-2); }
+.swatches { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; margin-top: 16px; }
+.swatches i { aspect-ratio: 1; border-radius: 3px; display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.oam { width: 100%; margin-top: 16px; border-collapse: collapse; font: 13px/1.4 'JetBrains Mono', monospace; color: var(--on-plum-2); }
+.oam th { text-align: left; font-weight: 500; color: #fff; padding: 4px 8px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.oam td { padding: 3px 8px; border-bottom: 1px solid rgba(255,255,255,.06); }
+pre.code { font-size: 13.5px; line-height: 1.55; padding: 20px 22px; border-radius: 14px; max-height: 520px; }
+.evidence img { width: 100%; image-rendering: pixelated; border-radius: 10px; background: #000; }
+.ev-labels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; font-size: 13px; color: var(--on-plum-2); text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.stats div { border-top: 2px solid rgba(255,255,255,.25); padding-top: 10px; display: grid; gap: 4px; }
+.stats b { font: 700 clamp(26px, 3vw, 36px)/1 'Pixelify Sans', sans-serif; color: #fff; }
+.stats span { font-size: 14px; color: var(--on-plum-2); }
+.bars { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: grid; gap: 16px; }
+.bar-row { display: grid; grid-template-columns: 9em minmax(0, 1fr) 8.5em; gap: 14px; align-items: center; }
+.bar-name { font-weight: 600; }
+.bar-track { position: relative; height: 26px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+.bar-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.bar-track .p95, .bar-key .k95 { background: color-mix(in srgb, var(--red) 30%, transparent); }
+.bar-track .p50, .bar-key .k50 { background: var(--red); }
+.bar-val { font: 14px 'JetBrains Mono', monospace; color: var(--ink-2); }
+.bar-val b { color: var(--ink); }
+.bar-axis { display: flex; justify-content: space-between; margin-left: calc(9em + 14px); margin-right: calc(8.5em + 14px); font-size: 13px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 6px; }
+.bar-key { font-size: 13px; color: var(--ink-2); }
+.bar-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+@media (max-width: 980px) {
+  .show { grid-template-columns: minmax(0, 1fr); }
+  .show.flip .show-pic { order: 0; }
+}
+@media (max-width: 600px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bar-axis { margin: 0; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .layers { grid-template-columns: minmax(0, 1fr); }
+}
+code, pre, .mono, .oam, .bar-val { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.swatches { max-width: 360px; gap: 2px; }
+.swatches i { border-radius: 2px; }
+pre.code { font-size: 12.5px; }
