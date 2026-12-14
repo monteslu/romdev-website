@@ -33,6 +33,7 @@ module.exports = {
   install: 'npx romdevtools',
   npm: 'https://www.npmjs.com/package/romdevtools',
   github: 'https://github.com/monteslu/romdev',
+  discord: 'https://discord.gg/y7fBeNWBrX',
   mcp: 'http://127.0.0.1:7331/mcp',
   // the published npm version this site describes, and its tool count
   version: '0.162.0',

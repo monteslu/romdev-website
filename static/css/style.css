@@ -321,3 +321,10 @@ code, pre, .mono, .oam, .bar-val { font-variant-ligatures: none; font-feature-se
 .swatches { max-width: 360px; gap: 2px; }
 .swatches i { border-radius: 2px; }
 pre.code { font-size: 12.5px; }
+/* five header links fit one row on a phone */
+@media (max-width: 600px) {
+  .top nav { gap: 12px; font-size: 15px; }
+}
+@media (max-width: 380px) {
+  .top nav { gap: 10px; font-size: 14px; }
+}

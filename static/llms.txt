@@ -37,5 +37,6 @@ Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Gam
 
 - Source and full README: https://github.com/monteslu/romdev
 - npm package: https://www.npmjs.com/package/romdevtools
+- Discord (questions, help, show your game): https://discord.gg/y7fBeNWBrX
 - Systems: https://romdev.org/systems.html
 - Features: https://romdev.org/features.html
