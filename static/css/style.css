@@ -167,6 +167,12 @@ nav a[aria-current] { border-color: var(--red); }
 
 /* ---------- make / take apart ---------- */
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+.proof { margin: 14px 0 22px; display: grid; gap: 10px; }
+.proof .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.proof .trio, .proof img.wide { background: var(--plum); padding: 6px; border-radius: 10px; }
+.proof .shot { position: relative; aspect-ratio: 256 / 222; overflow: hidden; border-radius: 4px; background: #000; }
+.proof img.wide { width: 100%; image-rendering: pixelated; }
+.proof figcaption { font-size: 15px; color: var(--ink-2); }
 .list { display: grid; gap: 0; }
 .list > div { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .list h3 { font-size: 19px; }

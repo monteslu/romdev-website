@@ -115,6 +115,12 @@
   <div class="wrap two">
     <div>
       <div class="col-head"><h2>Make new games</h2></div>
+      <figure class="proof">
+        <div class="trio">
+          <% [['msx', 'MSX'], ['gametank', 'GameTank'], ['gg', 'Game Gear']].forEach(([id, label]) => { %><span class="shot"><img src="<%= config.shot(id) %>" alt="A frame from romdev's <%= label %> example game" loading="lazy"></span><% }) %>
+        </div>
+        <figcaption>Forkable examples on MSX, GameTank and Game&nbsp;Gear.</figcaption>
+      </figure>
       <div class="list">
         <div><h3>Start from a working game</h3><p>Starter projects, a sound API, a music demo and five genre examples per classic platform, with toolchains from cc65 and SDCC to SGDK, PVSnesLib, libtonc, libdragon and PSn00bSDK.</p></div>
         <div><h3>Art and sound in native formats</h3><p>PNGs, Aseprite, Tiled and GIF become tiles, tilemaps and palettes. Audio becomes SNES BRR, Genesis XGM2, GBA maxmod or NES FamiTone2 data.</p></div>
@@ -124,6 +130,10 @@
     </div>
     <div>
       <div class="col-head"><h2>Take old ones apart</h2></div>
+      <figure class="proof">
+        <img class="wide" src="/img/features/nes-recompile-verify.png" alt="Three panels: an NES game on the emulator, the same game recompiled to WebAssembly, and their difference, which is blank" loading="lazy">
+        <figcaption>An NES ROM on the emulator, recompiled to WebAssembly, and the difference: none. <a href="/features.html">How it was checked</a></figcaption>
+      </figure>
       <div class="list">
         <div><h3>Find the byte that matters</h3><p>Value search, breakpoints and access traces, sprite, palette and sound-chip inspectors, and a bundled cheat database that works as a labeled RAM map.</p></div>
         <div><h3>Read the code</h3><p>Rizin and Ghidra&rsquo;s decompiler on 18 platforms: functions, control-flow graphs, cross-references and C pseudocode. Running the game resolves the jump tables static tools give up on.</p></div>

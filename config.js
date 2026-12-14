@@ -39,6 +39,7 @@ module.exports = {
   tools: 38,
   systems,
   // frames from romdev's own example games, captured through romdev (static/img/games)
-  shot: (id) => `/img/games/${id}.png`,
+  // the two 3D frames are WebP (a sixth of the PNG's size); the pixel-art frames stay lossless PNG
+  shot: (id) => `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
   hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank'].includes(id),
 };
