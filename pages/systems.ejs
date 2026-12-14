@@ -20,10 +20,13 @@
     <div class="head">
       <h1>19 systems, one server</h1>
       <p class="sub">Every system builds, runs and inspects through the same tools. <b>Build</b> is how much friction to expect writing a new game with romdev&rsquo;s examples and libraries today; <b>Hack</b> is modifying an existing one. To ship something fast, start with Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, Master&nbsp;System, Game&nbsp;Gear, C64 or PICO-8. To modify a game, Genesis and Game&nbsp;Boy are the gentlest.</p>
+      <nav class="jump" aria-label="System groups">
+        <% tiers.forEach(([tier, title]) => { %><a href="#tier-<%= tier %>"><%= title %> <b><%= config.systems.filter(s => s.tier === tier).length %></b></a><% }) %>
+      </nav>
     </div>
 
     <% tiers.forEach(([tier, title, blurb]) => { %>
-    <div class="tier">
+    <div class="tier" id="tier-<%= tier %>">
       <div class="head"><h2><%= title %></h2><p class="sub"><%= blurb %></p></div>
       <div class="grid">
         <% config.systems.filter(s => s.tier === tier).forEach(s => { %>

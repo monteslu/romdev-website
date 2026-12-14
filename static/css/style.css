@@ -1,6 +1,11 @@
 /* romdev: console-plastic grey, deep plum screens, one red accent.
    Pixelify Sans for titles, Jost for text, JetBrains Mono for commands. */
 
+/* Self-hosted variable fonts (latin), all SIL Open Font License. */
+@font-face { font-family: 'Jost'; font-weight: 400 600; font-display: swap; src: url(/fonts/jost.woff2) format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 700; font-display: swap; src: url(/fonts/pixelify-sans.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrains-mono.woff2) format('woff2'); }
+
 :root {
   color-scheme: light dark;
   --bg: light-dark(#dedbe6, #16122a);
@@ -12,6 +17,7 @@
   --on-plum: #f1eefa;
   --on-plum-2: #b8b0d8;
   --red: #e0263d;
+  --red-text: light-dark(#bd142b, #ff7a8a); /* the accent at text contrast */
   --line: light-dark(#c4c0d0, #342c55);
   --radius: 14px;
 }
@@ -27,7 +33,10 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
-a:hover { color: var(--red); }
+a:hover { color: var(--red-text); }
+.plum a:hover { color: #ff8f9c; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--plum); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; color: #fff; }
 h1, h2, h3 { font-family: 'Pixelify Sans', 'Jost', sans-serif; font-weight: 700; margin: 0; }
 h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -0.5px; }
 h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; }
@@ -79,11 +88,12 @@ nav a[aria-current] { border-color: var(--red); }
   max-width: 460px;
   box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 10px 30px -12px rgba(36,28,64,.6);
 }
+.plum .cmd { background: #17112c; }
 .cmd .dollar { color: var(--on-plum-2); }
 .cmd span.c { flex: 1; }
 .copy {
   font: 600 14px/1 'Jost', sans-serif; letter-spacing: .3px;
-  background: var(--red); color: #fff; border: 0; border-radius: 9px;
+  background: #c81e35; color: #fff; border: 0; border-radius: 9px;
   padding: 0 16px; min-height: 44px; cursor: pointer;
 }
 .copy:hover { filter: brightness(1.08); }
@@ -97,7 +107,7 @@ nav a[aria-current] { border-color: var(--red); }
 }
 .btn.solid { background: var(--ink); color: var(--bg); }
 .btn.solid:hover { background: var(--red); border-color: var(--red); color: #fff; }
-.btn:hover { color: var(--red); border-color: var(--red); }
+.btn:hover { color: var(--red-text); border-color: var(--red-text); }
 
 /* the screen: real frames in a console-plum bezel */
 .screen {
@@ -168,7 +178,7 @@ nav a[aria-current] { border-color: var(--red); }
 /* ---------- connect ---------- */
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .way { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; align-content: start; }
-.way .kind { font: 700 15px/1 'Pixelify Sans', sans-serif; color: var(--red); }
+.way .kind { font: 700 15px/1 'Pixelify Sans', sans-serif; color: var(--red-text); }
 .way p { color: var(--ink-2); }
 pre {
   margin: 0; overflow-x: auto;
@@ -208,6 +218,7 @@ pre .c { color: var(--on-plum-2); }
 .jump { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
 .jump a { flex: none; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
 .jump a:hover { border-color: var(--red); }
+.jump a b { color: var(--ink-2); font-weight: 500; margin-left: 4px; }
 .fsec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(24px, 4vw, 64px); padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--line); }
 .fsec:first-of-type { border-top: 0; }
 .fsec .lead h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 12px; }
@@ -250,8 +261,8 @@ footer small { color: var(--on-plum-2); font-size: 14px; display: block; margin-
 .show.flip .show-pic { order: 2; }
 .show-text { display: grid; gap: 16px; align-content: center; }
 .show-text p { font-size: 18px; }
-.eyebrow { font: 700 16px/1 'Pixelify Sans', sans-serif; color: var(--red); }
-.plum .eyebrow { color: #ff6b7d; }
+.eyebrow { font: 700 16px/1 'Pixelify Sans', sans-serif; color: var(--red-text); }
+.plum .eyebrow { color: #ff8f9c; }
 .calls { display: flex; flex-wrap: wrap; gap: 8px; }
 .calls code { background: rgba(127,127,160,.16); padding: 4px 8px; border-radius: 6px; font-size: 13.5px; }
 .plum .calls code { background: rgba(255,255,255,.1); color: #fff; }

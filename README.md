@@ -22,8 +22,12 @@ pages/          # EJS templates → HTML pages
   systems.ejs   # system grid (19 systems, PICO-8, wasmcart, jsgame)
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
-static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents) and
-                # img/games/ (frames of romdev's example games, captured through romdev)
+static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents),
+                # fonts/ (Jost, Pixelify Sans, JetBrains Mono: latin woff2, SIL OFL, self-hosted),
+                # img/games/ (frames of romdev's example games, captured through romdev),
+                # img/loop/ (the home page session: gb/platformer forked, edited and played
+                # through romdev), img/features/ and img/og.png (the social card, rendered
+                # from the same frames)
 dist/           # Generated output (gitignored)
 ```
 
