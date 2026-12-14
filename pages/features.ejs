@@ -129,13 +129,19 @@
         <figure><img src="/img/features/genesis-plane-a.png" alt="Plane A of the same frame: the platforms and ground"><figcaption>Plane A</figcaption></figure>
         <figure><img src="/img/features/genesis-plane-b.png" alt="Plane B of the same frame: the sunset and mountains"><figcaption>Plane B</figcaption></figure>
       </div>
-      <div class="swatches" aria-label="The four live palette lines">
-        <% palette.forEach(c => { %><i style="background:<%= c %>"></i><% }) %>
+      <div class="inspect-data">
+        <div>
+          <p>The live palette, four lines of 16</p>
+          <div class="swatches" role="img" aria-label="The four live palette lines, 16 colours each">
+            <% palette.forEach(c => { %><i style="background:<%= c %>"></i><% }) %>
+          </div>
+        </div>
+        <table class="oam">
+          <caption class="sr">The sprite table</caption>
+          <thead><tr><th scope="col">Sprite</th><th scope="col">x</th><th scope="col">y</th><th scope="col">Tile</th></tr></thead>
+          <tbody><% sprites.forEach(([n, x, y, t]) => { %><tr><td><%= n %></td><td><%= x %></td><td><%= y %></td><td><%= t %></td></tr><% }) %></tbody>
+        </table>
       </div>
-      <table class="oam">
-        <thead><tr><th>Sprite</th><th>x</th><th>y</th><th>Tile</th></tr></thead>
-        <tbody><% sprites.forEach(([n, x, y, t]) => { %><tr><td><%= n %></td><td><%= x %></td><td><%= y %></td><td><%= t %></td></tr><% }) %></tbody>
-      </table>
     </div>
     <div class="show-text">
       <p class="eyebrow">Inspect</p>
