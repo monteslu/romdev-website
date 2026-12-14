@@ -1,11 +1,44 @@
+// Site-wide values and the system list. Facts follow the romdev README and the published
+// romdevtools on npm (the version below); update both together.
+const systems = [
+  // tier: classic | 3d | new | native. build/hack: the README's ratings ('-' = no romhack tooling beyond analysis)
+  { id: 'gb', name: 'Game Boy', year: 1989, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'classic', note: 'The recommended starting point.' },
+  { id: 'gbc', name: 'Game Boy Color', year: 1998, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'classic', note: 'The Game Boy toolchain plus CGB colour.' },
+  { id: 'c64', name: 'Commodore 64', year: 1982, kit: 'C / 6502 asm (cc65)', build: 'Easy', hack: '-', tier: 'classic', note: 'Forgiving hardware and decades of documentation. Boots on the open MEGA65 ROMs.' },
+  { id: 'sms', name: 'Master System', year: 1985, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: 'Medium', tier: 'classic', note: 'Simple Z80 and VDP; a near twin of the Game Gear.' },
+  { id: 'gg', name: 'Game Gear', year: 1990, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: 'Medium', tier: 'classic', note: 'The Master System VDP with a smaller window and 12-bit colour.' },
+  { id: 'msx', name: 'MSX / MSX2', year: 1983, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: '-', tier: 'classic', note: 'Z80 with the TMS9918/V9938 VDPs. Runs on the open C-BIOS.' },
+  { id: 'genesis', name: 'Genesis / Mega Drive', year: 1988, kit: 'C (SGDK) / 68000 asm', build: 'Medium', hack: 'Easy', tier: 'classic', note: 'Flat 68000 addressing and no bank switching make it the easiest to hack.' },
+  { id: 'snes', name: 'Super Nintendo', year: 1990, kit: 'C (PVSnesLib) / 65816 asm (asar)', build: 'Medium', hack: 'Medium', tier: 'classic', note: 'The mental model lists the PVSnesLib traps that render nothing.' },
+  { id: 'pce', name: 'PC Engine', year: 1987, kit: 'C / HuC6280 asm (cc65)', build: 'Medium', hack: '-', tier: 'classic', note: 'romdev ships a direct-register helper library; HuCards need no BIOS.' },
+  { id: 'gba', name: 'Game Boy Advance', year: 2001, kit: 'C (libtonc, libgba)', build: 'Medium', hack: '-', tier: 'classic', note: '32-bit ARM with a large hardware surface, and the most readable decompiler output.' },
+  { id: 'lynx', name: 'Atari Lynx', year: 1989, kit: 'C / 6502 asm (cc65)', build: 'Medium', hack: '-', tier: 'classic', note: 'The Suzy/Mikey sprite engine, with few references.' },
+  { id: 'gametank', name: 'GameTank', year: 2024, kit: 'C / 6502 asm (cc65)', build: 'Medium', hack: '-', tier: 'classic', note: 'Open-hardware W65C02S console: a blitter-drawn 128x128 framebuffer and a second 65C02 for audio.' },
+  { id: 'nes', name: 'NES / Famicom', year: 1983, kit: 'C / 6502 asm (cc65)', build: 'Hard', hack: 'Medium', tier: 'classic', note: 'The PPU is unforgiving. Many games store data plainly, and the disassembler is mapper-aware.' },
+  { id: 'atari7800', name: 'Atari 7800', year: 1986, kit: 'C / 6502 asm (cc65)', build: 'Hard', hack: 'Hard', tier: 'classic', note: 'MARIA display-list graphics with sparse documentation.' },
+  { id: 'atari2600', name: 'Atari 2600', year: 1977, kit: '6502 asm (dasm)', build: 'Hardest', hack: 'Hard', tier: 'classic', note: 'No framebuffer, 128 bytes of RAM, every scanline cycle-counted.' },
+  { id: 'n64', name: 'Nintendo 64', year: 1996, kit: 'C (mips gcc, libdragon)', build: 'Hard', hack: '-', tier: '3d', note: 'Drawn on your GPU through parallel-n64’s glide64.' },
+  { id: 'ps1', name: 'PlayStation', year: 1994, kit: 'C (mips gcc, PSn00bSDK)', build: 'Hard', hack: '-', tier: '3d', note: 'Drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.' },
+  { id: 'dreamcast', name: 'Dreamcast', year: 1998, kit: 'C (sh gcc)', build: 'Hard', hack: '-', tier: '3d', note: 'Bare-metal C on Flycast with its reios HLE BIOS, drawn on your GPU.' },
+  { id: 'sync32', name: 'sync32', year: 2026, kit: 'C (arm-none-eabi, Cortex-M33)', build: 'Easy', hack: '-', tier: 'new', note: 'An open RP2350-based console: a flat framebuffer and a function-pointer ABI. No PPU, tilemaps or banking.' },
+  { id: 'pico8', name: 'PICO-8', year: 2015, kit: 'Lua (FAKE-08)', build: 'Easiest', hack: 'Easy', tier: 'new', note: 'Carts are Lua source, so building is packaging and hacking is editing.' },
+  { id: 'wasmcart', name: 'wasmcart', year: 2026, kit: 'Any language that targets WebAssembly', build: 'Easy', hack: '-', tier: 'native', note: 'Bring your compiler; romdev runs, measures, inspects and packs the .wasc cart, with GL and WebGPU.' },
+  { id: 'jsgame', name: 'jsgame', year: 2024, kit: 'JavaScript (canvas, WebGL2)', build: 'Easy', hack: '-', tier: 'native', note: 'JavaScript games run like carts, with V8 introspection.' },
+];
+
 module.exports = {
   title: 'romdev',
-  tagline: 'Vibe-code real retro games.',
-  description: 'One command and your coding agent can build, run, debug and reverse-engineer real ROMs for 19 consoles and computers, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8. No SDK installs. No emulator setup.',
+  tagline: 'Your coding agent makes real retro games.',
+  description: 'romdev is a tool server that lets your coding agent build, run, debug, reverse-engineer and recompile games for 19 consoles and computers, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8. Real ROMs that run on real hardware, with nothing else to install.',
   install: 'npx romdevtools',
   npm: 'https://www.npmjs.com/package/romdevtools',
   github: 'https://github.com/monteslu/romdev',
   mcp: 'http://127.0.0.1:7331/mcp',
-  // the tool count in the romdev README ("romdev exposes N tools")
+  // the published npm version this site describes, and its tool count
+  version: '0.156.3',
   tools: 38,
+  systems,
+  // frames from romdev's own example games, captured through romdev (static/img/games)
+  shot: (id) => `/img/games/${id}.png`,
+  hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8'].includes(id),
 };

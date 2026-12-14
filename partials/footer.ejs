@@ -1,19 +1,33 @@
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
+  <footer class="band plum">
+    <div class="wrap">
       <div>
-        <span class="footer-logo">&#9632; romdev</span>
-        <p class="footer-note">Bundled WASM emulators + toolchains, shipped over npm. Same on Linux, Windows, macOS (Node&nbsp;24+).</p>
+        <a href="/" class="brand" aria-label="romdev home"><span class="pads" aria-hidden="true"><i></i><i></i><i></i><i></i></span>romdev</a>
+        <small>romdevtools <%= config.version %> on npm. Linux, Windows and macOS, Node 24 or newer. romdev&rsquo;s own code is MIT; the bundled emulators and toolchains keep their own licences.</small>
       </div>
-      <div class="footer-links">
-        <a href="<%= config.npm %>" target="_blank" rel="noopener">npm</a>
-        <a href="<%= config.github %>" target="_blank" rel="noopener">GitHub</a>
+      <nav aria-label="Footer">
         <a href="/systems.html">Systems</a>
         <a href="/features.html">Features</a>
-      </div>
+        <a href="/llms.txt">For agents</a>
+        <a href="<%= config.npm %>">npm</a>
+        <a href="<%= config.github %>">GitHub</a>
+      </nav>
     </div>
-    <p class="footer-copy">Made by <a href="https://github.com/monteslu" target="_blank" rel="noopener">monteslu</a> &middot; MIT (bundled tools under their own licences) &middot; PRESS START</p>
   </footer>
+
+  <script>
+    {
+      for (const b of document.querySelectorAll('[data-copy]')) {
+        b.addEventListener('click', () => {
+          navigator.clipboard.writeText(b.dataset.copy).then(() => {
+            const old = b.textContent;
+            b.textContent = 'Copied';
+            setTimeout(() => { b.textContent = old; }, 1400);
+          });
+        });
+      }
+    }
+  </script>
 </body>
 </html>

@@ -16,13 +16,14 @@ also rebuild on file changes.
 ## Structure
 
 ```
-config.js       # Site config (title, install command, links)
+config.js       # Site config: install command, links, the published version and the system list
 pages/          # EJS templates → HTML pages
   index.ejs     # Hero + how-it-works + feature cards
   systems.ejs   # system grid (19 systems, PICO-8, wasmcart, jsgame)
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
-static/         # copied to dist/: css/style.css (8-bit stylesheet) and llms.txt (setup steps for agents)
+static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents) and
+                # img/games/ (frames of romdev's example games, captured through romdev)
 dist/           # Generated output (gitignored)
 ```
 

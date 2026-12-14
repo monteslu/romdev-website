@@ -1,135 +1,122 @@
 <%#
 {
   "title": "Features",
-  "description": "The full romdev tool surface: build, run, drive, inspect, romhack, decompile, byte-exact rebuild, static recompilation, matching decompilation and measurement, over MCP, an Agent Skill or plain HTTP."
+  "nav": "features",
+  "description": "Everything romdev does, grouped by job: building games, art and sound, running and playing, testing and measuring, inspecting, romhacking, analysis and decompilation, rebuilding and recompiling, matching decompilation, WebAssembly games and connecting your agent."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
+<%
+  // Every item below maps to a tool and operation in the published romdevtools (config.version).
+  const sections = [
+    ['make', 'Make a game', 'Every tool your agent needs to go from an idea to a ROM, with nothing to install.', [
+      ['Fork a working example', 'Each classic platform has starter projects, a sound API, a music demo on its usual engine and five genre examples: platformer, shoot-&rsquo;em-up, puzzle, sports and racing. The 3D consoles, GameTank, sync32 and PICO-8 have genre examples too. <code>examples({op:\'fork\'})</code> copies one as your game, renamed, building before you change a line.'],
+      ['Build, run and look in one call', '<code>build({output:\'run\'})</code> compiles the project, loads it, runs it and returns a screenshot. Build errors come back as a list of file, line and message.'],
+      ['Bundled toolchains', 'cc65, SDCC, RGBDS, asar, dasm, gcc and binutils for 68000, ARM, MIPS and SH-4, SGDK, PVSnesLib, libtonc, libgba, libdragon and PSn00bSDK, all as WebAssembly. ROMs get the checksums and headers hardware needs.'],
+      ['Hardware docs in the session', 'Each platform has a mental model and a troubleshooting guide, read with <code>platform({op:\'doc\'})</code>, plus code snippets for its hardware idioms to graft from other examples.'],
+      ['Tiny patches', '<code>assembleSnippet</code> assembles a few instructions to bytes for any of the CPUs, for a quick patch or a hook.'],
+      ['Ship it', 'The output is a standard ROM, disk or cart image. <code>cart</code> wraps, splits and identifies ROM files and packs disk images.']
+    ]],
+    ['assets', 'Art and sound', 'Bring your own assets and get the platform&rsquo;s native data back.', [
+      ['PNG to tiles', '<code>encodeArt</code> quantizes a PNG to the platform&rsquo;s palette and turns it into tiles, tilemaps and palettes, in row order or hardware sprite order.'],
+      ['Editor files and other ROMs', '<code>importArt</code> reads Aseprite and LibreSprite, Tiled, GIF and TexturePacker files, or lifts tiles out of a source ROM.'],
+      ['Sprites from a running game', '<code>sprites({op:\'capture\'})</code> lifts a multi-sprite character out of the screen, and the sprite pipeline groups, previews and emits it as C.'],
+      ['Audio encoders', '<code>encodeAudio</code> produces SNES BRR and SPC data, Genesis XGM2, GBA maxmod soundbanks, NES FamiTone2, and note tables for the Game Boy, C64, Lynx, Atari 7800, Master System, Game Gear and sync32 sound chips.'],
+      ['Palettes', 'A platform&rsquo;s master palette, the running game&rsquo;s live palette, or any palette from Lospec.']
+    ]],
+    ['run', 'Run and play', 'libretro emulator cores compiled to WebAssembly, with the 3D consoles drawn on your real GPU.', [
+      ['Frames and screenshots', 'Step frames, take screenshots or crops, and compare two runs side by side.'],
+      ['Input', 'Hold or press buttons, run timed sequences and per-frame timelines, navigate menus by watching for screen changes, and type on the C64 keyboard. Spatial button names map to the right physical button on every system.'],
+      ['Save states and saves', 'Save and load states in memory or on disk, diff them, and import or export battery saves and disk images.'],
+      ['A window for you', '<code>playtest()</code> opens an SDL window with gamepad support on the running game while the agent keeps working. <code>romdevtools-cli play game.gba</code> is a plain emulator too.'],
+      ['Watch it live', '<code>/livestream</code> shows every session&rsquo;s tool calls and frames in a browser, so you can see what your agent is doing.']
+    ]],
+    ['test', 'Test and measure', 'Ways for an agent to prove a change works without asking you to look.', [
+      ['Is it rendering?', '<code>frame({op:\'verify\'})</code> says whether a game is drawing, without needing to read the picture.'],
+      ['Golden regression runs', '<code>regression</code> records observations at checkpoints of an input script, then re-runs it after a change and reports what moved.'],
+      ['Play until something happens', '<code>runUntil</code> steps until a memory value or the screen matches a condition; <code>recordSession</code> samples screenshots and memory over a run.'],
+      ['Frame timing', '<code>frame({op:\'timing\'})</code> reports per-frame wall, CPU and GPU time over a span of frames in one call, with A/B variants and the GPU that did the work. On sync32 it counts CPU cycles per frame with a profile by function.'],
+      ['Photosensitive flashes', '<code>frame({op:\'flash\'})</code> checks a stretch of play against the WCAG 2.3.1 and Harding flash limits, with a strobe control that must fail.'],
+      ['Record a range', '<code>frame({op:\'record\'})</code> captures a range of frames to one file.']
+    ]],
+    ['inspect', 'Inspect and debug', 'See inside the running machine: memory, CPU, video and sound.', [
+      ['Memory', 'Read and write every region, snapshot and diff it, search for values the way a cheat finder does, classify unknown bytes, and trace where a value came from.'],
+      ['Breakpoints and traces', '<code>breakpoint</code> stops on a write, a read or a program counter. <code>watch</code> logs every hit over many frames: memory access, address ranges, PCs, DMA and copies.'],
+      ['CPU', 'Read and set registers, single-step, trace instructions, and call a routine inside the ROM, such as the game&rsquo;s own decompressor.'],
+      ['Video', 'Decode sprites, tiles, tilemaps, palettes and the video chip&rsquo;s registers into named fields.'],
+      ['Sound', '<code>audioDebug</code> decodes each sound chip&rsquo;s channels into notes, duty and volume, and records the music to transcribe it.'],
+      ['Debug symbols', 'Build with debug info and resolve names to addresses and back, or see the whole memory map.']
+    ]],
+    ['hack', 'Romhack', 'Modify existing games, with a playbook that covers every platform.', [
+      ['A labeled RAM map for free', 'A bundled cheat database names the known memory addresses and code sites of the games it covers, loaded one platform at a time. Make your own codes too.'],
+      ['Guarded patches', '<code>romPatch</code> writes bytes only if the bytes you expect are there, finds free space and pointers, relocates data, splices CHR and fixes headers.'],
+      ['Text in custom fonts', '<code>text</code> learns a game&rsquo;s own character encoding, then finds and encodes strings in it.'],
+      ['Re-inject compressed assets', 'Edit graphics or data that the game stores compressed, and put them back.']
+    ]],
+    ['analysis', 'Analysis and decompilation', 'Rizin and Ghidra&rsquo;s decompiler compiled to WebAssembly, on 18 platforms including the MIPS and SH-4 3D consoles.', [
+      ['A map in one call', '<code>symbols({op:\'analyze\'})</code> maps a ROM&rsquo;s structure with Rizin, with no symbols or map file needed.'],
+      ['Graphs and references', 'Auto-detected functions, control-flow graphs and deep cross-references, with pointer-table and access scans.'],
+      ['C pseudocode', '<code>disasm({target:\'decompile\'})</code> emits C with the hardware registers named. Most readable on ARM and 68000.'],
+      ['Jump tables, by running the game', '<code>breakpoint({on:\'jumptable\'})</code> runs the game through a computed-jump dispatcher and records where it lands, which no static tool can do.']
+    ]],
+    ['rebuild', 'Rebuild and recompile', 'Turn a ROM back into source you can rebuild, or into a native WebAssembly game.', [
+      ['Byte-exact rebuild', '<code>disasm({target:\'project\'})</code> disassembles a whole ROM into a project, and <code>build({output:\'reassemble\'})</code> rebuilds it byte-identical, on all 15 classic systems. A length-changing edit is refused, never silently corrupted.'],
+      ['Static recompilation', '<code>disasm({target:\'recompile\', emit:\'wasmcart\'})</code> recompiles a whole NES, SNES (coprocessor carts included), Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, GBA, Master&nbsp;System, Game&nbsp;Gear or Genesis ROM into a WebAssembly cart.'],
+      ['Verified frame by frame', '<code>frame({op:\'verifyRecompile\'})</code> checks the recompiled cart against the emulator in pixels, memory and audio, with controls that must fail. The differ and the fuzzer find a divergence down to the instruction.'],
+      ['Porting between platforms', 'Run the original and a port side by side, diff their RAM and rendering state frame by frame, and get one verdict on how the port is doing.']
+    ]],
+    ['decomp', 'Matching decompilation', 'Recover C that compiles back to the original bytes.', [
+      ['N64 and PlayStation projects', '<code>decomp</code> drives a splat-based project: candidate C from m2c, compiled with the project&rsquo;s original compiler, compared per instruction, searched with the permuter and checked against the whole ROM.'],
+      ['No Python, no make', 'splat, spimdisasm, rabbitizer, m2c and the permuter run as JavaScript and WebAssembly in process, with KMC gcc, EGCS and PS1 gcc as WebAssembly. SGI&rsquo;s IDO is proprietary: build it once from the repository or point romdev at your own.']
+    ]],
+    ['native', 'WebAssembly and JavaScript games', 'Not just emulators: native game formats run through the same loop.', [
+      ['wasmcart', 'WebAssembly games written in any language, with GL and WebGPU rendering. <code>wasm</code> checks a cart against the spec, reads its exports, debug state and memory, and sends it debug commands.'],
+      ['jsgame', 'JavaScript canvas and WebGL games run like carts, with V8 introspection.'],
+      ['Pack', '<code>pack</code> builds the distributable <code>.wasc</code> or <code>.jsgame</code> archive.'],
+      ['Active Bezels', '<code>.ab</code> companion packages read a game&rsquo;s memory every frame and draw maps and HUDs around it; romdev returns the composite and the raw frame together.']
+    ]],
+    ['connect', 'Connect', 'One server, three ways in, all generated from one tool registry.', [
+      ['MCP', 'Streamable HTTP at <code>http://127.0.0.1:7331/mcp</code>, for Claude Code, Codex CLI, opencode or any MCP client.'],
+      ['Agent Skill', 'The server writes its own <code>SKILL.md</code>; save it to your agent&rsquo;s skills folder.'],
+      ['Plain HTTP', '<code>POST /tool/{name}</code> with a session header. <code>/openapi.json</code> describes every tool and <code>/documentation</code> is a browsable console.'],
+      ['Many agents at once', 'Each session gets its own emulator in its own process, so several agents can share one server. Agents can file defects they hit with <code>feedback</code>, to a local log.']
+    ]]
+  ];
+%>
 
-<section class="page-head">
-  <p class="hero-kicker">&#128736; THE&nbsp;FULL&nbsp;LOOP</p>
-  <h1 class="page-title">One tool surface, whole pipeline</h1>
-  <p class="page-lead">Build &#8594; run &#8594; see &#8594; drive &#8594; inspect &#8594; patch &#8594; iterate. <strong><%= config.tools %> tools</strong>, each a verb with an operation, such as <span class="code">memory(&#123;op:'search'&#125;)</span> or <span class="code">disasm(&#123;target:'cfg'&#125;)</span>. Your agent calls them over <strong>MCP</strong>, through the <strong>Agent&nbsp;Skill</strong> the server ships, or over <strong>plain HTTP</strong>. They work just as well by hand or from scripts.</p>
-</section>
-
-<section class="feat-list">
-  <div class="feat">
-    <div class="feat-num">01</div>
-    <div class="feat-body">
-      <h3>Building</h3>
-      <p>Per-platform toolchains compiled to WebAssembly: <span class="code">cc65</span>, <span class="code">SDCC</span>, <span class="code">RGBDS</span>, <span class="code">asar</span>, <span class="code">dasm</span>, gcc and binutils for 68000, ARM, MIPS and SH-4, <span class="code">SGDK</span>, <span class="code">PVSnesLib</span>, <span class="code">libtonc</span>, <span class="code">libdragon</span>, <span class="code">PSn00bSDK</span> and more. Fork a working example with <span class="code">examples(&#123;op:'fork'&#125;)</span> (starter projects, a sound API, a music demo and five genre examples per classic platform), then <span class="code">build(&#123;output:'run'&#125;)</span> builds, loads, runs and screenshots it in one call. Output ROMs get the checksums and headers real hardware needs.</p>
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h1>Everything romdev does</h1>
+      <p class="sub"><%= config.tools %> tools, each a verb with an operation, such as <code>memory({op:'search'})</code> or <code>disasm({target:'cfg'})</code>. Your agent calls them; they work just as well by hand or from scripts. This page describes romdevtools <%= config.version %>, the current release on npm.</p>
     </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">02</div>
-    <div class="feat-body">
-      <h3>Assets &amp; audio</h3>
-      <p>PNG &#8594; tiles, tilemaps and palettes; Aseprite/LibreSprite, Tiled, GIF and TexturePacker importers; <span class="code">sprites(&#123;op:'capture'&#125;)</span> lifts a multi-sprite character out of a running game. Audio encoders for SNES BRR, Genesis XGM2, GBA maxmod soundbanks, NES FamiTone2 and note tables for the other sound chips.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">03</div>
-    <div class="feat-body">
-      <h3>Running, seeing &amp; driving</h3>
-      <p>libretro cores as WebAssembly, with the N64, PlayStation and Dreamcast drawn on your real GPU. Step frames, screenshot, drive input on a schedule, save and restore states. <span class="code">frame(&#123;op:'verify'&#125;)</span> says whether a game is really rendering without anyone looking at the picture.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">04</div>
-    <div class="feat-body">
-      <h3>A human in the loop</h3>
-      <p><span class="code">playtest()</span> opens an SDL window with gamepad support on the running game while the agent keeps working, and <span class="code">/livestream</span> shows every session's tool calls and frames live in a browser. <span class="code">romdevtools-cli play game.gba</span> is a plain emulator too.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">05</div>
-    <div class="feat-body">
-      <h3>Reverse engineering &amp; romhacking</h3>
-      <p>The value-search loop (<span class="code">memory(&#123;op:'search'&#125;)</span>), read, write and execution breakpoints, single-stepping and coverage traces, sprite, palette, tilemap, CPU and sound-chip inspectors, a bundled cheat database as a labeled RAM map, ROM patching that re-injects compressed assets, custom-font text tools, and a cross-platform romhacking playbook.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">06</div>
-    <div class="feat-body">
-      <h3>Analysis &amp; decompilation</h3>
-      <p>Rizin and Ghidra&#39;s decompiler compiled to WebAssembly, on 18 platforms including the MIPS and SH-4 3D consoles: function detection, control-flow graphs, cross-references and C pseudocode with hardware registers named. <span class="code">breakpoint(&#123;on:'jumptable'&#125;)</span> runs the game to resolve the computed-jump dispatchers static tools give up on.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">07</div>
-    <div class="feat-body">
-      <h3>Byte-exact rebuild</h3>
-      <p>Disassemble a whole ROM into a rebuildable project, edit it, then <span class="code">build(&#123;output:'reassemble'&#125;)</span> rebuilds a <strong>byte-identical ROM in one call</strong>, on all 15 classic 2D systems. A length-changing edit is refused, never silently corrupted.</p>
-    </div>
-  </div>
-
-  <div class="feat highlight">
-    <div class="feat-num">08</div>
-    <div class="feat-body">
-      <h3>Static recompilation <span class="tag-new">NEW</span></h3>
-      <p><span class="code">disasm(&#123;target:'recompile', emit:'wasmcart'&#125;)</span> recompiles a whole NES, SNES (coprocessor carts included), Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, GBA, Master&nbsp;System, Game&nbsp;Gear or Genesis ROM into a WebAssembly cart. <span class="code">frame(&#123;op:'verifyRecompile'&#125;)</span> checks it against the emulator frame by frame (pixels, memory and audio, with controls that must fail), and the differ finds a divergence down to the instruction.</p>
-    </div>
-  </div>
-
-  <div class="feat highlight">
-    <div class="feat-num">09</div>
-    <div class="feat-body">
-      <h3>Matching decompilation <span class="tag-new">NEW</span></h3>
-      <p><span class="code">decomp(&#123;op&#125;)</span> drives a splat-based N64 or PlayStation decomp project: candidate C from m2c, compiled with the project&#39;s original compiler, compared per instruction, searched with the permuter and checked against the full ROM. All in process as JavaScript and WebAssembly; no Python, make or host compiler.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">10</div>
-    <div class="feat-body">
-      <h3>Measuring</h3>
-      <p><span class="code">frame(&#123;op:'timing'&#125;)</span> reports per-frame wall, CPU and GPU time over a span of frames in one call, with A/B variants. <span class="code">frame(&#123;op:'flash'&#125;)</span> checks a range for photosensitive flashing against WCAG 2.3.1, and <span class="code">frame(&#123;op:'record'&#125;)</span> captures a range of frames to one file.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">11</div>
-    <div class="feat-body">
-      <h3>Native game runtimes</h3>
-      <p>The same loop hosts <strong>wasmcart</strong> (<span class="code">.wasc</span>, WebAssembly games from any language, GL and WebGPU) and <strong>jsgame</strong> (JavaScript canvas and WebGL games), with cart introspection through <span class="code">wasm(&#123;op&#125;)</span>.</p>
-    </div>
-  </div>
-
-  <div class="feat">
-    <div class="feat-num">12</div>
-    <div class="feat-body">
-      <h3>Active Bezels</h3>
-      <p><span class="code">.ab</span> companion packages read a game&#39;s memory every frame and draw a composite scene around it, such as maps and HUDs. romdev returns the composite and the raw frame together so a bezel can be checked against the game.</p>
-    </div>
+    <nav class="jump" aria-label="Sections">
+      <% sections.forEach(([id, title]) => { %><a href="#<%= id %>"><%= title %></a><% }) %>
+    </nav>
   </div>
 </section>
 
-<section class="cta-band">
-  <h2 class="cta-title">The deliverable is the ROM</h2>
-  <p class="cta-note">A standard, hardware-valid <span class="code">.nes</span> / <span class="code">.gb</span> / <span class="code">.md</span> / <span class="code">.sfc</span> / <span class="code">.gba</span> that runs on other emulators, flash carts and real hardware. The bundled cores are the development instrument, not the runtime you ship.</p>
-  <div class="terminal terminal-sm">
-    <div class="terminal-body">
-      <p><span class="prompt">$</span> <span class="cmd"><%= config.install %></span></p>
+<section class="band light" style="padding-block: 8px clamp(48px,7vw,104px)">
+  <div class="wrap">
+    <% sections.forEach(([id, title, lead, items]) => { %>
+    <div class="fsec" id="<%= id %>">
+      <div class="lead"><h2><%= title %></h2><p><%- lead %></p></div>
+      <div class="items">
+        <% items.forEach(([name, text]) => { %><div><h3><%- name %></h3><p><%- text %></p></div><% }) %>
+      </div>
     </div>
-    <button class="copy-btn" data-copy="<%= config.install %>">COPY</button>
+    <% }) %>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
-        var old = btn.textContent; btn.textContent = 'COPIED!'; btn.classList.add('copied');
-        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1400);
-      });
-    });
-  });
-</script>
+<section class="band plum">
+  <div class="wrap">
+    <div class="head">
+      <h2>The deliverable is the ROM</h2>
+      <p class="sub">A standard, hardware-valid <code>.nes</code>, <code>.gb</code>, <code>.md</code>, <code>.sfc</code> or <code>.gba</code> that runs on other emulators, flash carts and real hardware. The bundled cores are the development instrument, not what you ship.</p>
+    </div>
+    <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
+  </div>
+</section>
 
 <%- include(partials + 'footer.ejs', { config }) %>

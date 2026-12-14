@@ -1,140 +1,63 @@
 <%#
 {
   "title": "Systems",
-  "description": "The 19 consoles and computers romdev supports, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8 and two native WebAssembly game runtimes. Pick your platform."
+  "nav": "systems",
+  "description": "The 19 consoles and computers romdev supports, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8 and two WebAssembly game runtimes, each with how hard it is to build for and to hack."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
+<%
+  const tiers = [
+    ['classic', 'The classics', 'All 15 get forkable genre examples, a music engine, byte-exact rebuildable disassembly and the full romhacking kit. NES, SNES, Game Boy, Game Boy Color, GBA, Master System, Game Gear and Genesis ROMs can also be statically recompiled into WebAssembly.'],
+    ['3d', 'The 3D consoles', 'Rendered on your real GPU (headless OpenGL ES, no browser), with full analysis and decompilation. N64 and PlayStation also get matching decompilation projects with the original compilers.'],
+    ['new', 'New and fantasy', 'A modern open console and the gentlest on-ramp there is.'],
+    ['native', 'WebAssembly and JavaScript games', 'Not emulated: these run natively through the same load, step, screenshot and input loop.']
+  ];
+%>
 
-<section class="page-head">
-  <p class="hero-kicker">&#9654; SELECT&nbsp;YOUR&nbsp;PLATFORM</p>
-  <h1 class="page-title">19 systems, one server</h1>
-  <p class="page-lead">Every system below builds, runs and inspects through the same tools. The rating is how much friction to expect <em>building a new game</em> with romdev's examples and libraries today. To ship something fast, start with Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, Master&nbsp;System, Game&nbsp;Gear, C64 or PICO-8. To modify an existing game, Genesis and Game&nbsp;Boy are the gentlest.</p>
-</section>
-
-<section class="tier">
-  <h2 class="tier-title"><span class="tier-badge">8-BIT &amp; 16-BIT</span> The classics</h2>
-  <div class="grid">
-    <% [
-      ['Game Boy','1989','C / SM83 asm (SDCC, RGBDS)','easy','The recommended start. Simple hardware, mature tooling, and easy to hack.'],
-      ['Game Boy Color','1998','C / SM83 asm (SDCC, RGBDS)','easy','The Game Boy toolchain plus CGB colour.'],
-      ['Commodore 64','1982','C / 6502 asm (cc65)','easy','Forgiving hardware and decades of docs. Boots on the open MEGA65 ROMs.'],
-      ['Master System','1985','C / Z80 asm (SDCC)','easy','Simple Z80 and VDP. Near twin of the Game Gear.'],
-      ['Game Gear','1990','C / Z80 asm (SDCC)','easy','The Master System VDP with a smaller window and 12-bit colour.'],
-      ['MSX / MSX2','1983','C / Z80 asm (SDCC)','easy','Z80 with the TMS9918/V9938 VDPs. Runs on the open C-BIOS.'],
-      ['Genesis / Mega Drive','1988','C (SGDK) / 68000 asm','med','SGDK is a real C engine. Flat addressing makes it the easiest to hack.'],
-      ['Super Nintendo','1990','C (PVSnesLib) / 65816 asm (asar)','med','65816 and Mode 7. The mental model lists PVSnesLib&#39;s &ldquo;renders nothing&rdquo; traps.'],
-      ['PC Engine','1987','C / HuC6280 asm (cc65)','med','A direct-register helper library ships with romdev. HuCards need no BIOS.'],
-      ['Game Boy Advance','2001','C (libtonc, libgba)','med','32-bit ARM with a large hardware surface; the clearest decompiler output.'],
-      ['Atari Lynx','1989','C / 6502 asm (cc65)','med','Colour handheld with the Suzy/Mikey sprite engine.'],
-      ['GameTank','2024','C / 6502 asm (cc65)','med','An open-hardware W65C02S console: a blitter-drawn 128x128 framebuffer and a second 65C02 for audio.'],
-      ['NES / Famicom','1983','C / 6502 asm (cc65)','hard','The PPU is unforgiving. Many games store data plainly, and the disassembler is mapper-aware.'],
-      ['Atari 7800','1986','C / 6502 asm (cc65)','hard','MARIA display-list graphics with sparse documentation.'],
-      ['Atari 2600','1977','6502 asm (dasm)','hardest','No framebuffer, 128 bytes of RAM, every scanline cycle-counted. Brutal, iconic.']
-    ].forEach(function (s) { %>
-    <article class="sys-card diff-<%= s[3] %>">
-      <div class="sys-top">
-        <span class="sys-year"><%= s[1] %></span>
-        <span class="sys-diff"><%= s[3].toUpperCase() %></span>
-      </div>
-      <h3 class="sys-name"><%= s[0] %></h3>
-      <p class="sys-tool"><%= s[2] %></p>
-      <p class="sys-desc"><%- s[4] %></p>
-    </article>
-    <% }) %>
-  </div>
-  <p class="tier-note">All 15 classic systems get byte-exact rebuildable disassembly, and NES, SNES, Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, GBA, Master&nbsp;System, Game&nbsp;Gear and Genesis ROMs can be <strong>statically recompiled</strong> into WebAssembly carts.</p>
-</section>
-
-<section class="tier">
-  <h2 class="tier-title"><span class="tier-badge alt">3D</span> The deep end</h2>
-  <div class="grid grid-3">
-    <% [
-      ['Nintendo 64','1996','C (mips gcc, libdragon)','MIPS R4300 with the RDP/RSP, drawn on your GPU through parallel-n64&#39;s glide64.'],
-      ['PlayStation','1994','C (mips gcc, PSn00bSDK)','MIPS R3000, drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.'],
-      ['Dreamcast','1998','C (sh gcc)','SH-4 and PowerVR2. Bare-metal C on Flycast with its reios HLE BIOS.']
-    ].forEach(function (s) { %>
-    <article class="sys-card diff-hard">
-      <div class="sys-top">
-        <span class="sys-year"><%= s[1] %></span>
-        <span class="sys-diff">3D</span>
-      </div>
-      <h3 class="sys-name"><%= s[0] %></h3>
-      <p class="sys-tool"><%= s[2] %></p>
-      <p class="sys-desc"><%- s[3] %></p>
-    </article>
-    <% }) %>
-  </div>
-  <p class="tier-note">The 3D consoles render through your <strong>real GPU</strong> (headless OpenGL ES, no browser) and get full analysis and decompilation. N64 and PlayStation also get <strong>matching decompilation</strong> projects with the original compilers.</p>
-</section>
-
-<section class="tier">
-  <h2 class="tier-title"><span class="tier-badge fantasy">NEW &amp; FANTASY</span> Pure vibes</h2>
-  <div class="grid grid-3">
-    <article class="sys-card diff-easy">
-      <div class="sys-top">
-        <span class="sys-year">2015</span>
-        <span class="sys-diff">EASIEST</span>
-      </div>
-      <h3 class="sys-name">PICO-8</h3>
-      <p class="sys-tool">Lua (FAKE-08)</p>
-      <p class="sys-desc">The gentlest on-ramp: carts are Lua source, so building is packaging and hacking is editing. Runs on the open FAKE-08 player.</p>
-    </article>
-    <article class="sys-card diff-easy">
-      <div class="sys-top">
-        <span class="sys-year">2026</span>
-        <span class="sys-diff">EASY</span>
-      </div>
-      <h3 class="sys-name">sync32</h3>
-      <p class="sys-tool">C (arm-none-eabi, Cortex-M33)</p>
-      <p class="sys-desc">An open RP2350-based console: a flat framebuffer and a function-pointer ABI. No PPU, tilemaps or banking.</p>
-    </article>
-  </div>
-</section>
-
-<section class="tier">
-  <h2 class="tier-title"><span class="tier-badge alt">NATIVE</span> WebAssembly and JavaScript games</h2>
-  <div class="grid grid-3">
-    <article class="sys-card diff-easy">
-      <div class="sys-top">
-        <span class="sys-year">2026</span>
-        <span class="sys-diff">EASY</span>
-      </div>
-      <h3 class="sys-name">wasmcart</h3>
-      <p class="sys-tool">Any language that targets WASM</p>
-      <p class="sys-desc">Bring your own compiler; romdev runs, measures, inspects and packs the <span class="code">.wasc</span> cart, with GL and WebGPU rendering.</p>
-    </article>
-    <article class="sys-card diff-easy">
-      <div class="sys-top">
-        <span class="sys-year">2024</span>
-        <span class="sys-diff">EASY</span>
-      </div>
-      <h3 class="sys-name">jsgame</h3>
-      <p class="sys-tool">JavaScript (canvas, WebGL2)</p>
-      <p class="sys-desc">JavaScript games run like carts in the same load, step, screenshot and input loop, with V8 introspection.</p>
-    </article>
-  </div>
-</section>
-
-<section class="cta-band">
-  <h2 class="cta-title">Grab a platform and go</h2>
-  <div class="terminal terminal-sm">
-    <div class="terminal-body">
-      <p><span class="prompt">$</span> <span class="cmd"><%= config.install %></span></p>
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h1>19 systems, one server</h1>
+      <p class="sub">Every system builds, runs and inspects through the same tools. <b>Build</b> is how much friction to expect writing a new game with romdev&rsquo;s examples and libraries today; <b>Hack</b> is modifying an existing one. To ship something fast, start with Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, Master&nbsp;System, Game&nbsp;Gear, C64 or PICO-8. To modify a game, Genesis and Game&nbsp;Boy are the gentlest.</p>
     </div>
-    <button class="copy-btn" data-copy="<%= config.install %>">COPY</button>
+
+    <% tiers.forEach(([tier, title, blurb]) => { %>
+    <div class="tier">
+      <div class="head"><h2><%= title %></h2><p class="sub"><%= blurb %></p></div>
+      <div class="grid">
+        <% config.systems.filter(s => s.tier === tier).forEach(s => { %>
+        <article class="sys" id="<%= s.id %>">
+          <div class="shot<%= s.id === 'atari2600' ? ' fit' : '' %>">
+            <% if (config.hasShot(s.id)) { %><img src="<%= config.shot(s.id) %>" alt="A frame from romdev's <%= s.name %> example game" loading="lazy"><% } else { %><span class="off"><%= s.name %></span><% } %>
+          </div>
+          <div class="body">
+            <div class="meta"><h3><%= s.name %></h3><span><%= s.year %></span></div>
+            <span class="kit"><%= s.kit %></span>
+            <p><%= s.note %></p>
+            <div class="rate">
+              <span class="r-<%= s.build %>">Build: <%= s.build %></span>
+              <% if (s.hack !== '-') { %><span class="r-<%= s.hack %>">Hack: <%= s.hack %></span><% } %>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+    <% }) %>
+
+    <p class="sub" style="margin-top:48px">The Rizin and Ghidra analysis engine works on every system except sync32, whatever the Hack rating. Decompiler output is most readable on ARM (GBA) and 68000 (Genesis), good on Z80 and the MIPS and SH-4 consoles, and rough on the 6502 family.</p>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
-        var old = btn.textContent; btn.textContent = 'COPIED!'; btn.classList.add('copied');
-        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1400);
-      });
-    });
-  });
-</script>
+<section class="band plum">
+  <div class="wrap">
+    <div class="head">
+      <h2>Grab a platform and go</h2>
+      <p class="sub">Start the server, then ask your agent for a game on any of these.</p>
+    </div>
+    <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
+  </div>
+</section>
 
 <%- include(partials + 'footer.ejs', { config }) %>
