@@ -12,7 +12,7 @@
     ['make', 'Make a game', 'Every tool your agent needs to go from an idea to a ROM, with nothing to install.', [
       ['Fork a working example', 'Each classic platform has starter projects, a sound API, a music demo on its usual engine and five genre examples: platformer, shoot-&rsquo;em-up, puzzle, sports and racing. The 3D consoles, GameTank, sync32 and PICO-8 have genre examples too. <code>examples({op:\'fork\'})</code> copies one as your game, renamed, building before you change a line.'],
       ['Build, run and look in one call', '<code>build({output:\'run\'})</code> compiles the project, loads it, runs it and returns a screenshot. Build errors come back as a list of file, line and message.'],
-      ['Bundled toolchains', 'cc65, SDCC, RGBDS, asar, dasm, gcc and binutils for 68000, ARM, MIPS and SH-4, SGDK, PVSnesLib, libtonc, libgba, libdragon and PSn00bSDK, all as WebAssembly. ROMs get the checksums and headers hardware needs.'],
+      ['Bundled toolchains', 'cc65, SDCC, RGBDS, asar, dasm, gcc and binutils for 68000, ARM, MIPS and SH-4, SGDK, PVSnesLib, libtonc and libgba, all as WebAssembly, plus romdev’s own 3D helper libraries for PS1 and N64. ROMs get the checksums and headers hardware needs.'],
       ['Hardware docs in the session', 'Each platform has a mental model and a troubleshooting guide, read with <code>platform({op:\'doc\'})</code>, plus code snippets for its hardware idioms to graft from other examples.'],
       ['Tiny patches', '<code>assembleSnippet</code> assembles a few instructions to bytes for any of the CPUs, for a quick patch or a hook.'],
       ['Ship it', 'The output is a standard ROM, disk or cart image. <code>cart</code> wraps, splits and identifies ROM files and packs disk images.']
@@ -37,7 +37,7 @@
       ['Play until something happens', '<code>runUntil</code> steps until a memory value or the screen matches a condition; <code>recordSession</code> samples screenshots and memory over a run.'],
       ['Frame timing', '<code>frame({op:\'timing\'})</code> reports per-frame wall, CPU and GPU time over a span of frames in one call, with A/B variants and the GPU that did the work. On sync32 it counts CPU cycles per frame with a profile by function.'],
       ['Photosensitive flashes', '<code>frame({op:\'flash\'})</code> checks a stretch of play against the WCAG 2.3.1 and Harding flash limits, with a strobe control that must fail.'],
-      ['Record a range', '<code>frame({op:\'record\'})</code> captures a range of frames to one file.']
+      ['Record a range', '<code>frame({op:\'video\'})</code> writes an mp4 of a range of frames with the game audio in sync, and <code>frame({op:\'record\'})</code> keeps the raw frames.']
     ]],
     ['inspect', 'Inspect and debug', 'See inside the running machine: memory, CPU, video and sound.', [
       ['Memory', 'Read and write every region, snapshot and diff it, search for values the way a cheat finder does, classify unknown bytes, and trace where a value came from.'],

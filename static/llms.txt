@@ -24,7 +24,7 @@ Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Gam
 
 ## What the tools cover
 
-- Building: cc65, SDCC, RGBDS, asar, dasm, gcc for 68000/ARM/MIPS/SH-4, SGDK, PVSnesLib, libtonc, libdragon, PSn00bSDK; starter projects and genre examples per platform.
+- Building: cc65, SDCC, RGBDS, asar, dasm, gcc for 68000/ARM/MIPS/SH-4, SGDK, PVSnesLib, libtonc, and romdev's own psx.c and n64.c for PS1 and N64 3D; starter projects and genre examples per platform.
 - Assets and audio: PNG to tiles/tilemaps/palettes, Aseprite/Tiled/GIF/TexturePacker import, SNES BRR, Genesis XGM2, GBA maxmod, NES FamiTone2.
 - Running: libretro cores as WebAssembly (3D consoles on the GPU), frame stepping, screenshots, input schedules, save states, render verification.
 - Reverse engineering: value search, breakpoints, single-stepping, coverage, inspectors, a cheat database as a labeled RAM map, ROM patching, byte-exact rebuildable disassembly on 15 classic systems.
