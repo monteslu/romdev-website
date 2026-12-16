@@ -10,42 +10,43 @@
   // Every item below maps to a tool and operation in the published romdevtools (config.version).
   const sections = [
     ['make', 'Make a game', 'Go from an idea to a playable game without installing a separate toolchain.', [
-      ['Fork a working example', 'Each classic platform has starter projects, a sound API, a music demo on its usual engine and five genre examples: platformer, shoot-&rsquo;em-up, puzzle, sports and racing. Nintendo 64, PlayStation, Sega Saturn, Dreamcast, sync32 and PICO-8 have genre examples too. <code>examples({op:\'fork\'})</code> copies one as your game, renamed, building before you change a line.'],
+      ['Fork a working example', 'Each of the 25 game platforms has a platformer, shooter, puzzle, sports and racing game. List them with <code>examples({op:"list",platform:"gbc"})</code>. Fork a game to get editable source, hardware guides and the arguments to run or export it.'],
       ['Games to try', 'Collect gems in <a href="/#neon-pass">Neon Pass for Saturn</a>, jump between docks in <a href="/systems.html#dos">Star Ferry for DOS</a>, race mountain roads in <a href="/systems.html#psp">Azure Ridge for PSP</a>, fly through hoops in <a href="/systems.html#ps2">Prism Relay for PS2</a> or catch stars with the stylus in <a href="/systems.html#nds">Starfall for Nintendo DS</a>.'],
-      ['Build, run and look in one call', '<code>build({output:\'run\'})</code> compiles the project, loads it, runs it and returns a screenshot. Build errors come back as a list of file, line and message.'],
-      ['Toolchains', 'cc65, SDCC, RGBDS, asar, dasm, gcc and binutils for 68000, ARM, MIPS, SH-2 and SH-4, SGDK, PVSnesLib, libtonc and libgba, all as WebAssembly, plus romdev’s own 3D helper libraries for PS1 and N64. ROMs get the checksums and headers hardware needs.'],
-      ['Hardware docs in the session', 'Each platform has a mental model and a troubleshooting guide, read with <code>platform({op:\'doc\'})</code>, plus code snippets for its hardware idioms to graft from other examples.'],
-      ['Tiny patches', '<code>assembleSnippet</code> assembles a few instructions to bytes for any of the CPUs, for a quick patch or a hook.'],
+      ['Build, run and look in one call', 'Use <code>build</code> with <code>output:"run"</code> and a project path to compile, load and capture a frame. Add <code>play.steps</code> to drive the game before the screenshot.'],
+      ['Toolchains', 'Write DOS games in NASM or Smaller C, use the shared SuperH compiler for Saturn and Dreamcast, or build with cc65, SDCC, RGBDS, asar, dasm and GCC for 68000, ARM and MIPS. romdev supplies the tools for the target you choose.'],
+      ['Hardware docs in the session', 'Read the target&rsquo;s mental model and troubleshooting guide with <code>platform</code>. Check <code>platform({op:"capabilities",platform:"saturn"})</code> for the exact operations available on that system.'],
+      ['Tiny patches', 'On supported CPUs, <code>assembleSnippet</code> assembles a few instructions into bytes for a patch or hook.'],
       ['Ship it', 'The output is a standard ROM, disk or cart image. <code>cart</code> wraps, splits and identifies ROM files and packs disk images.']
     ]],
     ['assets', 'Art and sound', 'Bring your own assets and get the platform&rsquo;s native data back.', [
+      ['Built-in assets', 'Start with a sprite or sound cue. Try <code>encodeArt({stage:"pixel",intent:"homebrew",preset:"comet",inline:true})</code> or <code>encodeAudio({target:"gbc",preset:"glide"})</code>.'],
       ['PNG to tiles', '<code>encodeArt</code> quantizes a PNG to the platform&rsquo;s palette and turns it into tiles, tilemaps and palettes, in row order or hardware sprite order.'],
       ['Editor files and other ROMs', '<code>importArt</code> reads Aseprite and LibreSprite, Tiled, GIF and TexturePacker files, or lifts tiles out of a source ROM.'],
       ['Sprites from a running game', '<code>sprites({op:\'capture\'})</code> lifts a multi-sprite character out of the screen, and the sprite pipeline groups, previews and emits it as C.'],
       ['Audio encoders', '<code>encodeAudio</code> produces SNES BRR and SPC data, Genesis XGM2, GBA maxmod soundbanks, NES FamiTone2, and note tables for the Game Boy, C64, Lynx, Atari 7800, Master System, Game Gear and sync32 sound chips.'],
       ['Palettes', 'A platform&rsquo;s master palette, the running game&rsquo;s live palette, or any palette from Lospec.']
     ]],
-    ['run', 'Run and play', 'libretro emulator cores compiled to WebAssembly, with the 3D consoles drawn on your real GPU.', [
+    ['run', 'Run and play', 'Nintendo 64, PlayStation, Dreamcast and PSP use the GPU. Saturn and the PS2 starters render in software.', [
       ['Frames and screenshots', 'Step frames, take screenshots or crops, and compare two runs side by side.'],
-      ['Input', 'Hold or press buttons, run timed sequences and per-frame timelines, navigate menus by watching for screen changes, and type on the C64 keyboard. Spatial button names map to the right physical button on every system.'],
+      ['Input', 'Hold buttons, replay timed sequences or use a frame-by-frame timeline. Try DOS keyboard chords, the Nintendo DS stylus or a digital pad. Use <code>input({op:"layout",platform:"saturn"})</code> to see how controller buttons map to the Saturn starter.'],
       ['Save states and saves', 'Save and load states in memory or on disk, diff them, and import or export battery saves and disk images.'],
       ['A window for you', '<code>playtest()</code> opens an SDL window with gamepad support on the running game while the agent keeps working. <code>romdevtools-cli play game.gba</code> is a plain emulator too.'],
       ['Watch it live', '<code>/livestream</code> shows every session&rsquo;s tool calls and frames in a browser, so you can see what your agent is doing.']
     ]],
     ['test', 'Test and measure', 'Ways for an agent to prove a change works without asking you to look.', [
-      ['Is it rendering?', '<code>frame({op:\'verify\'})</code> says whether a game is drawing, without needing to read the picture.'],
+      ['Is it rendering?', 'Use <code>frame({op:"verify"})</code> to check the picture. For a movement test, have <code>input</code> review a region of the screen or track a distinctive pixel on the player as you steer.'],
       ['Golden regression runs', '<code>regression</code> records observations at checkpoints of an input script, then re-runs it after a change and reports what moved.'],
       ['Play until something happens', '<code>runUntil</code> steps until a memory value or the screen matches a condition; <code>recordSession</code> samples screenshots and memory over a run.'],
-      ['Frame timing', '<code>frame({op:\'timing\'})</code> reports per-frame wall, CPU and GPU time over a span of frames in one call, with A/B variants and the GPU that did the work. On sync32 it counts CPU cycles per frame with a profile by function.'],
-      ['Photosensitive flashes', '<code>frame({op:\'flash\'})</code> checks a stretch of play against the WCAG 2.3.1 and Harding flash limits, with a strobe control that must fail.'],
-      ['Record a range', '<code>frame({op:\'video\'})</code> writes an mp4 of a range of frames with the game audio in sync, and <code>frame({op:\'record\'})</code> keeps the raw frames.']
+      ['Frame timing', 'Measure wall and CPU time with <code>frame({op:"timing",frames:120})</code>. GPU timestamps are available on supported renderers. Compare two variants in one run or profile sync32 CPU cycles by function.'],
+      ['Photosensitive flashes', 'Use <code>frame({op:"flash"})</code> to flag potentially hazardous flashes in a captured sequence. Repeat for different levels and effects.'],
+      ['Record a range', '<code>frame({op:"video",frames:480,path:"/tmp/game.mp4"})</code> captures eight seconds at 60 Hz with game sound. Use <code>frame({op:"record"})</code> for raw frames.']
     ]],
     ['inspect', 'Inspect and debug', 'See inside the running machine: memory, CPU, video and sound.', [
-      ['Memory', 'Read and write every region, snapshot and diff it, search for values the way a cheat finder does, classify unknown bytes, and trace where a value came from.'],
+      ['Memory', 'List exposed regions with <code>memory({op:"regions"})</code>, search for changing values and compare snapshots. On Saturn, inspect high work RAM through <code>system_ram</code>.'],
       ['Breakpoints and traces', '<code>breakpoint</code> stops on a write, a read or a program counter. <code>watch</code> logs every hit over many frames: memory access, address ranges, PCs, DMA and copies.'],
-      ['CPU', 'Read and set registers, single-step, trace instructions, and call a routine inside the ROM, such as the game&rsquo;s own decompressor.'],
+      ['CPU', 'Inspect both Saturn SH-2s with <code>cpu({op:"read"})</code> and <code>cpu({op:"read",cpu:"slave"})</code>. The <code>running</code> flag distinguishes an idle slave. Other targets can support register edits, instruction stepping, traces and routine calls.'],
       ['Video', 'Decode sprites, tiles, tilemaps, palettes and the video chip&rsquo;s registers into named fields.'],
-      ['Sound', '<code>audioDebug</code> decodes each sound chip&rsquo;s channels into notes, duty and volume, and records the music to transcribe it.'],
+      ['Sound', 'Record the game mix with <code>audioDebug</code>. On supported chips, inspect individual voices to see notes, duty and volume.'],
       ['Debug symbols', 'Build with debug info and resolve names to addresses and back, or see the whole memory map.']
     ]],
     ['hack', 'Romhack', 'Explore and modify games on the classic systems.', [
@@ -55,12 +56,13 @@
       ['Re-inject compressed assets', 'Edit graphics or data that the game stores compressed, and put them back.']
     ]],
     ['analysis', 'Analysis and decompilation', 'Rizin and Ghidra&rsquo;s decompiler compiled to WebAssembly, on 18 platforms including the MIPS and SH-4 3D consoles.', [
+      ['DOS executables', 'Disassemble a COM or MZ entry point, inspect live CS:IP or map instructions back to file offsets. Apply MZ relocations to a temporary copy and keep the original bytes for patch checks.'],
       ['A map in one call', '<code>symbols({op:\'analyze\'})</code> maps a ROM&rsquo;s structure with Rizin, with no symbols or map file needed.'],
       ['Graphs and references', 'Auto-detected functions, control-flow graphs and deep cross-references, with pointer-table and access scans.'],
       ['C pseudocode', '<code>disasm({target:\'decompile\'})</code> emits C with the hardware registers named. Most readable on ARM and 68000.'],
       ['Jump tables, by running the game', '<code>breakpoint({on:\'jumptable\'})</code> runs the game through a computed-jump dispatcher and records where it lands, which no static tool can do.']
     ]],
-    ['rebuild', 'Rebuild and recompile', 'Turn a ROM back into source you can rebuild, or into a native WebAssembly game.', [
+    ['rebuild', 'Rebuild and recompile', 'Turn a ROM back into source you can rebuild, or into a WebAssembly game.', [
       ['Byte-exact rebuild', '<code>disasm({target:\'project\'})</code> disassembles a whole ROM into a project, and <code>build({output:\'reassemble\'})</code> rebuilds it byte-identical, on all 15 classic systems. A length-changing edit is refused, never silently corrupted.'],
       ['Static recompilation', '<code>disasm({target:\'recompile\', emit:\'wasmcart\'})</code> recompiles a whole NES, SNES (coprocessor carts included), Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, GBA, Master&nbsp;System, Game&nbsp;Gear or Genesis ROM into a WebAssembly cart.'],
       ['Verified frame by frame', '<code>frame({op:\'verifyRecompile\'})</code> checks the recompiled cart against the emulator in pixels, memory and audio, with controls that must fail. The differ and the fuzzer find a divergence down to the instruction.'],
@@ -70,19 +72,21 @@
       ['N64 and PlayStation projects', '<code>decomp</code> drives a splat-based project: candidate C from m2c, compiled with the project&rsquo;s original compiler, compared per instruction, searched with the permuter and checked against the whole ROM.'],
       ['No Python, no make', 'splat, spimdisasm, rabbitizer, m2c and the permuter run as JavaScript and WebAssembly in process, with KMC gcc, EGCS and PS1 gcc as WebAssembly. SGI&rsquo;s IDO is proprietary: build it once from the repository or point romdev at your own.']
     ]],
-    ['native', 'WebAssembly and JavaScript games', 'Not just emulators: native game formats run through the same loop.', [
+    ['native', 'WebAssembly and JavaScript games', 'Use the same input, capture and inspection tools for games that run directly in romdev.', [
       ['wasmcart', 'WebAssembly games written in any language, with GL and WebGPU rendering. <code>wasm</code> checks a cart against the spec, reads its exports, debug state and memory, and sends it debug commands.'],
       ['Replay a WebAssembly cart', 'Run <code>romdevtools replay --help</code> to test keyboard input from tick one, branch from a checkpoint or compare GL with WebGPU. A failed state assertion reports the frame, field, expected value and actual value.'],
+      ['Narrow down a failure', 'Scrub a recorded run, compare reports, minimize a failing input sequence or test rollback. Cartwheel projects can also run a headless CPU trace for comparison.'],
       ['jsgame', 'JavaScript canvas and WebGL games run like carts, with V8 introspection.'],
       ['Pack', '<code>pack</code> builds the distributable <code>.wasc</code> or <code>.jsgame</code> archive.'],
       ['Active Bezels', '<code>.ab</code> companion packages read a game&rsquo;s memory every frame and draw maps and HUDs around it; romdev returns the composite and the raw frame together.']
     ]],
     ['connect', 'Connect', 'One server, three ways in, all generated from one tool registry.', [
+      ['Find the right tool', 'Search by task with <code>catalog({op:"search",query:"capture gameplay"})</code>. Recover session context with <code>catalog({op:"status"})</code>.'],
       ['MCP', 'Streamable HTTP at <code>http://127.0.0.1:7331/mcp</code>, for Claude Code, Codex CLI, opencode or any MCP client.'],
-      ['Smaller context windows', 'Start with <code>ROMDEV_COMPACT=1 npx romdevtools</code> for shorter tool descriptions. Use <code>platform({op:"list",platform:"nes",slim:true})</code> to focus on one system.'],
-      ['Agent Skill', 'Download <code>/skills/romdev/SKILL.md</code> from the running server into your agent&rsquo;s skills folder.'],
-      ['Plain HTTP', '<code>POST /tool/{name}</code> with a session header. <code>/openapi.json</code> describes every tool and <code>/documentation</code> is a browsable console.'],
-      ['Many agents at once', 'Each session gets its own emulator in its own process, so several agents can share one server. Agents can file defects they hit with <code>feedback</code>, to a local log.']
+      ['Smaller context windows', 'Send <code>x-romdev-context: small</code> in one MCP client&rsquo;s HTTP headers. All tools stay discoverable. Ask for a single parameter with <code>catalog({op:"help",tool:"build",fields:["play"]})</code> or page through a starter with <code>examples</code>.'],
+      ['Agent Skill', 'The server generates <code>/skills/romdev/SKILL.md</code> from the tool registry. Append <code>?full=1</code> for the full reference.'],
+      ['Plain HTTP', 'Send JSON to <code>POST /tool/{name}</code> with an <code>x-romdev-session</code> header. Reuse that ID to keep playing the same game. Browse <code>/documentation</code> or read <code>/openapi.json</code>.'],
+      ['Many agents at once', 'Share one server and viewer. Give each task a session ID and use <code>host({op:"shutdown"})</code> when the task ends to release its resources.']
     ]]
   ];
 %>
@@ -119,7 +123,24 @@
   <div class="wrap">
     <div class="head">
       <h1>What romdev does</h1>
-      <p class="sub"><%= config.tools %> tools that build, run, open up and prove retro games. Every picture on this page is real romdev output, captured from its own example games. The full list of tools is <a href="#kit">further down</a>.</p>
+      <p class="sub"><%= config.tools %> tools for making, playing, testing and exploring retro games. Every picture on this page is real romdev output, captured from its own example games. The full list of tools is <a href="#kit">further down</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="playthrough">
+  <div class="wrap show flip">
+    <div class="show-pic outcomes">
+      <figure><img src="/img/features/racing-loss.png" width="320" height="224" alt="Sunline GP loss screen on Saturn"><figcaption>Throttle only</figcaption></figure>
+      <figure><img src="/img/features/racing-win.png" width="320" height="224" alt="Sunline GP victory screen on Saturn"><figcaption>Throttle and steering</figcaption></figure>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Playtest</p>
+      <h2>Can you beat the clock?</h2>
+      <p>In Sunline GP, holding the accelerator sends the car onto the shoulder. The clock runs out. Replay the race with timed steering inputs and the car clears all 16 sections just before time runs out.</p>
+      <p>romdev drove both runs, read the result from game memory and pressed Start to check that the race restarted. You can repeat those checks after changing the handling.</p>
+      <p class="calls"><code>saturn/racing</code> <code>input({op:"sequence",steps})</code></p>
+      <p class="muted">Saturn requires romdevtools 0.166.0 or later. <a href="/#neon-pass">See all six Saturn games</a>.</p>
     </div>
   </div>
 </section>
@@ -186,7 +207,7 @@
     </div>
     <div class="show-text">
       <p class="eyebrow">Recompile</p>
-      <h2>Turn a ROM into native code, and prove it</h2>
+      <h2>Compare a recompiled game with the original</h2>
       <p>One call statically recompiled the NES platformer into a WebAssembly cart in under a second. A second call ran both side by side for 3,420 frames and compared everything, then fed the cart the wrong input to show the check can fail.</p>
       <p class="calls"><code>disasm({target:'recompile', emit:'wasmcart'})</code> <code>frame({op:'verifyRecompile'})</code></p>
       <p class="muted">NES, SNES, Game Boy, Game Boy Color, GBA, Master System, Game Gear and Genesis.</p>
@@ -223,7 +244,7 @@
   <div class="wrap">
     <div class="head">
       <h2>The full kit</h2>
-      <p class="sub">Each tool is a verb with an operation, such as <code>memory({op:'search'})</code> or <code>disasm({target:'cfg'})</code>. Your agent calls them; they work just as well by hand or from scripts. This reference covers romdevtools <%= config.version %>.</p>
+      <p class="sub">Choose a tool and an operation, such as <code>memory({op:'search'})</code> or <code>disasm({target:'cfg'})</code>. Call them through your agent, a script or the HTTP console. This reference covers romdevtools <%= config.version %>.</p>
     </div>
     <nav class="jump" aria-label="Sections">
       <% sections.forEach(([id, title]) => { %><a href="#<%= id %>"><%= title %></a><% }) %>
@@ -247,8 +268,8 @@
 <section class="band plum">
   <div class="wrap">
     <div class="head">
-      <h2>The deliverable is the ROM</h2>
-      <p class="sub">A standard, hardware-valid <code>.nes</code>, <code>.gb</code>, <code>.md</code>, <code>.sfc</code> or <code>.gba</code> that runs on other emulators, flash carts and real hardware. The bundled cores are the development instrument, not what you ship.</p>
+      <h2>Export a game you can share</h2>
+      <p class="sub">Export a ROM, disc image or packaged game for your target. Classic projects can produce files such as <code>.nes</code>, <code>.gb</code> and <code>.gba</code>. The Saturn builder targets Yabause with BIOS emulation. Physical Saturn boot remains unverified.</p>
     </div>
     <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
   </div>
