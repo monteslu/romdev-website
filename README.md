@@ -19,12 +19,13 @@ also rebuild on file changes.
 config.js       # Site config: install command, links, the published version and the system list
 pages/          # EJS templates → HTML pages
   index.ejs     # Hero + how-it-works + feature cards
-  systems.ejs   # system grid (24 platforms grouped by hardware, plus wasmcart and jsgame)
+  systems.ejs   # system grid (25 platforms grouped by hardware, plus wasmcart and jsgame)
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
 static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents),
                 # fonts/ (Jost, Pixelify Sans, JetBrains Mono: latin woff2, SIL OFL, self-hosted),
                 # img/games/ (frames of romdev's example games, captured through romdev),
+                # video/ (gameplay with sound recorded through romdev),
                 # img/loop/ (the home page session: gb/platformer forked, edited and played
                 # through romdev), img/features/ and img/og.png (the social card, rendered
                 # from the same frames)

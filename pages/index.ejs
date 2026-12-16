@@ -2,14 +2,14 @@
 {
   "title": "Real retro games, made by your coding agent",
   "nav": "home",
-  "description": "Build and play games on 24 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2."
+  "description": "Build and play games on 25 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
 <%
   const hero = [
     ['snes', 'SNES'], ['gba', 'Game Boy Advance'], ['pce', 'PC Engine'],
-    ['gbc', 'Game Boy Color'], ['gba-racing', 'Game Boy Advance'], ['atari2600', 'Atari 2600'],
+    ['gbc', 'Game Boy Color'], ['saturn', 'Sega Saturn'], ['atari2600', 'Atari 2600'],
     ['genesis', 'Genesis'], ['pico8', 'PICO-8'], ['sync32', 'sync32']
   ];
   const shelf = ['nes', 'snes', 'genesis', 'psp', 'ps2', 'dos'];
@@ -26,12 +26,13 @@
       <div class="ctas">
         <a class="btn solid" href="/systems.html">Pick a system</a>
         <a class="btn" href="/features.html">Everything it does</a>
+        <a class="more" href="#neon-pass">Watch Neon Pass</a>
       </div>
     </div>
     <figure class="screen" style="margin:0">
       <div class="mosaic">
         <% hero.forEach(([id, label]) => { %>
-        <figure class="tile<%= id === 'atari2600' ? ' fit' : '' %>" style="margin:0"><img src="<%= config.shot(id) %>" alt="A frame from romdev's <%= label %> example game"><figcaption><%= label %></figcaption></figure>
+        <figure class="tile<%= ['atari2600', 'saturn'].includes(id) ? ' fit' : '' %>" style="margin:0"><img src="<%= config.shot(id) %>" alt="A frame from romdev's <%= label %> example game"><figcaption><%= label %></figcaption></figure>
         <% }) %>
       </div>
       <figcaption class="screen-note"><span><span class="led" aria-hidden="true"></span>romdev&rsquo;s own example games, captured through romdev</span><span>forkable, every one</span></figcaption>
@@ -183,6 +184,22 @@ http://127.0.0.1:7331/
   </div>
 </section>
 
+<section id="neon-pass" class="band">
+  <div class="wrap two spotlight">
+    <div>
+      <h2>Neon Pass on Sega Saturn</h2>
+      <p class="sub">Tap left or right to switch lanes. Grab twelve gold gems before the red crystals knock out all three shields.</p>
+      <p>Fork <code>saturn/default</code> to see how the game works. VDP1 draws the ship and track over a VDP2 bitmap. The SCSP sound chip plays the music and effects.</p>
+      <p>Try five more Saturn starters. Jump through Cloud Reef, fly in Aurora Wing, solve puzzles in Prism Bloom, play Polar Cup or race in Sunline GP.</p>
+      <p><a class="more" href="/systems.html#saturn">Explore Sega Saturn</a></p>
+    </div>
+    <figure class="proof">
+      <video controls playsinline preload="none" width="960" height="672" poster="<%= config.shot('saturn') %>" src="/video/neon-pass.mp4" aria-label="Neon Pass gameplay on Sega Saturn"></video>
+      <figcaption><a href="/video/neon-pass.mp4">Neon Pass gameplay</a> recorded in romdev with sound (8 seconds).</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="band light">
   <div class="wrap">
     <div class="head">
@@ -190,7 +207,7 @@ http://127.0.0.1:7331/
     </div>
     <div class="shelf">
       <% shelf.forEach(id => { const s = byId[id]; %>
-      <a class="mini" href="/systems.html#<%= id %>"><div class="shot<%= id === 'atari2600' ? ' fit' : '' %>"><img src="<%= config.shot(id) %>" alt="The <%= s.name %> example game" loading="lazy"></div><span><%= s.name %></span></a>
+      <a class="mini" href="/systems.html#<%= id %>"><div class="shot<%= ['atari2600', 'saturn'].includes(id) ? ' fit' : '' %>"><img src="<%= config.shot(id) %>" alt="The <%= s.name %> example game" loading="lazy"></div><span><%= s.name %></span></a>
       <% }) %>
     </div>
   </div>
