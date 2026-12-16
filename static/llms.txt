@@ -23,12 +23,12 @@ If a user pointed you at https://romdev.org, follow these steps.
 
 Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Game Gear, C64, PICO-8. Easiest to modify an existing game: Genesis, Game Boy.
 
-## On-demand platforms (romdevtools 0.166.0 or newer)
+## On-demand platforms
 
 19 platforms come with the base installation. romdev fetches pinned npm packages for six others as needed. Before going offline, use `platform({op:"resolve",platform:"dos"})` for each desired plugin. Check `platform({op:"capabilities",platform})` for debugging limits.
 
 - Dreamcast (dreamcast) — starters, guides and debugging tools are included. The first build fetches SuperH GCC. Running or resolving also fetches Flycast. GPU required.
-- Sega Saturn (saturn, experimental) — saturn/default (Neon Pass), saturn/platformer (Cloud Reef), saturn/shmup (Aurora Wing), saturn/puzzle (Prism Bloom), saturn/sports (Polar Cup) and saturn/racing (Sunline GP). Big-endian SH-2 C, VDP1, VDP2 and SCSP. Single-track homebrew ISO for Yabause software rendering with BIOS emulation (HLE). Physical console boot is unverified.
+- Sega Saturn (saturn, experimental, requires romdevtools 0.166.0 or later) — saturn/default (Neon Pass), saturn/platformer (Cloud Reef), saturn/shmup (Aurora Wing), saturn/puzzle (Prism Bloom), saturn/sports (Polar Cup) and saturn/racing (Sunline GP). Big-endian SH-2 C, VDP1, VDP2 and SCSP. Single-track homebrew ISO for Yabause software rendering with BIOS emulation (HLE). Physical console boot is unverified.
 - DOS (dos) — dos/default, dos/platformer, dos/comet, dos/plasma. VGA, PC speaker and keyboard chords.
 - PSP (psp) — psp/racing, psp/default. GPU required.
 - PlayStation 2 (ps2) — ps2/default, ps2/prism. Freestanding C, controller input and stereo audio.
