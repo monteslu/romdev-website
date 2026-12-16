@@ -1,0 +1,1500 @@
+{
+  "version": "0.166.0",
+  "systems": {
+    "gb": {
+      "core": "gambatte",
+      "languages": [
+        "asm",
+        "c"
+      ],
+      "toolchains": [
+        "rgbds"
+      ],
+      "cpuFamily": "sm83",
+      "renderingKind": "tile",
+      "audioChips": [
+        "gb"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "gb_vram",
+        "gb_oam",
+        "gb_io",
+        "gb_hram",
+        "gb_bgpdata",
+        "gb_objpdata"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/gb/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/gb/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "gb/platformer",
+          "genre": "platformer",
+          "description": "GULLY GALLOP - complete GB side-scrolling platformer: press-start title shell with battery-persistent hi-score (MBC1+RAM+BATTERY crt0 header, $0A enable sequence, magic+checksum record, survives power cycles), and the GB signature WINDOW-layer fixed HUD (WX=7/WY=128) over an SCX-scrolled, seamlessly looping 256-px column-map level. Gravity + Q4.4 sub-pixel jump physics, one-way platforms, lethal pits, drifting spikes, coins + distance scoring, one-way runner camera, APU tune + SFX, divide-free painters. 1P by design: link-cable multiplayer can't be emulated single-instance (noted in-file)."
+        },
+        {
+          "example": "gb/puzzle",
+          "genre": "puzzle",
+          "description": "SHALE WELL - falling-stone match-3 to the full contract (the monochrome DMG take on a jewel matcher): an 8x15 well, five stone KINDS told apart by 2bpp TILE SHAPE through one DMG BGP palette (stripe/checker/ring/brick/diamond - the DMG answer to the GBC's six colors), move/cycle/soft-drop/hard-drop, 3+ clears in all 4 directions, gravity cascades chain for bonus, magic stone every 18th piece, levels speed up. 1P marathon (link-cable 2P unemulatable single-instance - noted in-file). Locked well rides the vblank COLLECT/FLUSH queue with an idle scrub; window-layer HUD; battery hi-score (MBC1+RAM+BATTERY, verified across power cycles); APU melody + SFX. Board arrays pinned via __at($C200) so it builds with the default recipe."
+        },
+        {
+          "example": "gb/racing",
+          "genre": "racing",
+          "description": "TARMAC TILT - top-down vertical road racer to the full contract: press-start title (no 2P - link cable unemulatable single-instance), the road scrolls via SCY into a 256-px map (seamless uint8 wrap, no helper - contrast taught vs NES 240 / SMS 224 garbage-row / Genesis hardware-masked plane), four lanes, A/UP accelerate + B/DOWN brake (speed 1-4), LEFT/RIGHT lane tilt, overtaking traffic pool, 3-crash lives with invuln blink, best DISTANCE to battery SRAM (magic+checksum, verified across power cycles), window-layer HUD, GB APU music + SFX, divide-free digit math."
+        },
+        {
+          "example": "gb/shmup",
+          "genre": "shmup",
+          "description": "METEOR MILITIA - complete GB vertical shooter: press-start title shell with battery-persistent hi-score (MBC1+RAM+BATTERY declared in the crt0 header, $0A enable sequence, magic+checksum record, survives power cycles), and the GB signature - a WINDOW-layer fixed HUD (WX=7/WY=128, LCDC bit 5) over an SCY-scrolling starfield, no raster tricks. Wave spawner, AABB collisions, APU tune + SFX, divide-free painters (the sm83 has no divider). 1P by design: link-cable multiplayer can't be emulated single-instance (noted in-file)."
+        },
+        {
+          "example": "gb/sports",
+          "genre": "sports",
+          "description": "CAROM COAST - head-to-head court game to the full contract (the monochrome DMG take on a versus paddle game): press-start title, 1P vs a beatable chase-AI CPU, first-to-5 match flow into a result screen, GB APU ch1 melody + ch2 SFX. The ball 'caroms' - rail ricochets + edge-deflection where it strikes your paddle; a +/-1 PRNG spin guarantees an idle rally ENDS (no infinite limit cycle). Paddles told apart by SHADE on the 4-grey DMG (you black OBP0, CPU lighter OBP1). Window-layer fixed HUD; score/record/result-text ride the vblank COMMIT queue (<=5 cells/frame - a full line dropped in one batch). Longest 1P win streak persists to battery SRAM (MBC1+RAM+BATTERY, magic+checksum, verified across power cycles). 1P by design - link-cable 2P unemulatable single-instance (noted in-file)."
+        }
+      ]
+    },
+    "gbc": {
+      "core": "gambatte",
+      "languages": [
+        "asm",
+        "c"
+      ],
+      "toolchains": [
+        "rgbds"
+      ],
+      "cpuFamily": "sm83",
+      "renderingKind": "tile",
+      "audioChips": [
+        "gb"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "gb_vram",
+        "gb_oam",
+        "gb_io",
+        "gb_hram",
+        "gb_bgpdata",
+        "gb_objpdata"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/gbc/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/gbc/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "gbc/platformer",
+          "genre": "platformer",
+          "description": "SPECTRA BOUND - jump, collect and return home. Edit game.h for PICKUP_NAME and PICKUP_GOAL (1-5). Set 0 for the Game Boy Color side-scrolling platformer to the full contract: the GB runner core (Q4.4 sub-pixel gravity/jump, one-way platforms, lethal pits, drifting spikes, coins + distance scoring, one-way scroll-wall camera, seamlessly looping SCX 256-px column-map level, window-layer fixed HUD, divide-free math) with the GBC SIGNATURE on top - TRUE per-tile color: sky/grass/dirt/platform/HUD are 5 real CGB palettes (BCPS/BCPD) assigned per BG cell through the VRAM bank-1 attribute map, plus colorful player/coin/spike OBJ palettes (OCPS) - not colorized mono. Press-start title, persistent battery hi-score (MBC1+RAM+BATTERY SRAM, magic+checksum, verified across power cycles), GB APU music + SFX. KEY GOTCHA: HUD/text commits write bank-0 tiles only and stage text out of the vblank slice - per-cell VBK toggles or in-vblank char_tile overrun mode 3 and drop writes. Statics need dataLoc 0xC200. 1P by design (link-cable 2P not emulatable single-instance)."
+        },
+        {
+          "example": "gbc/puzzle",
+          "genre": "puzzle",
+          "description": "CHROMA WELL - falling-jewel matcher, to the full contract: 8x15 well, 6 jewel colors as 6 REAL CGB palettes (BCPS/BCPD + the VRAM bank-1 attribute map - true per-tile color, not colorized mono), 4-direction matches with gravity cascades + chain scoring, magic jewel every 18th piece, window-layer HUD strip, persistent battery hi-score (MBC1+RAM+BATTERY SRAM, magic+checksum, verified across power cycles), title/play/game-over shell, ch1 music + ch2 SFX. The locked well paints via the COLLECT/FLUSH vblank queue (writes outside vblank silently drop - never bypass it). Statics need dataLoc 0xC200 (the project recipe sets it)."
+        },
+        {
+          "example": "gbc/racing",
+          "genre": "racing",
+          "description": "TWILIGHT LANE - Game Boy Color top-down road racer to the full contract: press-start title (no 2P), the road scrolls via SCY into a 256-px map (seamless uint8 wrap - contrast vs NES 240 / SMS 224 garbage-row / Genesis hardware-masked plane), four lanes, A/UP accelerate + B/DOWN brake (speed 1-4), LEFT/RIGHT lane tilt, 6-slot traffic pool, crash + 3 lives with invuln blink, window-layer HUD, best distance to battery SRAM (verified across power cycles). The GBC SIGNATURE: 5 real CGB BG palettes (violet dusk asphalt / evening grass / pine trees / cyan-glow dividers / HUD) assigned per cell via the bank-1 attribute map, plus cyan-car / red-traffic OBJ palettes (OCPS) - not colorized mono. GB APU music + SFX, two-phase vblank commit, dataLoc 0xC200."
+        },
+        {
+          "example": "gbc/shmup",
+          "genre": "shmup",
+          "description": "PHOTON DRIFT - Game Boy Color vertical shooter to the full contract: press-start title shell with battery-persistent hi-score (MBC1+RAM+BATTERY crt0 header, $0A enable dance, magic+checksum, survives power cycles), object-pool ship/bullets/enemies + wave spawner + AABB collision, GB-signature window-layer fixed HUD over an SCY-scrolled starfield - and the GBC SIGNATURE on top: TRUE per-tile color, a 4-band nebula starfield (blue/teal/green/magenta) as real CGB palettes (BCPS/BCPD) assigned per BG cell through the VRAM bank-1 attribute map, plus cyan ship / gold bullet / red enemy OBJ palettes (OCPS) - not colorized mono. GB APU music + SFX. KEY GOTCHA: HUD/text commits write bank-0 tiles only and stage text out of the vblank slice. Statics need dataLoc 0xC200. 1P by design (link-cable 2P not emulatable single-instance)."
+        },
+        {
+          "example": "gbc/sports",
+          "genre": "sports",
+          "description": "HUE HUSTLE - Game Boy Color versus court game (paddle-and-ball lineage) to the full contract: press-start title, 1P vs a beatable chase-AI CPU, first-to-5 match flow into a result screen, a PRNG +/-1 rally spin so an idle match provably ENDS, GB APU ch1 music + ch2 SFX, window-layer fixed HUD - and the GBC SIGNATURE: TRUE per-tile color. The two paddles are told apart by distinct CGB OBJ PALETTE (azure you / red CPU via OCPS), not DMG shade; the court is a real color scene (teal floor / gold rails / violet net) as CGB palettes assigned per BG cell through the VRAM bank-1 attribute map. Longest 1P win streak persists to battery SRAM (MBC1+RAM+BATTERY, magic+checksum, verified across power cycles). HUD/result commits write bank-0 tiles only and stage text out of the vblank slice. dataLoc 0xC200. 1P by design (link-cable 2P not emulatable single-instance)."
+        }
+      ]
+    },
+    "c64": {
+      "core": "vice_x64",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "cc65"
+      ],
+      "cpuFamily": "6502",
+      "renderingKind": "tile",
+      "audioChips": [
+        "sid"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "c64_color_ram",
+        "c64_vic_regs",
+        "c64_sid_regs",
+        "c64_cia1_regs",
+        "c64_cia2_regs",
+        "c64_cpu_regs"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/c64/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/c64/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "c64/platformer",
+          "genre": "platformer",
+          "description": "TALUS TROT - complete C64 side-scrolling platformer: title shell (port-2 fire = 1P, port-1 fire = 2P alternating turns, per-player score/lives), gravity + Q4.4 sub-pixel jump physics, one-way platforms, pits + spikes, coins + distance scoring, raster-IRQ split (fixed score bar over a fine ($D016) + coarse (screen-RAM shift) hardware-scrolled level), 2-voice SID music with the filter sweep + SFX. Hi-score persists via 1541 disk save when run from a .d64 (in-session as a bare .prg). KEY SCROLL FINDING: shifting both screen AND color RAM per coarse step crawls cc65; a STATIC row-based color texture + screen-RAM-only shift keeps the coarse scroll real-time (taught in-file)."
+        },
+        {
+          "example": "c64/puzzle",
+          "genre": "puzzle",
+          "description": "MAGMA MATCH - complete C64 falling-trio versus puzzle: title/1P-marathon/2P-simultaneous-versus shell, falling-trio match-3 (4-direction clears, per-column gravity, cascade chains, 9 levels), hi-score persisted via 1541 disk save when run from a .d64 (in-session as a bare .prg), 2-voice SID music with the filter sweep + SFX, raster-IRQ split fixed HUD. The board is screen RAM ($0400) chars + color RAM ($D800) repainted via a CELL-DIFF (shadow buffers; only changed cells touch RAM) - dodging the C64 full-repaint freeze (taught in-file, the inverse of the NES vblank-queue famine). Real 2P simultaneous versus with garbage: a cascade chain erupts garbage rows into your rival's well; P1 on control port 2, P2 on control port 1."
+        },
+        {
+          "example": "c64/racing",
+          "genre": "racing",
+          "description": "VAPOR VECTOR - complete C64 top-down vertical road racer: title/1P-race/2P-split-lane-versus shell, vertical hardware scroll via $D011 YSCROLL fine-Y + software coarse row-shift with the static-color-texture trick (coarse shift touches only screen RAM → real-time), raster-IRQ split fixed HUD over the moving road, player cars as VIC-II hardware sprites. 1P: four lanes, UP/FIRE accelerate + DOWN brake (speed 1-5), 3 crashes end the run, best DISTANCE; 2P: real simultaneous split-lane versus (P1 control port 2 left two lanes / P2 control port 1 right two), first to wreck out loses. Best DISTANCE persists via 1541 disk save when run from a .d64 (KERNAL write to drive 8, committed to the live disk; in-session only as a bare .prg). SID music + filter sweep + SFX."
+        },
+        {
+          "example": "c64/shmup",
+          "genre": "shmup",
+          "description": "ION SQUALL - complete horizontal shooter: title shell (port-2 fire = 1P, port-1 fire = 2P co-op), shared-lives co-op, bullet/enemy pools, score + session hi-score, 2-voice SID music with the signature filter sweep + voice-2 SFX, and the C64 signature raster-IRQ split (fixed score bar over a fine-scrolling starfield). Hi-score persists via a 1541 DISK SAVE when run from a .d64 (KERNAL write to drive 8, committed to the live disk; in-session only as a bare .prg) - documented in-file."
+        },
+        {
+          "example": "c64/sports",
+          "genre": "sports",
+          "description": "DELTA DUEL - complete C64 head-to-head court sports (paddle-and-ball lineage): title shell with 1P-vs-beatable-CPU / 2P-SIMULTANEOUS-versus select (P1 control port 2, P2 control port 1), first-to-5 match flow into a result screen, beatable chase-AI CPU, a +/-1 PRNG deflection spin so idle 1P rallies provably END, best 1P-vs-CPU win-streak record persisted via 1541 disk save when run from a .d64 (in-session as a bare .prg), 2-voice SID music with the filter sweep + SFX, raster-IRQ split fixed HUD. Paddles + ball are VIC-II HARDWARE SPRITES (9th-X-bit staging for the right paddle past X=255); the court is static screen-RAM chars painted once per match (no per-frame repaint)."
+        }
+      ]
+    },
+    "sms": {
+      "core": "genesis_plus_gx",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "sdcc"
+      ],
+      "cpuFamily": "z80",
+      "renderingKind": "tile",
+      "audioChips": [
+        "psg"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "sms_vram",
+        "sms_cram",
+        "sms_vdp_regs",
+        "sms_z80_regs",
+        "sms_linepix",
+        "sms_bgpix"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/sms/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/sms/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "sms/platformer",
+          "genre": "platformer",
+          "description": "GULLY VAULT - side-scrolling platformer: gravity + Q4.4 sub-pixel jump physics, one-way platforms, pits and spikes, coins + distance scoring, PSG music + SFX. 2P is classic alternating turns (P2 on port B) with per-player score and lives. The SMS signature LINE-INTERRUPT split holds a fixed HUD over the scrolling level, and the 32-cell name table wraps at exactly 256 px - the level loops seamlessly with no second nametable or column streaming. Hi-score persists to Sega-mapper cart RAM on 64KB+ builds (verified incl. power-cycle); 32KB builds are in-session only."
+        },
+        {
+          "example": "sms/puzzle",
+          "genre": "puzzle",
+          "description": "GEODE GAMBIT - falling-trio match-3 to the full contract: 1P marathon with levels and cascade chains; 2P simultaneous split-board versus where chains send garbage rows (both wells update every frame). The board is BG tiles via sms_set_tilemap_cell - a whole well repaints in one vblank (Mode-4 has the VDP bandwidth; taught against the NES's 16-entry vblank budget). Fixed HUD under the line-IRQ split, Sega-mapper cart-RAM hi-score (verified across power-cycle on 64KB), PSG music + SFX."
+        },
+        {
+          "example": "sms/racing",
+          "genre": "racing",
+          "description": "FENDER FURY - top-down vertical road racer to the full contract: 1P endless race with speed control (button1/UP gas, button2/DOWN brake, speed 1-4) and persistent best DISTANCE; 2P simultaneous split-lane VERSUS (both cars on screen, P2 on port B), solid center divider splitting territories, first to wreck out loses. The road is the BG scrolled vertically by R9 (whole-plane, latched once per frame) - the SMS twist on the Genesis full-plane VSCROLL, with the 224-px name-table Y-wrap footgun handled (vs NES 240 / Genesis 256). Streamed roadside rows, line-IRQ-split fixed HUD (sprite-digit HUD on the fixed top line + per-strip R8 road sway below), Sega-mapper cart-RAM best (verified across power-cycle on 64KB; in-session at 32KB), PSG music + SFX."
+        },
+        {
+          "example": "sms/shmup",
+          "genre": "shmup",
+          "description": "ASTRO PICKET - complete SMS vertical shooter: title shell with 1P/2P select and hi-score, simultaneous 2-ship co-op (P2 on port 1), PSG music + SFX, and the SMS signature LINE-INTERRUPT split (VDP register-10 line counter: fixed HUD strip over a scrolling starfield - the programmable cousin of the NES sprite-0 trick). Hi-score persists to Sega-mapper cart RAM on 64KB+ builds (verified); 32KB builds are in-session only."
+        },
+        {
+          "example": "sms/sports",
+          "genre": "sports",
+          "description": "DEUCE DASH - head-to-head court sports to the full contract: title shell with 1P-vs-CPU / 2P-versus select, a beatable chase-AI CPU, 2P simultaneous versus (P2 on PORT B via sms_joypad_read_p2), first-to-5 match flow into a result screen, PSG music + SFX. A +/-1 PRNG deflection spin guarantees idle rallies END (no infinite limit cycle). Longest 1P win streak persists to Sega-mapper cart RAM (verified across power-cycle on 64KB; in-session only at 32KB). Fixed HUD under the SMS line-IRQ split."
+        }
+      ]
+    },
+    "gg": {
+      "core": "genesis_plus_gx",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "sdcc"
+      ],
+      "cpuFamily": "z80",
+      "renderingKind": "tile",
+      "audioChips": [
+        "psg"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "gg_vram",
+        "gg_cram",
+        "gg_linepix",
+        "gg_bgpix",
+        "gg_objpix",
+        "gg_pixrgb"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/gg/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/gg/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "gg/platformer",
+          "genre": "platformer",
+          "description": "SCARP SPRINT - side-scrolling platformer for the Game Gear: gravity + Q4.4 sub-pixel jump physics, one-way platforms, pits and spikes, coins + distance scoring, PSG music + SFX. The GG twin of the SMS platformer, fitted to the 160x144 visible window (VIS_* offsets; the line-IRQ split lands at full-frame scanline 47, not the SMS's 23). 2P is classic alternating turns (P2 on port B) with per-player score and lives. The GG/SMS signature LINE-INTERRUPT split holds a fixed HUD over the scrolling level, and the 32-cell name table wraps at exactly 256 px - the level loops seamlessly with no second nametable or column streaming. GG 12-bit CRAM palette. Hi-score persists to Sega-mapper cart RAM on 64KB+ builds (verified incl. power-cycle); 32KB builds are in-session only."
+        },
+        {
+          "example": "gg/puzzle",
+          "genre": "puzzle",
+          "description": "SLUICE STACK - falling-gem versus match-3 to the full contract, fit to the GG's 160x144 visible window (VIS_* offset idiom): title shell, 1P MARATHON (levels speed the fall as you clear) and 2P SIMULTANEOUS versus (P2 on PORT B via gg_joypad_read_p2 - gpgx wires the SMS second pad for GG) on two narrow side-by-side wells where cascade chains lay garbage rows on your rival. The GG-window adaptation: wells are 5 cells wide (vs the SMS's 6) so two + a centre gutter fit the 20-col window - documented in-file. Move/cycle-colour/soft-drop/hard-drop, 3+ clears in all 4 directions, gravity cascades chain for multiplied score. Fixed HUD under the GG line-IRQ split (split at full-frame scanline 47, not the SMS's 23). 12-bit CRAM palette. Hi-score persists to Sega-mapper cart RAM (verified across power-cycle on 64KB; in-session only at 32KB)."
+        },
+        {
+          "example": "gg/racing",
+          "genre": "racing",
+          "description": "CHICANE DASH - top-down vertical road racer to the full contract, the GG twin of the SMS FENDER FURY fitted to the 160x144 visible window (VIS_* offsets; line-IRQ split at full-frame scanline 47). 1P endless race with speed control (button1/UP gas, button2/DOWN brake, speed 1-4) + persistent best DISTANCE; 2P simultaneous split-lane VERSUS (both cars on screen, P2 on port B), center divider, first to wreck out loses. R9 whole-plane vertical road (224-px Y-wrap), streamed roadside rows, fixed sprite-digit HUD + per-strip R8 road sway (the chicane curve), GG 12-bit CRAM palette, Sega-mapper cart-RAM best (verified across power-cycle on 64KB; in-session at 32KB), PSG music + SFX."
+        },
+        {
+          "example": "gg/shmup",
+          "genre": "shmup",
+          "description": "PRISM PATROL - complete GG vertical shooter: press-START title shell with hi-score, PSG music + SFX, and the GG/SMS signature LINE-INTERRUPT split (fixed HUD over a scrolling starfield) taught against the GG's #1 footgun - the 160x144 window centered in the 256x192 frame (VIS_* offsets; line-counter values are FULL-frame scanlines, so the split lands at 47, not the SMS's 23). 12-bit CRAM palette shows the 4096 colors. Hi-score persists to Sega-mapper cart RAM on 64KB+ builds (verified incl. power-cycle); 32KB builds are in-session only."
+        },
+        {
+          "example": "gg/sports",
+          "genre": "sports",
+          "description": "BAFFLE BOUNCE - head-to-head court sports to the full contract, fit to the GG's 160x144 visible window (VIS_* offset idiom): title shell with 1P-vs-CPU / 2P-versus select, a beatable chase-AI CPU, 2P SIMULTANEOUS versus (P2 on PORT B via gg_joypad_read_p2 - gpgx wires the SMS second pad for GG), first-to-5 match flow into a result screen, PSG music + SFX. A +/-1 PRNG deflection spin guarantees idle rallies END. Longest 1P win streak persists to Sega-mapper cart RAM (verified across power-cycle on 64KB; in-session only at 32KB). Fixed HUD under the GG line-IRQ split (split at full-frame scanline 47, not the SMS's 23). 12-bit CRAM palette."
+        }
+      ]
+    },
+    "msx": {
+      "core": "bluemsx",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "sdcc"
+      ],
+      "cpuFamily": "z80",
+      "renderingKind": "tile",
+      "audioChips": [
+        "ay8910"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "audioDebug",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "msx_vram",
+        "msx_vdp_regs",
+        "msx_vdp_status",
+        "msx_vdp_reglines",
+        "msx_vram_deltas",
+        "msx_fb_tail"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/msx/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/msx/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "msx/platformer",
+          "genre": "platformer",
+          "description": "MESA HOPPER - complete MSX side-scrolling platformer (screen 2): title shell with 1P / 2P-alternating-turns select (P2 on joystick port 2, per-player score + lives) and session hi-score, gravity + Q4.4 jump physics, one-way platforms, lethal pits, patrolling spikes, coin + traversal scoring, PSG tune-table music + SFX, and the MSX signature - screen-2 per-row color (3 color thirds: depth-banded fixed-screen level, HUD band, one-tile horizon gradient). Fixed single-screen arena because screen 2 has no hardware scroll (stated in-file). Hi-score is in-session only (bundled bluemsx build exposes no SAVE_RAM - noted in-file)."
+        },
+        {
+          "example": "msx/puzzle",
+          "genre": "puzzle",
+          "description": "STOKE STACK - complete MSX falling-trio match-3 (screen 2): title shell with 1P-marathon / 2P-simultaneous-versus select (P2 = joystick port 2) and session hi-score, levels that speed the fall, cascade-chain scoring, 2P garbage attacks, PSG tune-table music + SFX, and the MSX signature - screen-2 per-row color (three distinct gem patterns with stable colors across thirds and a one-tile ember gradient seam). Hi-score is in-session only (bundled bluemsx build exposes no SAVE_RAM - noted in-file)."
+        },
+        {
+          "example": "msx/racing",
+          "genre": "racing",
+          "description": "TURBO TANGLE - complete MSX top-down four-lane road racer (screen 2): title shell with 1P / 2P-split-lane-versus select, 1P speed control (UP/A gas, DOWN/B brake, speed 1-4) banking DISTANCE, 3 crashes end the run; 2P versus shares one road (P1 left two lanes / P2 right two, P2 on port 2), first to wreck out loses. Per-row color signature (depth-banded thirds + a one-tile shimmer divider gradient), PSG music + SFX. NOTE: screen 2 has no scroll register, so the road motion is the marching lane-dash + roadside columns redrawn one phase-step per frame (static asphalt painted once) - taught against the NES's true BG scroll. Best distance is in-session only (bluemsx exposes no SAVE_RAM - stated in-file)."
+        },
+        {
+          "example": "msx/shmup",
+          "genre": "shmup",
+          "description": "NEBULA WARDEN - complete MSX vertical shooter (screen 2): title shell with 1P/2P select and session hi-score, simultaneous 2-ship co-op (P2 = joystick port 2), shared-lives arcade scoring, PSG tune-table music + noise SFX, and the MSX signature - screen-2 per-row color (three independent color thirds: depth-banded starfield, HUD band, an 8-color gradient inside one tile). Hi-score is in-session only (the bundled bluemsx build exposes no SAVE_RAM - noted in-file)."
+        },
+        {
+          "example": "msx/sports",
+          "genre": "sports",
+          "description": "SPARK SWAT - complete MSX head-to-head court sports (screen 2): title shell with 1P-vs-beatable-CPU / 2P-simultaneous-versus select (P2 = joystick port 2), first-to-5 match flow into a result screen, longest-win-streak record, PSG tune-table music + SFX, and the MSX signature - screen-2 per-row color (banded court + a one-tile net 'pulse' gradient). A +/-1 PRNG deflection spin guarantees idle 1P rallies END. Record is in-session only (bundled bluemsx build exposes no SAVE_RAM - noted in-file)."
+        }
+      ]
+    },
+    "genesis": {
+      "core": "genesis_plus_gx",
+      "languages": [
+        "asm",
+        "c"
+      ],
+      "toolchains": [
+        "m68k-elf-as"
+      ],
+      "cpuFamily": "m68k",
+      "renderingKind": "tile",
+      "audioChips": [
+        "ym2612",
+        "psg"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "genesis_cram",
+        "genesis_vsram",
+        "genesis_vdp_regs",
+        "genesis_z80_ram",
+        "genesis_m68k",
+        "genesis_ym2612"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/genesis/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/genesis/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "genesis/platformer",
+          "genre": "platformer",
+          "description": "CINDER SPRINT - jump, collect and return home. Edit game.h for PICKUP_NAME and PICKUP_GOAL (1-5). Set 0 for the complete side-scrolling platformer: title/1P/2P-alternating-turns shell, coins + distance scoring, SRAM hi-score, PSG music + SFX, and the Genesis signature dual-plane parallax (HSCROLL_TILE strip bands: plane A 1:1, plane B sky 1/8 + mountains 1/2) under a hardware-fixed WINDOW-plane HUD. Endless 512-px looping world, zero per-frame tilemap writes."
+        },
+        {
+          "example": "genesis/puzzle",
+          "genre": "puzzle",
+          "description": "SHARD SIEGE - falling-trio match-3 to the full contract: 1P marathon with levels and cascade chains; 2P simultaneous split-board versus where chains send garbage rows (both wells update every frame - the Genesis has the VDP bandwidth, taught against the NES's 16-entry vblank budget). Whole-well repaints go as ONE DMA-queued rect. Battery-SRAM hi-score under a WINDOW-plane HUD, PSG music + SFX."
+        },
+        {
+          "example": "genesis/racing",
+          "genre": "racing",
+          "description": "MIRAGE MILE - complete top-down road racer: VSCROLL road plane (hardware scroll - contrast with the NES 240-wrap taught in-file), a LIVE per-scanline HSCROLL_LINE heat-haze band (the only live line-scroll demo in the example set), WINDOW HUD, 1P speed control with best-distance battery SRAM (survives power cycles), 2P simultaneous split-lane versus on controller 2, PSG music + SFX."
+        },
+        {
+          "example": "genesis/shmup",
+          "genre": "shmup",
+          "description": "PULSAR RAMPART - complete vertical shooter: title shell (1P/2P co-op select), 2P SIMULTANEOUS co-op (P2 on controller 2, palette-swap ship, shared lives + score), bullet/enemy pools on fixed SAT slots, wave spawner, SRAM hi-score, PSG music + SFX, and the Genesis vertical-shooter signature: VSCROLL_COLUMN per-column scroll - a three-depth falling starfield from one plane, under a hardware-fixed WINDOW-plane HUD."
+        },
+        {
+          "example": "genesis/sports",
+          "genre": "sports",
+          "description": "VOLT VOLLEY - complete versus court game: title shell with 1P-vs-CPU and 2P simultaneous versus (P2 on controller 2), first to 5 with a result screen, beatable half-speed CPU, PRNG spin so rallies never loop, battery-SRAM best-CPU-win-streak record under a hardware-fixed WINDOW-plane HUD, PSG music + SFX."
+        }
+      ]
+    },
+    "snes": {
+      "core": "snes9x",
+      "languages": [
+        "asm",
+        "c"
+      ],
+      "toolchains": [
+        "asar"
+      ],
+      "cpuFamily": "65816",
+      "renderingKind": "tile",
+      "audioChips": [
+        "dsp"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "snes_oam",
+        "snes_cgram",
+        "snes_aram",
+        "snes_fillram",
+        "snes_linepix",
+        "snes_linestate"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/snes/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/snes/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "snes/platformer",
+          "genre": "platformer",
+          "description": "CRAG CAPER - side-scrolling platformer to the full contract: subpixel gravity/jump physics, one-way platforms, pits + spikes, coins + distance scoring, alternating 2P turns (P2 on controller 2, per-player score and lives, GO-banner handoffs), battery-SRAM hi-score at $70:0000 (bundled hdr.asm, survives power cycles), SPC music + SFX, two-layer split (fixed HUD text layer over the scrolling level - no raster tricks needed on SNES, taught vs the NES sprite-0 idiom)."
+        },
+        {
+          "example": "snes/puzzle",
+          "genre": "puzzle",
+          "description": "JEWEL JOUST - falling-trio match-3 to the full contract: 1P marathon + 2P SIMULTANEOUS split-board versus with garbage attacks (random matchable rows with one gap - a skilled victim digs out), 4-direction clears with cascade chains, battery-SRAM hi-score at $70:0000 (bundled hdr.asm, survives power cycles), SPC music + SFX, animated title jewel stripe."
+        },
+        {
+          "example": "snes/racing",
+          "genre": "racing",
+          "description": "EMBER CIRCUIT - the Mode 7 racer: a rotating-perspective ground plane (per-scanline matrix via 5 HDMA channels + a hardware-multiply table builder rebuilt every frame) - steer to yaw the camera and the whole world swings around your car. Ring circuit with lap timing, 1P time trial, 2P relay duel (P2 on controller 2), battery-SRAM best time (header-declared, survives power cycles), SPC music + surface SFX, Mode-1 HUD strip split above the Mode 7 ground."
+        },
+        {
+          "example": "snes/shmup",
+          "genre": "shmup",
+          "description": "SOLAR BULWARK - complete SNES vertical shooter: title shell with 1P/2P co-op select, 2P SIMULTANEOUS co-op (P2 on controller 2, port-isolated), bullet/enemy pools, wave spawner, battery-SRAM hi-score at $70:0000 (bundled hdr.asm), SPC music + SFX with the init-race idiom, Mode 1 scrolling starfield."
+        },
+        {
+          "example": "snes/sports",
+          "genre": "sports",
+          "description": "NET SURGE - complete versus court game: title shell with 1P-vs-CPU and 2P simultaneous versus (padsCurrent(0)/(1)), first to 5 with a result screen, beatable CPU, PRNG rally spin (deterministic rallies provably end), battery-SRAM best-CPU-win-streak record, SPC music + SFX with the init-race idiom."
+        }
+      ]
+    },
+    "pce": {
+      "core": "geargrafx",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "cc65"
+      ],
+      "cpuFamily": "huc6280",
+      "renderingKind": "tile",
+      "audioChips": [
+        "pce"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "audioDebug",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "pce_vdc_vram",
+        "pce_vdc_satb",
+        "pce_vdc_regs",
+        "pce_vce_palette",
+        "pce_cpu_regs",
+        "pce_psg_regs"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/pce/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/pce/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "pce/platformer",
+          "genre": "platformer",
+          "description": "GLADE DASH - complete PC Engine side-scrolling platformer: title/1P/2P-alternating-turns shell, gravity + Q4.4 sub-pixel jump physics, one-way slabs, lethal pits + spikes, coins + distance scoring, in-session hi-score (a bare HuCard can't save - BRAM is peripheral-only; the bank-$F7 TAM/$1807-unlock dance is documented in-file as the real-hardware path), 3-song PSG music + SFX. The PCE signature on top: hardware BG scroll via the BXR register with column-streaming for a 768px looping world, plus a 32x32 large multi-cell hero (one SATB entry, 4-aligned pattern) with a walk cycle. Real 2P alternating turns - the host enables the TurboTap so port-1 input reaches player 2 (verified). CAVEAT: no hardware window/raster split in the minimal lib, so the HUD is a painted band that scrolls with the world but reads continuously (a raster-IRQ BXR reset can make it truly fixed - TROUBLESHOOTING note)."
+        },
+        {
+          "example": "pce/puzzle",
+          "genre": "puzzle",
+          "description": "TUMBLE TIDE - complete PC Engine falling-trio versus puzzle: title/1P-marathon/2P-simultaneous-versus shell, falling-trio match-3 (4-direction clears, gravity, cascade chains, levels), in-session hi-score (a bare HuCard can't save - BRAM is peripheral-only; the bank-$F7 TAM/$1807-unlock dance is documented in-file as the real-hardware path), PSG music + SFX. The board is the VDC BAT tilemap with whole-board repaints - the inverse of the NES vblank-queue famine (taught in-file). Real 2P simultaneous versus with garbage attacks: a cascade chain floods garbage rows into your rival's well; P2 on the TurboTap (host-enabled port 1, verified). 6x12 wells, split board in versus."
+        },
+        {
+          "example": "pce/racing",
+          "genre": "racing",
+          "description": "PINION PURSUIT - complete PC Engine top-down road racer: title/1P-race/2P-simultaneous-split-lane-versus shell, hardware BG Y-scroll road via the VDC BYR register with per-row scenery streaming (no NES 240-wrap / SMS 224-wrap - the VDC masks BYR to the 256px BAT in hardware), 1P speed control + an in-session best distance (a bare HuCard can't save - BRAM is peripheral-only; the bank-$F7 TAM/$1807-unlock dance is documented in-file as the real-hardware path), 2-channel PSG music + SFX. Real 2P simultaneous versus: P2 on the TurboTap (host-enabled port 1, verified). CAVEAT: no hardware window/raster split in the minimal lib, so the HUD is a SPRITE HUD (screen-space digits) and the title/result screens use a static road backdrop - only the play state scrolls."
+        },
+        {
+          "example": "pce/shmup",
+          "genre": "shmup",
+          "description": "ZENITH BARRAGE - complete PCE vertical shooter: title shell with in-session hi-score (a bare HuCard can't save - BRAM is peripheral-only; the bank-$F7 TAM/$1807-unlock dance is documented in-file as the real-hardware path), and the PCE signature - a 64x32 boss built from exactly TWO 32x32 SATB entries moving as one unit. Wave spawner, AABB collisions, 3-song PSG music + SFX, banded twinkling starfield. 1P by design: geargrafx ships TurboTap disabled, so port-2 input cannot reach the game (noted in-file)."
+        },
+        {
+          "example": "pce/sports",
+          "genre": "sports",
+          "description": "SPIKE SURGE - complete PC Engine versus court game (paddle-and-ball lineage): title/1P-vs-CPU/2P-simultaneous-versus shell, first-to-5 match flow with a result screen, beatable chase-AI CPU, PRNG rally spin so idle matches provably END, in-session best-win-streak record (a bare HuCard can't save - BRAM is peripheral-only; documented in-file), 3-song PSG music + SFX. Real 2P simultaneous versus: P2 on the TurboTap (host-enabled port 1, verified). Court is the VDC BAT tilemap; paddles + ball are SATB sprites."
+        }
+      ]
+    },
+    "gba": {
+      "core": "mgba",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [
+        "arm-none-eabi-gcc"
+      ],
+      "cpuFamily": "arm",
+      "renderingKind": "tile",
+      "audioChips": [
+        "gba"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "gba_cpu_regs",
+        "gba_io_regs",
+        "gba_palette",
+        "gba_oam",
+        "gba_iwram",
+        "gba_timing"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/gba/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/gba/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "gba/platformer",
+          "genre": "platformer",
+          "description": "GEAR GROTTO - complete GBA side-scrolling platformer: press-start title with battery-persistent cartridge-SRAM hi-score ('SRAM_V' marker, byte-wide bus, magic+checksum, verified across power cycles), gravity + Q.4 sub-pixel jump physics, one-way platforms, lethal pits, coins + distance scoring, DMA/PSG music + SFX. The GBA signature is an AFFINE OBJ hazard - a spinning, scale-pulsing 32x32 gear (OAM affine slot 0, double-size, 8.8 matrix taught register-by-register). The scrolling tile level is a Mode-0 64x32 BG that wraps in hardware at 512 px (cam & 511 / col & 63) for a seamlessly looping endless run under a fixed TTE HUD. 1P by design - link-cable 2P can't be emulated single-instance (noted in-file)."
+        },
+        {
+          "example": "gba/puzzle",
+          "genre": "puzzle",
+          "description": "FACET FALL - complete GBA falling-jewel match-3: press-start title, 1P marathon (handheld - link-cable 2P not emulatable single-instance), falling-trio with 4-direction clears, cascade chains, levels that speed the fall, vivid faceted jewels (15-bit palette, one shape remapped to 3 colour slices), DMA/PSG music + SFX, persistent cartridge-SRAM hi-score ('SRAM_V' marker, byte-wide bus, magic+checksum, verified across power cycles). Teaches the BG0-tilemap well + the no-vblank-queue-famine repaint contrast vs the NES."
+        },
+        {
+          "example": "gba/racing",
+          "genre": "racing",
+          "description": "VERGE PILOT - complete GBA top-down road racer: press-start title, 1P endless race (handheld - link-cable 2P not emulatable single-instance, noted in-file), lane steering + A/B throttle, traffic dodging with crash/lives, vivid 15-bit colour, DMA/PSG music + SFX, persistent best distance in cartridge SRAM ('SRAM_V' marker, byte-wide bus, magic+checksum, verified across power cycles). The GBA signature is an AFFINE BG2 ROAD (Mode 1, the console's Mode-7 trick) that recedes/scrolls, scales with speed, and banks as you steer - the 8.8 matrix taught register-by-register (a single-matrix demo; a full per-scanline perspective floor is noted as the heavier next step)."
+        },
+        {
+          "example": "gba/shmup",
+          "genre": "shmup",
+          "description": "GYRE GUNNER - vertical shooter built around the GBA's affine hardware: a rotating, zoom-pulsing vortex backdrop (affine BG2, Mode 1, the 8.8 matrix + reference-point pivot taught register-by-register) and a spinning, scale-pulsing 32x32 boss (OAM affine slot 0, double-size flag). Waves gate the boss fight; hi-score persists in cartridge SRAM ('SRAM_V' marker, byte-wide bus discipline), verified across power cycles. 1P (handheld - link-cable 2P not emulatable single-instance)."
+        },
+        {
+          "example": "gba/sports",
+          "genre": "sports",
+          "description": "RALLY ROVER - complete GBA versus court game (paddle-and-ball lineage): press-start title, 1P vs a beatable CPU (chases at a third your speed with a dead-zone - steep edge-deflections beat it), first-to-5 match flow into a result screen, a PRNG +/-1 rally spin so an idle match provably ENDS (the deterministic-versus footgun, taught in-file), DMA/PSG music + SFX, vivid 15-bit court (blue vs red teams via OBJ palbank, white net/rails/ball). Persistent RECORD = longest win streak vs the CPU in cartridge SRAM ('SRAM_V' marker, byte-wide bus, magic+checksum, verified across power cycles). KEY IDIOM: the score is surfaced onto hardware as BG score-pip tiles so headless verification reads it from VRAM (GBA C globals are not host-readable). 1P by design - link-cable 2P not emulatable single-instance (noted in-file)."
+        }
+      ]
+    },
+    "lynx": {
+      "core": "handy",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "cc65"
+      ],
+      "cpuFamily": "65c02",
+      "renderingKind": "tile",
+      "audioChips": [
+        "mikey"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "lynx_cpu_regs",
+        "lynx_hw_regs"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/lynx/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/lynx/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "lynx/platformer",
+          "genre": "platformer",
+          "description": "RIDGE ROMP - complete Lynx side-scrolling platformer: title shell with breathing-gem attract, gravity + Q4.4 sub-pixel jump physics, one-way platforms, lethal pits, spikes, coins + distance scoring, in-session hi-score, MIKEY 4-voice music + SFX. The Lynx signature - Suzy HARDWARE sprite scaling - runs throughout: collectible gems pulse 0.75x to 1.75x every frame (HSIZE/VSIZE in the SCB, grab box tracking the live scale) and the hero rides the same scaling SCB path. Scrolling is a software camera over a looping 384px column map (the Lynx has no hardware tilemap/scroll), redrawing the visible slice each frame. 1P only (ComLynx needs a second Lynx); no save (handy's libretro build exposes no SAVE_RAM - probed; cart 93Cxx EEPROM is the real-hardware path, future core round)."
+        },
+        {
+          "example": "lynx/puzzle",
+          "genre": "puzzle",
+          "description": "QUARRY QUELL - complete Lynx falling-trio match-3: 1P marathon with cascade chains + ramping levels (29->5 frames/row), a 6x12 well + slim HUD fit into 160x102, 4-direction 3+ clears with multiplied cascade scoring, in-session hi-score, MIKEY 4-voice music + SFX. The Lynx signature Suzy HARDWARE sprite scaling is woven in: the trio renders as scaling SCB sprites and every match fires a clear-pop scale flash (well gems swell >1.0x then ease back). One 8x8 gem art recoloured per-draw via the SCB penpal (1 art block, 3 colours); the well repaints cell-by-cell each frame (no hardware tilemap). 1P only (ComLynx needs a 2nd Lynx); no save (handy exposes no SAVE_RAM - probed; cart EEPROM is the real path)."
+        },
+        {
+          "example": "lynx/racing",
+          "genre": "racing",
+          "description": "DEPTH DODGE - complete Lynx top-down vertical road racer fit to 160x102: title shell with an approaching-car attract, 1P endless run with LEFT/RIGHT lane steering + UP/DOWN speed control (1-5), 3 lives, best-distance record, MIKEY 4-voice music + SFX. The Lynx signature Suzy HARDWARE sprite scaling is the CORE mechanic - obstacle cars enter tiny at the horizon and SWELL toward you as they approach (HSIZE/VSIZE recomputed per frame from screen-Y, the hitbox tracking the live hardware scale), an arcade-racer pseudo-3D depth built from real sprite scaling, NOT Mode-7. Result screen pops the glyph to ~2.0x then eases back. The road has no hardware tilemap/scroll: the full-redraw loop repaints it each frame and the lane-dash phase animation IS the scroll. 1P only (ComLynx needs a second physical Lynx); no save (handy exposes no SAVE_RAM - probed; cart EEPROM is the real path)."
+        },
+        {
+          "example": "lynx/shmup",
+          "genre": "shmup",
+          "description": "VOID PLUNGE - complete Lynx depth-dive shooter: title shell with attract demo, in-session hi-score, and the Lynx signature - Suzy HARDWARE sprite scaling: divers grow 2px to 20px as they approach (HSIZE/VSIZE recomputed per frame from depth, hitbox tracking the hardware scale, far kills pay more). MIKEY 4-voice music + SFX. 1P only (ComLynx needs a second Lynx); no save (handy's libretro build exposes no SAVE_RAM - probed; cart 93Cxx EEPROM is the real-hardware path, future core round)."
+        },
+        {
+          "example": "lynx/sports",
+          "genre": "sports",
+          "description": "PULSE PARRY - complete Lynx versus court game fit to 160x102: 1P vs a beatable chase-AI CPU (deflect at the paddle edge to out-angle it), first-to-5 -> result screen, a PRNG +/-1 rally spin so an idle match provably ENDS, in-session win-streak record, MIKEY 4-voice music + SFX. The Lynx signature Suzy HARDWARE sprite scaling is woven in two ways: the ball is a scaling SCB sprite whose HSIZE/VSIZE tracks its speed (fast volleys loom larger), and the result screen pops the winner glyph to ~2.0x then eases back. 1P only (ComLynx needs a second physical Lynx); no save (handy exposes no SAVE_RAM - probed; cart EEPROM is the real path)."
+        }
+      ]
+    },
+    "gametank": {
+      "core": "gametank",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [],
+      "cpuFamily": "6502",
+      "renderingKind": "framebuffer",
+      "audioChips": [
+        "acp"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectPalette",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/gametank/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/gametank/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "gametank/platformer",
+          "genre": "platformer",
+          "description": "SUMMIT - side-scroller: gravity + jump arc, solid-platform collision, collectible coins, a follow camera."
+        },
+        {
+          "example": "gametank/puzzle",
+          "genre": "puzzle",
+          "description": "JEWELS - falling-jewel match puzzle: grid logic, lock + match detection, gravity cascades, chain scoring."
+        },
+        {
+          "example": "gametank/racing",
+          "genre": "racing",
+          "description": "SLIPWAY - top-down road racer: moving lane stripes, rival cars to dodge, distance score, crash + lives."
+        },
+        {
+          "example": "gametank/shmup",
+          "genre": "shmup",
+          "description": "STARJET - vertical shooter: pixel-art fighter + raiders in GRAM, missile pool, explosions, score/lives HUD, SFX."
+        },
+        {
+          "example": "gametank/sports",
+          "genre": "sports",
+          "description": "RALLY - play the CPU or move the second pad to take over. Aim with the paddle edges and race to seven points."
+        }
+      ]
+    },
+    "nes": {
+      "core": "fceumm",
+      "languages": [
+        "asm",
+        "c"
+      ],
+      "toolchains": [
+        "cc65"
+      ],
+      "cpuFamily": "6502",
+      "renderingKind": "tile",
+      "audioChips": [
+        "nes"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "inspectBackground",
+        "renderingContext",
+        "cpuState",
+        "audioDebug",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "nes_nametables",
+        "nes_palette",
+        "nes_oam",
+        "nes_chr",
+        "nes_apu_regs",
+        "nes_cpu_regs"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/nes/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/nes/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "nes/platformer",
+          "genre": "platformer",
+          "description": "LEDGE LEAPER - jump, collect and return home. Edit game.h for PICKUP_NAME and PICKUP_GOAL (1-5). Set 0 for the side-scrolling platformer: gravity + Q4.4 sub-pixel jump physics, one-way platforms, pits and spikes, coins + distance scoring, battery hi-score. 2P is classic alternating turns (P2 on controller 2) with per-player score and lives. Sprite-0-hit split: fixed HUD over a seamlessly looping scrolling level."
+        },
+        {
+          "example": "nes/puzzle",
+          "genre": "puzzle",
+          "description": "GEM DUEL - falling-gem match-3: 1P marathon with levels and cascade chains; 2P simultaneous split-board versus where chains send garbage rows to the opponent. Battery hi-score."
+        },
+        {
+          "example": "nes/racing",
+          "genre": "racing",
+          "description": "THROTTLE FEUD - top-down vertically-scrolling road racer: scroll_y BG scroll with the wrap-at-240 idiom, streamed roadside scenery via queued tile writes, sprite-digit HUD. 1P: 4 lanes, A/B speed, best distance to battery SRAM. 2P: simultaneous split-lane versus (solid divider, first to 3 crashes loses)."
+        },
+        {
+          "example": "nes/shmup",
+          "genre": "shmup",
+          "description": "NOVA SENTRY - complete vertical shooter: title shell (1P/2P co-op select), shared-lives co-op, bullet/enemy pools, wave spawner, score + battery hi-score, music + SFX, sprite-0-hit split (fixed HUD over a drifting starfield)."
+        },
+        {
+          "example": "nes/sports",
+          "genre": "sports",
+          "description": "COURT CLASH - head-to-head court game: 1P vs a beatable CPU or 2P simultaneous versus, first to 5, battery-backed best CPU win streak."
+        }
+      ]
+    },
+    "atari7800": {
+      "core": "prosystem",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "cc65"
+      ],
+      "cpuFamily": "6502",
+      "renderingKind": "tile",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "cpuState",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "a78_cpu_regs"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/atari7800/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/atari7800/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "atari7800/platformer",
+          "genre": "platformer",
+          "description": "STRATA STRIDE - complete Atari 7800 single-screen platformer built on MARIA's signature object quantity: a multi-tier arena (long floor + lethal pit + three one-way slabs) of ledges, coins and spikes all drawn as display-list objects - more than a 2600 draws. Title/1P/2P-alternating-turns shell (P2 on joystick port 1, per-player score + lives), gravity + sub-pixel jump physics, coins with an all-collected bonus, two-voice TIA music with SFX voice-stealing, session hi-score. CAVEATS: MARIA has no hardware scroll so the arena is fixed single-screen; the bundled prosystem core has no High Score Cart, so hi-score is in-session only (the real HSC path is documented in-file)."
+        },
+        {
+          "example": "atari7800/puzzle",
+          "genre": "puzzle",
+          "description": "PIVOT PURGE - complete Atari 7800 falling-trio match-3: title/1P-marathon/2P-simultaneous-versus shell, 4-direction clears, cascade chains with multipliers, levels (1P speed-up), 2P split-board versus with capped garbage attacks (P1 port 0 / P2 port 1, both wells falling at once), two-voice TIA music with SFX voice-stealing, session hi-score. KEY MARIA IDIOM: a puzzle well is MARIA's worst case (6 cells = 6 objects on the same 8 scanlines, double the ~3/line DMA budget), so each well row is composited into a 14-byte RAM canvas and drawn as ONE wide 5-byte object per scanline - which is what lets TWO wells fit for 2P. Well DLs rebuilt on board-change, the trio overlaid per frame (naive per-frame re-emit overran 60Hz ~19x). CAVEATS: no hardware tilemap; prosystem has no HSC, so hi-score is in-session only (HSC path documented in-file). #pragma optimize(on) is load-bearing."
+        },
+        {
+          "example": "atari7800/racing",
+          "genre": "racing",
+          "description": "PISTON PINCH - complete Atari 7800 top-down road racer built on MARIA's signature object quantity: a thick descending traffic stream (up to 10 cars) + player car(s), all display-list objects. Title/1P-race/2P-simultaneous-split-lane-versus shell (P2 on joystick port 1, P1 left two lanes / P2 right two), 1P speed control (UP/A gas, DOWN/B brake, speed 1-4) banking best DISTANCE, 3 crashes end the run; 2P shares one road, first to wreck out loses. Two-voice TIA music + SFX voice-stealing. KEY 7800 IDIOM: MARIA has NO scroll register, so vertical road motion is FAKED - the centre lane DASHES march downward (per-frame DLL phase repoint, no scroll) and traffic descends as objects. CAVEATS: prosystem has no High Score Cart, so best distance is in-session only (HSC path documented in-file). #pragma optimize(on) is load-bearing."
+        },
+        {
+          "example": "atari7800/shmup",
+          "genre": "shmup",
+          "description": "COMET FLURRY - dense-field meteor shooter built on MARIA's signature object quantity: 24 meteors + 2 ships + 4 shots = 30 independent display-list objects, beyond what the 2600 or stock NES can draw. 1P and 2P simultaneous co-op (shared life pool), score-scaled difficulty, two-voice TIA music with SFX voice-stealing, session hi-score (note: the bundled prosystem core has no High Score Cart support - comments wire the real HSC path for a future core round)."
+        },
+        {
+          "example": "atari7800/sports",
+          "genre": "sports",
+          "description": "FLUX FENCE - complete Atari 7800 versus court game (paddle-and-ball lineage): title/1P-vs-beatable-CPU/2P-simultaneous-versus shell (P2 on joystick port 1), first-to-5 match flow with a result screen, PRNG rally spin so an idle match always ENDS, two-voice TIA music with SFX voice-stealing, in-session record (longest 1P-vs-CPU win streak). The two paddles, the ball, and the dashed centre net are all MARIA display-list objects emitted into the per-scanline pool - a court is the sparse/easy case of the same object budget the 7800 shmup spends on a swarm. CAVEATS: no hardware tilemap; prosystem has no HSC, so the record is in-session only (the HSC path is documented in-file). #pragma optimize(on) is load-bearing."
+        }
+      ]
+    },
+    "atari2600": {
+      "core": "stella2014",
+      "languages": [
+        "asm",
+        "basic"
+      ],
+      "toolchains": [
+        "dasm"
+      ],
+      "cpuFamily": "6502",
+      "renderingKind": "tile",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectSprites",
+        "inspectPalette",
+        "renderingContext",
+        "cpuState",
+        "cart",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [
+        "a26_tia_regs",
+        "a26_cpu_regs"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/atari2600/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/atari2600/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "atari2600/platformer",
+          "genre": "platformer",
+          "description": "PERCH PATROL - Catch a bouncing coin and avoid the patrolling spike. Jump with fire or up, then release early for a short hop. Uses a mirrored playfield, a two-line kernel, per-ledge collision, TIA music and session high scores."
+        },
+        {
+          "example": "atari2600/puzzle",
+          "genre": "puzzle",
+          "description": "TILE TWINS - Match four pairs in as few flips as possible. The up/down cursor wraps between ends of the board. Fire reveals a tile. Includes a shuffled board, cached band colors, TIA music and a session best."
+        },
+        {
+          "example": "atari2600/racing",
+          "genre": "racing",
+          "description": "SWERVE STREAK - Steer between rivals and hazards. Hold fire for a faster pass and more distance points. Includes a scrolling dash pattern, mirrored rails, collision latches, TIA music and a session distance record."
+        },
+        {
+          "example": "atari2600/shmup",
+          "genre": "shmup",
+          "description": "FLAK FRENZY - Steer left or right and hold fire. Two ranks of three ships close ranks on each hit and advance faster each wave. Demonstrates NUSIZ copies, hardware collisions, buffered scanline graphics, TIA music and a session high score."
+        },
+        {
+          "example": "atari2600/sports",
+          "genre": "sports",
+          "description": "RAPID RALLY - Play against the CPU or another player. Hold fire on contact for a power return. Includes rally records, score-mode digits, two-line rendering and TIA music."
+        }
+      ]
+    },
+    "n64": {
+      "core": "parallel_n64",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [],
+      "cpuFamily": "mips",
+      "renderingKind": "3d",
+      "audioChips": [
+        "ai"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState",
+        "audioDebug",
+        "disasm",
+        "decompile",
+        "decomp"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/n64/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/n64/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "n64/platformer",
+          "genre": "platformer",
+          "description": "CORAL HOP - collect coins on a trail of moving islands above the sea. Hold A for a higher jump and hold B on the way down to unfold the glider. Find the beacon to advance to a longer course."
+        },
+        {
+          "example": "n64/puzzle",
+          "genre": "puzzle",
+          "description": "GEM GROVE - set up cascades in a bamboo grove at sunset. Press A to cycle the gems, B to hard drop and Z to swap a trio into reserve. Line up three matching colours horizontally, vertically or diagonally."
+        },
+        {
+          "example": "n64/racing",
+          "genre": "racing",
+          "description": "ALPINE RUSH - steer through alpine bends, slip past traffic and beat the checkpoint clock. Hold A to accelerate, B to brake and Z while accelerating for turbo. Clean passes replenish fuel."
+        },
+        {
+          "example": "n64/shmup",
+          "genre": "shmup",
+          "description": "SUN RAPTOR - skim the water between sunlit mesas in a banking fighter. Hold A to shoot. Press B to clear nearby enemies with a rechargeable pulse and keep it held for precise steering."
+        },
+        {
+          "example": "n64/sports",
+          "genre": "sports",
+          "description": "FROST CUP - play air hockey beneath the aurora. Press A to lunge at the puck, or hold B for a wider, slower guard. Beat the CPU to seven points."
+        }
+      ]
+    },
+    "ps1": {
+      "core": "beetle_psx_hw",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [],
+      "cpuFamily": "mips",
+      "renderingKind": "3d",
+      "audioChips": [
+        "spu"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState",
+        "audioDebug",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/ps1/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/ps1/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "ps1/platformer",
+          "genre": "platformer",
+          "description": "BLOCK HOP - cross the skyline on moving platforms, collect coins and reach the beacon. Jump with Cross, then hold Square while falling to glide. Land to recharge the jet suit."
+        },
+        {
+          "example": "ps1/puzzle",
+          "genre": "puzzle",
+          "description": "DROP GRID - match the shapes on falling gems across rows, columns or diagonals. Cross cycles the trio, Square drops it and Circle holds it for later. Set up a second match as the gems fall to score a chain."
+        },
+        {
+          "example": "ps1/racing",
+          "genre": "racing",
+          "description": "POLE BENDER - race the clock along a neon harbour route. Hold Cross for throttle, Square to brake and Circle for boost. Pass rivals cleanly to refill the gauge."
+        },
+        {
+          "example": "ps1/shmup",
+          "genre": "shmup",
+          "description": "STARFALL - bank a twin-engine fighter beneath a ringed planet. Hold Cross to fire and Square to focus your movement and guide shots. Chain quick kills for up to five times the points."
+        },
+        {
+          "example": "ps1/sports",
+          "genre": "sports",
+          "description": "SLAM COURT - face the CPU in rooftop air hockey. Press Cross just before contact to smash the puck, or hold Square to widen your guard at the cost of speed. First to seven wins."
+        }
+      ]
+    },
+    "saturn": {
+      "core": "yabause",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [
+        "sh2-gcc"
+      ],
+      "cpuFamily": "sh2",
+      "renderingKind": "framebuffer",
+      "audioChips": [
+        "SCSP"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/saturn/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/saturn/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "saturn/platformer",
+          "genre": "platformer",
+          "description": "Cloud Reef • jump between islands to collect five stars."
+        },
+        {
+          "example": "saturn/puzzle",
+          "genre": "puzzle",
+          "description": "Prism Bloom • flip crosses of lights to solve three boards."
+        },
+        {
+          "example": "saturn/racing",
+          "genre": "racing",
+          "description": "Sunline GP • steer and accelerate to beat the clock."
+        },
+        {
+          "example": "saturn/shmup",
+          "genre": "shmup",
+          "description": "Aurora Wing • steer through incoming fire and destroy fifteen foes."
+        },
+        {
+          "example": "saturn/sports",
+          "genre": "sports",
+          "description": "Polar Cup • time power shots and score five goals."
+        }
+      ]
+    },
+    "dreamcast": {
+      "core": "flycast",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [
+        "sh-elf-gcc"
+      ],
+      "cpuFamily": "sh",
+      "renderingKind": "3d",
+      "audioChips": [
+        "aica"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState",
+        "audioDebug",
+        "disasm",
+        "decompile"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/dreamcast/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/dreamcast/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "dreamcast/platformer",
+          "genre": "platformer",
+          "description": "SKYBOUND - leap across floating islands and collect every gem for a bonus. Move left and right, press A to jump and tap it again in the air for a second jump."
+        },
+        {
+          "example": "dreamcast/puzzle",
+          "genre": "puzzle",
+          "description": "PRISM - arrange falling jewels on a tilted board. Cycle the trio in either direction with A or B. Press Up to hard drop or hold Down to descend faster. Match three or more in any line and chain the falls."
+        },
+        {
+          "example": "dreamcast/racing",
+          "genre": "racing",
+          "description": "SUNSET GT - weave between rivals on a coastal causeway. Tap left or right to switch lanes and hold A to boost. Close passes refill the tank and build a score multiplier."
+        },
+        {
+          "example": "dreamcast/shmup",
+          "genre": "shmup",
+          "description": "STAR WAKE - fly through an orbital dock. Hold A to fire and chain three kills to split the beam. Press X when the nova gauge is full to clear the screen."
+        },
+        {
+          "example": "dreamcast/sports",
+          "genre": "sports",
+          "description": "ION RALLY - guard the left side of a rooftop court against the CPU. Move up and down, hit off-centre to aim and hold A at contact for a charged return. First to seven wins."
+        }
+      ]
+    },
+    "dos": {
+      "core": "dosbox",
+      "languages": [
+        "asm",
+        "c"
+      ],
+      "toolchains": [
+        "smallerc-nasm"
+      ],
+      "cpuFamily": "x86",
+      "renderingKind": "framebuffer",
+      "audioChips": [
+        "PC speaker",
+        "AdLib",
+        "Sound Blaster"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState",
+        "disasm"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/dos/src/platforms/dos/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/dos/src/platforms/dos/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "dos/platformer",
+          "genre": "platformer",
+          "description": "Star Ferry • jump between islands, collect stars and return home. Edit game.h for PICKUP_NAME and PICKUP_GOAL (1-5). Hold arrows and Space."
+        },
+        {
+          "example": "dos/puzzle",
+          "genre": "puzzle",
+          "description": "Lantern Logic • solve five boards with arrows and Space."
+        },
+        {
+          "example": "dos/racing",
+          "genre": "racing",
+          "description": "Causeway 84 • weave through traffic. Space brakes."
+        },
+        {
+          "example": "dos/shmup",
+          "genre": "shmup",
+          "description": "Night Orchard • clear four drone waves with Space and arrows."
+        },
+        {
+          "example": "dos/sports",
+          "genre": "sports",
+          "description": "Solar Rally • serve with Space and aim with Up and Down."
+        }
+      ]
+    },
+    "psp": {
+      "core": "ppsspp",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [
+        "psp-allegrex"
+      ],
+      "cpuFamily": "unknown",
+      "renderingKind": "framebuffer",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/scripts/psp/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/scripts/psp/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "psp/platformer",
+          "genre": "platformer",
+          "description": "Ember Ascent, climb floating platforms and light five lanterns before nightfall"
+        },
+        {
+          "example": "psp/puzzle",
+          "genre": "puzzle",
+          "description": "Orbit Lock, solve six cross-toggle constellations with undo"
+        },
+        {
+          "example": "psp/racing",
+          "genre": "racing",
+          "description": "Azure Ridge, textured PSP GE racing with clean-pass boost refills and time trials"
+        },
+        {
+          "example": "psp/shmup",
+          "genre": "shmup",
+          "description": "Abyss Patrol, collect waves of neon jellyfish with sonar, streaks and burst power"
+        },
+        {
+          "example": "psp/sports",
+          "genre": "sports",
+          "description": "Coral Cup, beach volleyball against a computer opponent with jumps and spikes"
+        }
+      ]
+    },
+    "ps2": {
+      "core": "playprobe",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [
+        "ee-probe"
+      ],
+      "cpuFamily": "unknown",
+      "renderingKind": "framebuffer",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/ps2/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/ps2/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "ps2/platformer",
+          "genre": "platformer",
+          "description": "Ember Peak. Leap across floating islands, collect five sparks and return to your flag."
+        },
+        {
+          "example": "ps2/puzzle",
+          "genre": "puzzle",
+          "description": "Ion Garden. Flip neighboring lights to clear three boards within the move limit."
+        },
+        {
+          "example": "ps2/racing",
+          "genre": "racing",
+          "description": "Amber Sprint. Race the cyan ghost down a twisting coastal road."
+        },
+        {
+          "example": "ps2/shmup",
+          "genre": "shmup",
+          "description": "Comet Patrol. Intercept twelve comets before the colony loses all three shields."
+        },
+        {
+          "example": "ps2/sports",
+          "genre": "sports",
+          "description": "Frost Rally. Play table hockey to five points with timed power returns."
+        }
+      ]
+    },
+    "nds": {
+      "core": "melonds",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [
+        "nds-gcc"
+      ],
+      "cpuFamily": "unknown",
+      "renderingKind": "framebuffer",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/nds/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/nds/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "nds/platformer",
+          "genre": "platformer",
+          "description": "Cloudbound • jump across sky islands, collect five gems and reach the gate."
+        },
+        {
+          "example": "nds/puzzle",
+          "genre": "puzzle",
+          "description": "Halo Grid • flip adjacent lenses to clear four logic boards."
+        },
+        {
+          "example": "nds/racing",
+          "genre": "racing",
+          "description": "Jet Mile • change lanes with the stylus and pass ten rivals."
+        },
+        {
+          "example": "nds/shmup",
+          "genre": "shmup",
+          "description": "Nova Wasp • intercept twelve diving fighters across two screens."
+        },
+        {
+          "example": "nds/sports",
+          "genre": "sports",
+          "description": "Reef Rally • angle your shots past a paddle opponent. Score five goals."
+        }
+      ]
+    },
+    "sync32": {
+      "core": "s32core",
+      "languages": [
+        "c"
+      ],
+      "toolchains": [],
+      "cpuFamily": "arm",
+      "renderingKind": "framebuffer",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "inspectPalette",
+        "cpuState"
+      ],
+      "regions": [
+        "sync32_sheet0",
+        "sync32_timing",
+        "sync32_profile"
+      ],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/sync32/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/sync32/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "sync32/platformer",
+          "genre": "platformer",
+          "description": "SKYHOP - side-scroller: gravity + jump arc, swept tile collision, follow camera, parallax hills, coins."
+        },
+        {
+          "example": "sync32/puzzle",
+          "genre": "puzzle",
+          "description": "CASCADE - match four horizontally or vertically. A cycles color and B drops onto the landing guide. Chains earn bonus points."
+        },
+        {
+          "example": "sync32/racing",
+          "genre": "racing",
+          "description": "OVERDRIVE - lane racer: eased lane steering, striped kerbs, traffic, hold A to boost for extra points."
+        },
+        {
+          "example": "sync32/shmup",
+          "genre": "shmup",
+          "description": "STARFALL - vertical shooter with a chain multiplier, hold B for precision movement, high score in save slot 0."
+        },
+        {
+          "example": "sync32/sports",
+          "genre": "sports",
+          "description": "RALLY - 2P paddle versus with angle-off-the-paddle physics; falls back to a beatable AI when pad 1 reports connected==0."
+        }
+      ]
+    },
+    "pico8": {
+      "core": "fake08",
+      "languages": [
+        "lua"
+      ],
+      "toolchains": [],
+      "cpuFamily": "lua",
+      "renderingKind": "framebuffer",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "disasm"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "packages/romdevtools/src/platforms/pico8/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "packages/romdevtools/src/platforms/pico8/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "pico8/platformer",
+          "genre": "platformer",
+          "description": "HOP QUEST - a platformer. Hero sprite with idle/walk/jump frames (h-flipped by facing), one-way platforms + jump buffering, variable-height jump, animated spinning-coin sprites to collect, a goal flag, drifting clouds, best-time tracking. Fork the movement/level and go."
+        },
+        {
+          "example": "pico8/puzzle",
+          "genre": "puzzle",
+          "description": "COLOR DROP - a falling-gem match puzzle. Five faceted gem sprites, an 8×13 well, slide + soft/hard drop, landing preview and four-direction match-3 clears with a flash then gravity-settle + combo scoring, next-gem preview, game-over on stack-out. Looping music + drop/slide/match SFX."
+        },
+        {
+          "example": "pico8/racing",
+          "genre": "racing",
+          "description": "LANE RUNNER - a top-down endless racer. Player + rival car sprites, 3-lane snap-steer dodging, scrolling road with animated lane dashes + shoulders, speed that ramps with distance, screen-shake on crash, distance score + best. Curves, turbo pickups, three-part music and swerve/crash effects."
+        },
+        {
+          "example": "pico8/shmup",
+          "genre": "shmup",
+          "description": "STAR SWEEPER - a vertical shooter. Ship sprite w/ thruster animation + i-frame blink, two enemy sprite types, projectile pool, ramping wave spawner, AABB collision, explosion sprites, score + session record, looping score and a triple shot earned with quick kills."
+        },
+        {
+          "example": "pico8/sports",
+          "genre": "sports",
+          "description": "RALLY VOLLEY - a 2-player paddle sports game. Neon court and ball trail, angle-off-paddle physics, ball speed-up per rally, 1P-vs-CPU (tracking AI) or 2P couch mode toggled on the title, first-to-5 scoring. Looping music + wall/paddle/point SFX. The classic 2P scaffold."
+        }
+      ]
+    }
+  }
+}

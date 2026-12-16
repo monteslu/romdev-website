@@ -53,3 +53,6 @@ Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Gam
 - Discord (questions, help, show your game): https://discord.gg/y7fBeNWBrX
 - Systems: https://romdev.org/systems.html
 - Features: https://romdev.org/features.html
+
+## System guides
+Each system has a guide at https://romdev.org/systems/{id}/ using the romdev platform ID. Examples include https://romdev.org/systems/nes/ and https://romdev.org/systems/saturn/. Use the starter IDs with examples, and query platform capabilities before selecting debugging or analysis tools.

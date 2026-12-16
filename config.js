@@ -19,9 +19,9 @@ const systems = [
   { id: 'atari2600', name: 'Atari 2600', year: 1977, kit: '6502 asm (dasm)', build: 'Hardest', hack: 'Hard', tier: 'classic', note: 'No framebuffer, 128 bytes of RAM, every scanline cycle-counted.' },
   { id: 'n64', name: 'Nintendo 64', year: 1996, kit: 'C (mips gcc, romdev’s n64.c)', build: 'Hard', hack: '-', tier: '3d', note: 'Real F3DEX2 display lists with a Z-buffer, textures and fog, drawn on your GPU through parallel-n64’s glide64.' },
   { id: 'ps1', name: 'PlayStation', year: 1994, kit: 'C (mips gcc, romdev’s psx.c)', build: 'Hard', hack: '-', tier: '3d', note: 'GTE-transformed Gouraud and textured polygons with fog, drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.' },
-  { id: 'saturn', name: 'Sega Saturn', year: 1994, kit: 'SH-2 C (Yabause)', tier: '3d', experimental: true, example: 'saturn/default', note: 'Requires romdevtools 0.166.0 or later. Switch lanes to collect twelve gems in Neon Pass. Build a single-track ISO and play with software rendering and an emulated BIOS (HLE). Physical console boot is unverified.', watch: ['Neon Pass', '/#neon-pass'] },
+  { id: 'saturn', name: 'Sega Saturn', year: 1994, kit: 'SH-2 C (Yabause)', tier: '3d', experimental: true, example: 'saturn/default', note: 'Switch lanes to collect twelve gems in Neon Pass. Build a single-track ISO and play with software rendering and an emulated BIOS (HLE). Physical console boot is unverified.', watch: ['Neon Pass', '/#neon-pass'] },
   { id: 'dreamcast', name: 'Dreamcast', year: 1998, kit: 'C (sh gcc)', build: 'Hard', hack: '-', tier: '3d', note: 'Make a bare-metal C game with GPU graphics and AICA sound. romdev fetches the compiler and Flycast on demand.', credit: ['Gravity Wave', 'https://github.com/richstokes/dreamcast-homebrew', 'Rich Stokes, MIT'] },
-  { id: 'dos', name: 'DOS', year: 1981, kit: 'C / x86 asm (Smaller C, NASM)', tier: 'computer', experimental: true, example: 'dos/platformer', note: 'Jump between docks in Star Ferry. Change the pickups and goal in game.h, then test the keyboard controls in DOSBox. This version swaps the stars for lights.' },
+  { id: 'dos', name: 'DOS', year: 1981, kit: 'C / x86 asm (Smaller C, NASM)', tier: 'computer', experimental: true, example: 'dos/platformer', note: 'Jump between docks in Star Ferry. Change the pickups and goal in game.h, then test the keyboard controls in DOSBox.' },
   { id: 'psp', name: 'PSP', year: 2004, kit: 'MIPS C (PPSSPP)', tier: '3d', experimental: true, example: 'psp/racing', note: 'Pass cleanly to refill your boost in Azure Ridge. This time trial uses textured 3D graphics and PCM audio. A GPU is required.' },
   { id: 'ps2', name: 'PlayStation 2', year: 2000, kit: 'MIPS C (Play!)', tier: '3d', experimental: true, example: 'ps2/prism', note: 'Fly through twelve rotating hoops in Prism Relay. Explore software 3D on the Emotion Engine, textured graphics and stereo SPU2 music.' },
   { id: 'nds', name: 'Nintendo DS', year: 2004, kit: 'ARM C (melonDS)', tier: 'handheld', experimental: true, example: 'nds/default', note: 'Track falling stars across both screens in Starfall. Steer with the D-pad or stylus and chain four catches to repair a shield.' },
@@ -50,3 +50,7 @@ module.exports = {
   shot: (id) => `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
   hasShot: (id) => ['saturn', 'nds', 'dos', 'psp', 'ps2', 'gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
 };
+
+module.exports.hardware = require('./data/hardware');
+module.exports.catalog = require('./data/catalog.json').systems;
+module.exports.video = id => require('node:fs').existsSync(__dirname+'/static/video/'+id+'.mp4') ? '/video/'+id+'.mp4' : '';

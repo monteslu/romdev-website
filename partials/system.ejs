@@ -1,0 +1,107 @@
+<%- include(partials+'header.ejs') %>
+<%
+const id=pageConfig.system, s=config.systems.find(x=>x.id===id), c=config.catalog[id];
+const [screen,sound,pad,tip]=config.hardware[id];
+const repo=config.github+'/blob/v'+config.version+'/';
+const has=op=>c?.ops.includes(op);
+const genres={platformer:'Platformer',shmup:'Shooter',racing:'Racing',puzzle:'Puzzle',sports:'Sports'};
+const titles=desc=>{
+  const name=desc.split(/ - | • |, |\. /)[0];
+  return name.toUpperCase()===name ? name.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()).replace(/\bGt\b/,'GT') : name;
+};
+const edits={platformer:'change the jump height',shmup:'add a new enemy wave',racing:'change the course',sports:'tune the opponent',puzzle:'change the scoring rules',default:'add a bonus pickup'};
+const games=Object.keys(genres).map(key=>c?.games.find(g=>g.genre===key)).filter(Boolean).map(g=>({key:g.genre,title:titles(g.description),example:g.example,src:'/img/'+g.example+'.png',clip:config.video(g.example)}));
+if(id==='saturn')games.unshift({key:'default',title:'Neon Pass',example:'saturn/default',src:config.shot(id),clip:'/video/neon-pass.mp4'});
+if(!c) games.push({key:'default',title:s.credit[0],src:config.shot(id)});
+const first=games[0];
+const prompt=g=>c?'Use romdev to fork '+g.example+' into a new project. Build and play it, then '+edits[g.key]+'. Test the controls and show me a gameplay screenshot.':'Load my '+s.name+' game in romdev. Test the controls, capture a gameplay frame and report frame timing.';
+const views=['inspectSprites','inspectPalette','inspectBackground'].filter(has).map(k=>({inspectSprites:'sprites',inspectPalette:'palette',inspectBackground:'background layers'})[k]);
+const classic=['gb','gbc','nes','snes','sms','gg','genesis','gba','c64','lynx','atari2600','atari7800','pce','msx','gametank'].includes(id);
+const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
+%>
+<section class="band machine">
+  <div class="wrap">
+    <div class="trail"><a href="/systems.html#<%= id %>">&larr; All systems</a> <span><%= c ? s.year : 'Runtime' %> &nbsp; / &nbsp; <%= id %></span></div>
+    <div class="machine-top">
+      <div class="intro">
+        <h1><%= s.name %></h1>
+        <p class="sub"><%= s.note %></p>
+        <p class="machine-kit"><%= s.kit %></p>
+        <div class="agent-prompt">
+          <h2>Try this with your agent</h2>
+          <p id="prompt"><%= prompt(first) %></p>
+          <button class="copy" id="copy-prompt" data-copy="<%= prompt(first) %>">Copy prompt</button>
+          <a class="more" href="#tools">Tools and guides</a>
+        </div>
+      </div>
+      <figure class="cabinet">
+        <div id="display">
+          <% if(first.clip){ %><video controls playsinline preload="none" poster="<%= first.src %>" src="<%= first.clip %>" aria-label="<%= first.title %> gameplay"></video>
+          <% }else{ %><img src="<%= first.src %>" alt="<%= first.title %> running on <%= s.name %>"><% } %>
+        </div>
+        <figcaption aria-live="polite">
+          <strong id="game-title"><%= first.title %></strong>
+          <% if(c){ %><code id="game-id"><%= first.example %></code><% }else{ %><a href="<%= s.credit[1] %>"><%= s.credit[2] %></a><% } %>
+        </figcaption>
+      </figure>
+    </div>
+    <% if(c){ %>
+      <div class="library-head"><h2>Starter games</h2><span>Choose a game to preview it and update the prompt.</span></div>
+      <div class="game-shelf" style="--count:<%= games.length %>">
+        <% games.forEach((g,i)=>{ %>
+          <a href="<%= g.clip || g.src %>" data-title="<%= g.title %>" data-clip="<%= g.clip %>" data-id="<%= g.example %>" data-prompt="<%= prompt(g) %>" aria-current="<%= i===0 %>" aria-controls="display">
+            <img src="<%= g.src %>" alt="<%= g.title %> gameplay">
+            <span><%= genres[g.key] || 'Arcade' %><% if(g.clip){ %> &nbsp; &#9654; Video<% } %></span>
+            <strong><%= g.title %></strong>
+          </a>
+        <% }) %>
+      </div>
+      <script src="/gallery.js" defer></script>
+    <% } %>
+  </div>
+</section>
+<section class="band light" id="tools">
+  <div class="wrap">
+    <p class="eyebrow">romdevtools <%= config.version %></p>
+    <h2>Develop for <%= s.name %></h2>
+    <div class="spec-grid">
+      <div><h3>Graphics</h3><p><%= screen %></p></div>
+      <div><h3>Audio</h3><p><%= sound %></p></div>
+      <div><h3>Controls</h3><p><%= pad %></p></div>
+    </div>
+    <div class="manual">
+      <article><h3>First run</h3><p><%= tip %></p>
+      <% if(c){ %><p>List starters with <code>examples({op:"list",platform:"<%= id %>"})</code> and fork one. Pass the returned <code>build</code> arguments to run it in <code><%= c.core %></code>. Use <code>exportRom</code> to save the output.</p>
+        <% if(s.experimental || id==='dreamcast'){ %><p>To prepare for offline work, call <code>platform({op:"resolve",platform:"<%= id %>"})</code> while connected.</p><% } %>
+      <% }else{ %><p>Use <code>loadMedia</code> with platform <code><%= id %></code> and the project path. Use <code>pack</code> to export a <code>.<%= id==='wasmcart'?'wasc':'jsgame' %></code> file.</p><% } %>
+      </article>
+      <article><h3>Debugging</h3>
+      <% if(c){ %>
+        <p>Step frames with <code>frame</code>, drive controls with <code>input</code> and list available memory with <code>memory({op:"regions"})</code>.</p>
+        <% if(c.regions.length){ %><p>Try reading <code><%= c.regions[0] %></code><% if(c.regions[1]){ %> or <code><%= c.regions[1] %></code><% } %> between frames.</p><% } %>
+        <% if(has('cpuState')){ %><p>Inspect <%= c.cpuFamily.toUpperCase() %> registers with <code>cpu({op:"read"})</code>.<% if(id==='saturn'){ %> Use <code>cpu({op:"read",cpu:"slave"})</code> for the second processor.<% } %></p><% } %>
+        <% if(views.length){ %><p>Inspect <%= views.join(', ') %> during play.<% if(has('audioDebug')){ %> Use <code>audioDebug</code> to examine sound channels.<% } %></p><% } %>
+      <% }else if(id==='wasmcart'){ %><p>Use <code>wasm({op:"debugState"})</code> to read named fields. Run <code>romdevtools replay --help</code> for assertions, checkpoint branches and rollback tests.</p>
+      <% }else{ %><p>Inspect JavaScript execution through V8. Use <code>input</code> for a repeatable sequence and <code>frame</code> for screenshots or video with audio.</p><% } %>
+      </article>
+      <article><h3><%= c?'Analysis and editing':'Testing' %></h3>
+        <% if(id==='dos'){ %><p>Use <code>disasm</code> on COM or MZ programs. Compare file offsets with runtime addresses and follow the live CS:IP.</p>
+        <% }else if(id==='pico8'){ %><p>Edit Lua and cartridge data directly. Fork a starter to see how the game loop, sprites and sound share a cart.</p>
+        <% }else if(has('decompile')){ %><p>Use <code>disasm</code> to inspect instructions, follow references and view C pseudocode with Rizin and Ghidra.</p>
+          <% if(classic){ %><p>Export a rebuildable disassembly with <code>target:"project"</code>.<% if(recomp){ %> You can also recompile to a WebAssembly cart and compare frames with <code>verifyRecompile</code>.<% } %></p><% } %>
+          <% if(has('decomp')){ %><p>Use <code>decomp</code> for matching decompilation projects with a registered compiler.</p><% } %>
+        <% }else if(c){ %><p>The current integration focuses on homebrew development. Edit a forked project and compare captures before and after each change. The platform catalog does not list a native decompiler for this target.</p>
+        <% }else{ %><p>Record a sequence with <code>recordSession</code> and compare frames at checkpoints. Measure frame time with <code>frame({op:"timing",frames:120})</code>.</p><% } %>
+      </article>
+      <article><h3>Documentation</h3>
+        <% if(c){ %><a href="<%= repo+c.guides.MENTAL_MODEL %>"><%= s.name %> mental model</a><a href="<%= repo+c.guides.TROUBLESHOOTING %>">Troubleshooting</a>
+        <p>Check support in your session with <code>platform({op:"capabilities",platform:"<%= id %>"})</code>.</p>
+        <% }else{ %><a href="<%= repo %>packages/romdevtools/AGENTS.md#wasmcart-webgpu-and-jsgame">Runtime guide</a>
+        <% if(id==='wasmcart'){ %><a href="<%= repo %>packages/romdevtools/src/platforms/_guides/WASMCART.md">Wasmcart reference</a><% } %><% } %>
+        <a href="/features.html#kit">Browse all <%= config.tools %> tools</a>
+      </article>
+    </div>
+    <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
+  </div>
+</section>
+<%- include(partials+'footer.ejs') %>

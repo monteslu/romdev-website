@@ -49,3 +49,11 @@ Vercel, or any static host.
 - **The system list** in `config.js` is a data array: add a row to
   update the grid.
 - **Styling** is one hand-written stylesheet at `static/css/style.css`.
+
+## System pages
+
+Run `npm run build` to generate the system routes, sitemap and static site. Deployment only needs this repository. Each route uses `partials/system.ejs`, the matching entry in `config.js`, hardware notes in `data/hardware.js` and the checked-in catalog.
+
+For a release, set the version in config.js, then run `npm run catalog -- ../romdev` with a matching romdev checkout and its workspace dependencies installed. This reads the official examples and capabilities through the tool registry, without starting a server. Review changes to starter IDs, target support and documentation paths.
+
+Use romdev gameplay captures in `static/img/<system>/<genre>.png`. Matching MP4s in `static/video/<system>/<genre>.mp4` enable playback. The build checks for a frame for each of the five genres. Neon Pass also uses the homepage recording. Test a gallery selection and its copyable prompt after changing media.

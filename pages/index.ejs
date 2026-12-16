@@ -190,7 +190,7 @@ http://127.0.0.1:7331/
       <h2>Neon Pass on Sega Saturn</h2>
       <p class="sub">Tap left or right to switch lanes. Grab twelve gold gems before the red crystals knock out all three shields.</p>
       <p>Saturn requires romdevtools 0.166.0 or later. Fork <code>saturn/default</code> to see how the game works. VDP1 draws the ship and track over a VDP2 bitmap. The SCSP sound chip plays the music and effects.</p>
-      <p><a class="more" href="/systems.html#saturn">Explore Sega Saturn</a></p>
+      <p><a class="more" href="/systems/saturn/">Explore Sega Saturn</a></p>
     </div>
     <figure class="proof">
       <video controls playsinline preload="none" width="960" height="672" poster="<%= config.shot('saturn') %>" src="/video/neon-pass.mp4" aria-label="Neon Pass gameplay on Sega Saturn"></video>
@@ -228,7 +228,7 @@ http://127.0.0.1:7331/
     </div>
     <div class="shelf">
       <% shelf.forEach(id => { const s = byId[id]; %>
-      <a class="mini" href="/systems.html#<%= id %>"><div class="shot<%= ['atari2600', 'saturn'].includes(id) ? ' fit' : '' %>"><img src="<%= config.shot(id) %>" alt="The <%= s.name %> example game" loading="lazy"></div><span><%= s.name %></span></a>
+      <a class="mini" href="/systems/<%= id %>/"><div class="shot<%= ['atari2600', 'saturn'].includes(id) ? ' fit' : '' %>"><img src="<%= config.shot(id) %>" alt="The <%= s.name %> example game" loading="lazy"></div><span><%= s.name %></span></a>
       <% }) %>
     </div>
   </div>

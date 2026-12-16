@@ -4,7 +4,12 @@
   "scripts": {
     "build": "sitemill build",
     "start": "sitemill serve",
-    "dev": "sitemill serve & node --watch-path=pages --watch-path=partials --watch-path=static --watch-path=config.js -e 'require(\"sitemill\").build(require(\"./config\"))'"
+    "dev": "sitemill serve & node --watch-path=pages --watch-path=partials --watch-path=static --watch-path=config.js -e 'require(\"sitemill\").build(require(\"./config\"))'",
+    "prebuild": "node scripts/pages.js",
+    "prestart": "node scripts/pages.js",
+    "predev": "node scripts/pages.js",
+    "catalog": "node scripts/catalog.mjs",
+    "test": "npm run build && node scripts/check.js"
   },
   "dependencies": {
     "sitemill": "^0.4.1"
