@@ -210,6 +210,9 @@ pre .c { color: var(--on-plum-2); }
 .sys .shot { position: relative; aspect-ratio: 4 / 3; background: var(--plum) radial-gradient(rgba(255,255,255,.07) 1.2px, transparent 1.4px) 0 0 / 10px 10px; display: grid; place-items: center; }
 .sys .shot .off { font: 700 22px/1.1 'Pixelify Sans', sans-serif; color: var(--on-plum-2); text-align: center; padding: 16px; }
 .sys .body { padding: 18px 18px 20px; display: grid; gap: 8px; align-content: start; }
+/* Keep pixel lettering, but use Jost for easily confused model numbers. */
+@font-face { font-family: 'System Digits'; font-weight: 600; font-display: swap; src: url(/fonts/jost.woff2) format('woff2'); unicode-range: U+0030-0039; }
+.sys h3 { font-family: 'System Digits', 'Pixelify Sans', 'Jost', sans-serif; }
 .sys .meta { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); font-size: 15px; }
 .sys .kit { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-2); }
 .sys p { font-size: 16px; }
