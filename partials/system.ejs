@@ -72,7 +72,7 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
     <div class="manual">
       <article><h3>First run</h3><p><%= tip %></p>
       <% if(c){ %><p>List starters with <code>examples({op:"list",platform:"<%= id %>"})</code> and fork one. Pass the returned <code>build</code> arguments to run it in <code><%= c.core %></code>. Use <code>exportRom</code> to save the output.</p>
-        <% if(s.experimental || id==='dreamcast'){ %><p>To prepare for offline work, call <code>platform({op:"resolve",platform:"<%= id %>"})</code> while connected.</p><% } %>
+        <% if(s.example || id==='dreamcast'){ %><p>To prepare for offline work, call <code>platform({op:"resolve",platform:"<%= id %>"})</code> while connected.</p><% } %>
       <% }else{ %><p>Use <code>loadMedia</code> with platform <code><%= id %></code> and the project path. Use <code>pack</code> to export a <code>.<%= id==='wasmcart'?'wasc':'jsgame' %></code> file.</p><% } %>
       </article>
       <article><h3>Debugging</h3>

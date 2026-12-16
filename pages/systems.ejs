@@ -44,8 +44,8 @@
             <% if (s.credit) { %><p class="credit">Pictured: <a href="<%= s.credit[1] %>" target="_blank" rel="noopener"><%= s.credit[0] %></a> (<%= s.credit[2] %>)</p><% } %>
             <a class="more" href="/systems/<%= s.id %>/"><%= s.tier==="native" ? "Runtime guide" : "Games and tools" %></a>
             <div class="rate">
-              <% if (s.experimental) { %>
-              <span class="r-Medium">Experimental</span>
+              <% if (s.example) { %>
+              <% if (s.experimental) { %><span class="r-Medium">Experimental</span><% } %>
               <span>Fork <code><%= s.example %></code></span>
               <% } else { %>
               <span class="r-<%= s.build %>">Build: <%= s.build %></span>
