@@ -1,7 +1,7 @@
 // Site-wide values and the system list. Facts follow the romdev README and the published
 // romdevtools on npm (the version below); update both together.
 const systems = [
-  // tier: classic | 3d | new | native. build/hack: the README's ratings ('-' = no romhack tooling beyond analysis)
+  // tier: classic | 3d | plugin | new | native. build/hack: the README's ratings ('-' = no romhack tooling beyond analysis)
   { id: 'gb', name: 'Game Boy', year: 1989, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'classic', note: 'The recommended starting point.' },
   { id: 'gbc', name: 'Game Boy Color', year: 1998, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'classic', note: 'The Game Boy toolchain plus CGB colour.' },
   { id: 'c64', name: 'Commodore 64', year: 1982, kit: 'C / 6502 asm (cc65)', build: 'Easy', hack: '-', tier: 'classic', note: 'Forgiving hardware and decades of documentation. Boots on the open MEGA65 ROMs.' },
@@ -20,6 +20,10 @@ const systems = [
   { id: 'n64', name: 'Nintendo 64', year: 1996, kit: 'C (mips gcc, romdev’s n64.c)', build: 'Hard', hack: '-', tier: '3d', note: 'Real F3DEX2 display lists with a Z-buffer, textures and fog, drawn on your GPU through parallel-n64’s glide64.' },
   { id: 'ps1', name: 'PlayStation', year: 1994, kit: 'C (mips gcc, romdev’s psx.c)', build: 'Hard', hack: '-', tier: '3d', note: 'GTE-transformed Gouraud and textured polygons with fog, drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.' },
   { id: 'dreamcast', name: 'Dreamcast', year: 1998, kit: 'C (sh gcc)', build: 'Hard', hack: '-', tier: '3d', note: 'Bare-metal C on Flycast with its reios HLE BIOS, drawn on your GPU.', credit: ['Gravity Wave', 'https://github.com/richstokes/dreamcast-homebrew', 'Rich Stokes, MIT'] },
+  { id: 'dos', name: 'DOS', year: 1981, kit: 'C / x86 asm (Smaller C, NASM)', tier: 'plugin', example: 'dos/platformer', note: 'Jump between docks in Star Ferry. Change the pickups and goal in game.h, then test the keyboard controls in DOSBox. The screenshot shows a customised run.' },
+  { id: 'psp', name: 'PSP', year: 2004, kit: 'MIPS C (PPSSPP)', tier: 'plugin', example: 'psp/racing', note: 'Pass cleanly to refill your boost in Azure Ridge. This time trial uses textured 3D graphics and PCM audio. A GPU is required.' },
+  { id: 'ps2', name: 'PlayStation 2', year: 2000, kit: 'MIPS C (Play!)', tier: 'plugin', example: 'ps2/prism', note: 'Fly through twelve rotating hoops in Prism Relay. Explore software 3D on the Emotion Engine, textured graphics and stereo SPU2 music.' },
+  { id: 'nds', name: 'Nintendo DS', year: 2004, kit: 'ARM C (melonDS)', tier: 'plugin', example: 'nds/default', note: 'Track falling stars across both screens in Starfall. Steer with the D-pad or stylus and chain four catches to repair a shield.' },
   { id: 'sync32', name: 'sync32', year: 2026, kit: 'C (arm-none-eabi, Cortex-M33)', build: 'Easy', hack: '-', tier: 'new', note: 'An open RP2350-based console: a flat framebuffer and a function-pointer ABI. No PPU, tilemaps or banking.' },
   { id: 'pico8', name: 'PICO-8', year: 2015, kit: 'Lua (FAKE-08)', build: 'Easiest', hack: 'Easy', tier: 'new', note: 'Carts are Lua source, so building is packaging and hacking is editing.' },
   { id: 'wasmcart', name: 'wasmcart', year: 2026, kit: 'Any language that targets WebAssembly', build: 'Easy', hack: '-', tier: 'native', note: 'Bring your compiler; romdev runs, measures, inspects and packs the .wasc cart, with GL and WebGPU.', credit: ['Bike Mesa', 'https://github.com/monteslu/cartwheel-examples', 'a cartwheel example, MIT'] },
@@ -29,18 +33,19 @@ const systems = [
 module.exports = {
   title: 'romdev',
   tagline: 'Your coding agent makes real retro games.',
-  description: 'romdev is a tool server that lets your coding agent build, run, debug, reverse-engineer and recompile games for 19 consoles and computers, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8. Real ROMs that run on real hardware, with nothing else to install.',
+  description: 'Build and play games on 24 platforms with your coding agent. Start with NES, Game Boy or PICO-8, or load DOS, PSP, PlayStation 2 and Nintendo DS on demand.',
   install: 'npx romdevtools',
   npm: 'https://www.npmjs.com/package/romdevtools',
   github: 'https://github.com/monteslu/romdev',
   discord: 'https://discord.gg/y7fBeNWBrX',
   mcp: 'http://127.0.0.1:7331/mcp',
   // the published npm version this site describes, and its tool count
-  version: '0.162.0',
+  version: '0.163.0',
   tools: 38,
   systems,
+  platformCount: systems.filter(s => s.tier !== 'native').length,
   // frames from romdev's own example games, captured through romdev (static/img/games)
   // the two 3D frames are WebP (a sixth of the PNG's size); the pixel-art frames stay lossless PNG
   shot: (id) => `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
-  hasShot: (id) => ['gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
+  hasShot: (id) => ['nds', 'dos', 'psp', 'ps2', 'gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
 };

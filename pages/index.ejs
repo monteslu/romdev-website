@@ -2,7 +2,7 @@
 {
   "title": "Real retro games, made by your coding agent",
   "nav": "home",
-  "description": "romdev is a tool server that lets your coding agent build, run, debug, reverse-engineer and recompile games for 19 consoles and computers, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8. Real ROMs that run on real hardware, with nothing else to install."
+  "description": "Build and play games on 24 platforms with your coding agent. Start with NES, Game Boy or PICO-8, or load DOS, PSP, PlayStation 2 and Nintendo DS on demand."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
@@ -12,7 +12,7 @@
     ['gbc', 'Game Boy Color'], ['gba-racing', 'Game Boy Advance'], ['atari2600', 'Atari 2600'],
     ['genesis', 'Genesis'], ['pico8', 'PICO-8'], ['sync32', 'sync32']
   ];
-  const shelf = ['nes', 'snes', 'genesis', 'gba', 'pce', 'atari2600'];
+  const shelf = ['nes', 'snes', 'genesis', 'psp', 'ps2', 'dos'];
   const byId = Object.fromEntries(config.systems.map(s => [s.id, s]));
 %>
 
@@ -20,7 +20,7 @@
   <div class="wrap">
     <div>
       <h1><%= config.tagline %></h1>
-      <p class="lede">romdev gives your agent the compilers, emulators and debuggers for 19 consoles and computers, from the Atari&nbsp;2600 to the Dreamcast, plus PICO-8. It builds a game, runs it, looks at the screen and keeps going. What comes out is a real ROM that runs on other emulators, flash carts and real hardware.</p>
+      <p class="lede">romdev gives your agent the compilers, emulators and debuggers to build a game, play it and see what needs fixing. Start with 20 built-in platforms, from the Atari&nbsp;2600 to PICO-8. <a href="/systems.html#tier-plugin">DOS, PSP, PlayStation&nbsp;2 and Nintendo&nbsp;DS</a> download on first use with romdevtools <%= config.version %> or later.</p>
       <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
       <p class="or">Or just tell your agent: <b>&ldquo;Use https://romdev.org to make me a Game&nbsp;Boy game.&rdquo;</b> The <a href="/llms.txt" target="_blank" rel="noopener">setup steps</a> are written for it.</p>
       <div class="ctas">
@@ -105,7 +105,7 @@
 
 <section class="band">
   <div class="wrap figs">
-    <div class="fig"><b>19</b><p class="muted">consoles and computers, plus PICO-8 and two WebAssembly game runtimes</p></div>
+    <div class="fig"><b><%= config.platformCount %></b><p class="muted">game platforms, plus the wasmcart and jsgame runtimes</p></div>
     <div class="fig"><b><%= config.tools %></b><p class="muted">tools for building, running, debugging, reverse engineering and recompiling</p></div>
     <div class="fig"><b><em>1</em> line</b><p class="muted">to install. Every compiler, emulator and analyser ships as WebAssembly through npm</p></div>
   </div>
@@ -125,7 +125,7 @@
         <div><h3>Start from a working game</h3><p>Starter projects, a sound API, a music demo and five genre examples per classic platform, with toolchains from cc65 and SDCC to SGDK, PVSnesLib and libtonc, and 3D helper libraries for PS1 and N64.</p></div>
         <div><h3>Art and sound in native formats</h3><p>PNGs, Aseprite, Tiled and GIF become tiles, tilemaps and palettes. Audio becomes SNES BRR, Genesis XGM2, GBA maxmod or NES FamiTone2 data.</p></div>
         <div><h3>See it, play it, prove it</h3><p>Screenshots, input scripts and save states; a render check that needs no eyes; golden-checkpoint regression runs; per-frame CPU and GPU timing and a photosensitive-flash check.</p></div>
-        <div><h3>WebAssembly and JavaScript games too</h3><p>wasmcart and jsgame carts run through the same loop, with introspection an emulator cannot give.</p></div>
+        <div><h3>WebAssembly and JavaScript games too</h3><p><a href="/systems.html#tier-native">Two runtimes</a> let you play and inspect games without emulating a console. wasmcart runs compiled WebAssembly games. jsgame runs JavaScript games using Canvas or WebGL.</p></div>
       </div>
     </div>
     <div>
@@ -138,7 +138,7 @@
         <div><h3>Find the byte that matters</h3><p>Value search, breakpoints and access traces, sprite, palette and sound-chip inspectors, and a bundled cheat database that works as a labeled RAM map.</p></div>
         <div><h3>Read the code</h3><p>Rizin and Ghidra&rsquo;s decompiler on 18 platforms: functions, control-flow graphs, cross-references and C pseudocode. Running the game resolves the jump tables static tools give up on.</p></div>
         <div><h3>Change it and rebuild it</h3><p>Guarded ROM patches, custom-font text tools, re-injected compressed assets, and disassembly that rebuilds byte-identical on all 15 classic systems.</p></div>
-        <div><h3>Recompile and decompile</h3><p>Statically recompile NES, SNES, Game&nbsp;Boy, GBA, Master&nbsp;System, Game&nbsp;Gear and Genesis ROMs into WebAssembly, checked frame by frame. Drive matching decomp projects for N64 and PlayStation.</p></div>
+        <div><h3>Recompile and decompile</h3><p>Statically recompile NES, SNES, Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, GBA, Master&nbsp;System, Game&nbsp;Gear and Genesis ROMs into WebAssembly, checked frame by frame. Drive matching decomp projects for N64 and PlayStation.</p></div>
       </div>
     </div>
   </div>
@@ -186,7 +186,7 @@ http://127.0.0.1:7331/
 <section class="band light">
   <div class="wrap">
     <div class="head">
-      <div class="col-head"><h2>Pick a system</h2><a class="more" href="/systems.html">All 19, with ratings</a></div>
+      <div class="col-head"><h2>Pick a system</h2><a class="more" href="/systems.html">All <%= config.platformCount %> platforms</a></div>
     </div>
     <div class="shelf">
       <% shelf.forEach(id => { const s = byId[id]; %>

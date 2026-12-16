@@ -9,8 +9,9 @@
 <%
   // Every item below maps to a tool and operation in the published romdevtools (config.version).
   const sections = [
-    ['make', 'Make a game', 'Every tool your agent needs to go from an idea to a ROM, with nothing to install.', [
+    ['make', 'Make a game', 'Go from an idea to a playable game without installing a separate toolchain.', [
       ['Fork a working example', 'Each classic platform has starter projects, a sound API, a music demo on its usual engine and five genre examples: platformer, shoot-&rsquo;em-up, puzzle, sports and racing. The 3D consoles, GameTank, sync32 and PICO-8 have genre examples too. <code>examples({op:\'fork\'})</code> copies one as your game, renamed, building before you change a line.'],
+      ['Nine on-demand starters', 'Fork a game for <a href="/systems.html#tier-plugin">DOS, PSP, PS2 or Nintendo DS</a> and romdev fetches the verified plugin. Before going offline, prefetch a platform with <code>platform({op:"resolve",platform:"dos"})</code>.'],
       ['Build, run and look in one call', '<code>build({output:\'run\'})</code> compiles the project, loads it, runs it and returns a screenshot. Build errors come back as a list of file, line and message.'],
       ['Bundled toolchains', 'cc65, SDCC, RGBDS, asar, dasm, gcc and binutils for 68000, ARM, MIPS and SH-4, SGDK, PVSnesLib, libtonc and libgba, all as WebAssembly, plus romdev’s own 3D helper libraries for PS1 and N64. ROMs get the checksums and headers hardware needs.'],
       ['Hardware docs in the session', 'Each platform has a mental model and a troubleshooting guide, read with <code>platform({op:\'doc\'})</code>, plus code snippets for its hardware idioms to graft from other examples.'],
@@ -47,7 +48,7 @@
       ['Sound', '<code>audioDebug</code> decodes each sound chip&rsquo;s channels into notes, duty and volume, and records the music to transcribe it.'],
       ['Debug symbols', 'Build with debug info and resolve names to addresses and back, or see the whole memory map.']
     ]],
-    ['hack', 'Romhack', 'Modify existing games, with a playbook that covers every platform.', [
+    ['hack', 'Romhack', 'Explore and modify games on the classic systems.', [
       ['A labeled RAM map for free', 'A bundled cheat database names the known memory addresses and code sites of the games it covers, loaded one platform at a time. Make your own codes too.'],
       ['Guarded patches', '<code>romPatch</code> writes bytes only if the bytes you expect are there, finds free space and pointers, relocates data, splices CHR and fixes headers.'],
       ['Text in custom fonts', '<code>text</code> learns a game&rsquo;s own character encoding, then finds and encodes strings in it.'],
@@ -71,13 +72,15 @@
     ]],
     ['native', 'WebAssembly and JavaScript games', 'Not just emulators: native game formats run through the same loop.', [
       ['wasmcart', 'WebAssembly games written in any language, with GL and WebGPU rendering. <code>wasm</code> checks a cart against the spec, reads its exports, debug state and memory, and sends it debug commands.'],
+      ['Replay a WebAssembly cart', 'Run <code>romdevtools replay --help</code> to test keyboard input from tick one, branch from a checkpoint or compare GL with WebGPU. A failed state assertion reports the frame, field, expected value and actual value.'],
       ['jsgame', 'JavaScript canvas and WebGL games run like carts, with V8 introspection.'],
       ['Pack', '<code>pack</code> builds the distributable <code>.wasc</code> or <code>.jsgame</code> archive.'],
       ['Active Bezels', '<code>.ab</code> companion packages read a game&rsquo;s memory every frame and draw maps and HUDs around it; romdev returns the composite and the raw frame together.']
     ]],
     ['connect', 'Connect', 'One server, three ways in, all generated from one tool registry.', [
       ['MCP', 'Streamable HTTP at <code>http://127.0.0.1:7331/mcp</code>, for Claude Code, Codex CLI, opencode or any MCP client.'],
-      ['Agent Skill', 'The server writes its own <code>SKILL.md</code>; save it to your agent&rsquo;s skills folder.'],
+      ['Smaller context windows', 'Start with <code>ROMDEV_COMPACT=1 npx romdevtools</code> for shorter tool descriptions. Use <code>platform({op:"list",platform:"nes",slim:true})</code> to focus on one system.'],
+      ['Agent Skill', 'Download <code>/skills/romdev/SKILL.md</code> from the running server into your agent&rsquo;s skills folder.'],
       ['Plain HTTP', '<code>POST /tool/{name}</code> with a session header. <code>/openapi.json</code> describes every tool and <code>/documentation</code> is a browsable console.'],
       ['Many agents at once', 'Each session gets its own emulator in its own process, so several agents can share one server. Agents can file defects they hit with <code>feedback</code>, to a local log.']
     ]]

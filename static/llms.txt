@@ -1,13 +1,13 @@
 # romdev
 
-> romdev is a local tool server that lets a coding agent build, run, debug, reverse-engineer and recompile retro console games: 19 consoles and computers from the Atari 2600 to the Dreamcast, plus PICO-8 and two native WebAssembly game runtimes (wasmcart, jsgame). Every compiler, emulator core and analysis engine ships as WebAssembly through npm. The output is a standard ROM that runs on other emulators, flash carts and real hardware.
+> romdev 0.163.0 gives coding agents 20 built-in game platforms including PICO-8 and four experimental platforms on demand (DOS, PSP, PS2 and Nintendo DS). Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
 
 ## Setup (for a coding agent)
 
 If a user pointed you at https://romdev.org, follow these steps.
 
 1. Check that Node.js 24 or newer is installed (`node --version`). Linux, Windows and macOS all work.
-2. Start the server and leave it running in the background: `npx romdevtools`. It listens on http://127.0.0.1:7331. The first run downloads the packages; a platform's binaries load the first time that platform is used.
+2. Reuse the server at http://127.0.0.1:7331 if running. Otherwise start `npx romdevtools` in the background. To shorten MCP descriptions on small-context clients, start with `ROMDEV_COMPACT=1 npx romdevtools` and connect after startup.
 3. Connect to it in one of these ways:
    - MCP (preferred if your client supports it). Streamable HTTP at `http://127.0.0.1:7331/mcp`.
      - Claude Code: `claude mcp add --transport http romdev http://127.0.0.1:7331/mcp`
@@ -16,21 +16,32 @@ If a user pointed you at https://romdev.org, follow these steps.
      - Other clients: register `http://127.0.0.1:7331/mcp` as a streamable-HTTP MCP server. A new MCP server usually needs the client restarted before its tools appear.
    - Agent Skill: download `http://127.0.0.1:7331/skills/romdev/SKILL.md` into your skills folder (for example `.claude/skills/romdev/SKILL.md`) and read it.
    - Plain HTTP, no setup: `POST http://127.0.0.1:7331/tool/{name}` with a JSON body. Every call needs an `x-romdev-session` header: pick one descriptive id (such as `nes-platformer-build`) and send the same one on every call, because the emulator you load lives under it. `GET /openapi.json` lists every tool and its arguments.
-4. Call `catalog` first. It describes the tools and the platforms, and points to each platform's docs.
-5. To make a game: fork a working example with `examples({op:'fork', example:'gb/platformer', name, path})`, edit it, then `build({output:'run', platform, path})` builds, loads, runs and screenshots it in one call. Look at the screenshot and iterate. Read the platform's mental model with `platform({op:'doc', platform, name})` before writing hardware code.
-6. Tell the user they can watch at http://127.0.0.1:7331/livestream, and that `playtest()` opens a window they can play in with a gamepad.
+4. Discover systems with `platform({op:"list",slim:true})`. Focus on one with `platform({op:"list",platform:"dos",slim:true})`. Use `catalog({op:"search",query:"your task"})` before writing helpers. romdev provides the compilers, emulators, debuggers and capture tools for supported retro targets.
+5. For a new game, list examples for the chosen platform and fork the closest starter. For example, call `examples({op:"fork",example:"dos/platformer",name:"Beacon",path:"/absolute/Beacon"})`, then pass the returned build arguments to `build`. For existing games, edit the existing source. Read `platform({op:"doc",platform,name:"mental_model"})` for hardware guidance.
+6. Use `build({output:"run",platform,path})` to run your edits. Test with `input` and inspect the returned screenshot. Use `frame` for captures and recordings. Keep the same session throughout.
+7. Tell the user they can watch at http://127.0.0.1:7331/livestream, and that `playtest()` opens a window they can play in with a gamepad.
 
 Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Game Gear, C64, PICO-8. Easiest to modify an existing game: Genesis, Game Boy.
+
+## On-demand platforms (romdevtools 0.163.0 or newer)
+
+The first fork, build, guide read or media load downloads and verifies a pinned npm package. Before going offline, use `platform({op:"resolve",platform:"dos"})` for each desired plugin. Check `platform({op:"capabilities",platform})` for debugging limits.
+
+- DOS (dos) — dos/default, dos/platformer, dos/comet, dos/plasma. VGA, PC speaker and keyboard chords.
+- PSP (psp) — psp/racing, psp/default. GPU required.
+- PlayStation 2 (ps2) — ps2/default, ps2/prism. Freestanding C, controller input and stereo audio.
+- Nintendo DS (nds) — nds/default. Dual screens, touch and D-pad.
 
 ## What the tools cover
 
 - Building: cc65, SDCC, RGBDS, asar, dasm, gcc for 68000/ARM/MIPS/SH-4, SGDK, PVSnesLib, libtonc, and romdev's own psx.c and n64.c for PS1 and N64 3D; starter projects and genre examples per platform.
 - Assets and audio: PNG to tiles/tilemaps/palettes, Aseprite/Tiled/GIF/TexturePacker import, SNES BRR, Genesis XGM2, GBA maxmod, NES FamiTone2.
-- Running: libretro cores as WebAssembly (3D consoles on the GPU), frame stepping, screenshots, input schedules, save states, render verification.
+- Running: libretro cores as WebAssembly (N64, PS1, Dreamcast and PSP on the GPU), frame stepping, screenshots, input schedules, save states, render verification.
 - Reverse engineering: value search, breakpoints, single-stepping, coverage, inspectors, a cheat database as a labeled RAM map, ROM patching, byte-exact rebuildable disassembly on 15 classic systems.
 - Analysis: Rizin and Ghidra's decompiler on 18 platforms (functions, control-flow graphs, cross-references, C pseudocode), live jump-table recovery.
 - Static recompilation of NES, SNES, Game Boy, Game Boy Color, GBA, Master System, Game Gear and Genesis ROMs into WebAssembly carts, verified frame by frame.
 - Matching decompilation for splat-based N64 and PlayStation projects.
+- WebAssembly carts: `romdevtools replay --help` covers frame assertions, branching, rollback and GL/WebGPU comparison.
 - Measuring: per-frame CPU/GPU timing, photosensitive-flash checks.
 
 ## Links

@@ -2,7 +2,7 @@
 {
   "title": "Systems",
   "nav": "systems",
-  "description": "The 19 consoles and computers romdev supports, from the Atari 2600 and NES to the N64, PlayStation and Dreamcast, plus PICO-8 and two WebAssembly game runtimes, each with how hard it is to build for and to hack."
+  "description": "Explore 20 built-in platforms, four on-demand plugins and two game runtimes. See gameplay, toolchains and starter projects for each system."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
@@ -10,15 +10,16 @@
   const tiers = [
     ['classic', 'The classics', 'All 15 get forkable genre examples, a music engine, byte-exact rebuildable disassembly and the full romhacking kit. NES, SNES, Game Boy, Game Boy Color, GBA, Master System, Game Gear and Genesis ROMs can also be statically recompiled into WebAssembly.'],
     ['3d', 'The 3D consoles', 'Rendered on your real GPU (headless OpenGL ES, no browser), with full analysis and decompilation. N64 and PlayStation also get matching decompilation projects with the original compilers.'],
+    ['plugin', 'On demand', 'With romdevtools 0.163.0 or later, fork any starter below and romdev downloads and verifies its plugin from npm. These four experimental platforms focus on homebrew and have more limited debugging support.'],
     ['new', 'New and fantasy', 'A modern open console and the gentlest on-ramp there is.'],
-    ['native', 'WebAssembly and JavaScript games', 'Not emulated: these run natively through the same load, step, screenshot and input loop.']
+    ['native', 'Game runtimes', 'wasmcart runs compiled WebAssembly games. jsgame runs JavaScript games. Neither emulates console hardware. Both use the same input, frame stepping and screenshot tools as the 24 game platforms.']
   ];
 %>
 
 <section class="band">
   <div class="wrap">
     <div class="head">
-      <h1>19 systems, one server</h1>
+      <h1><%= config.platformCount %> platforms, one server</h1>
       <p class="sub">Every system builds, runs and inspects through the same tools. <b>Build</b> is how much friction to expect writing a new game with romdev&rsquo;s examples and libraries today; <b>Hack</b> is modifying an existing one. To ship something fast, start with Game&nbsp;Boy, Game&nbsp;Boy&nbsp;Color, Master&nbsp;System, Game&nbsp;Gear, C64 or PICO-8. To modify a game, Genesis and Game&nbsp;Boy are the gentlest.</p>
       <nav class="jump" aria-label="System groups">
         <% tiers.forEach(([tier, title]) => { %><a href="#tier-<%= tier %>"><%= title %> <b><%= config.systems.filter(s => s.tier === tier).length %></b></a><% }) %>
@@ -31,7 +32,7 @@
       <div class="grid">
         <% config.systems.filter(s => s.tier === tier).forEach(s => { %>
         <article class="sys" id="<%= s.id %>">
-          <div class="shot<%= s.id === 'atari2600' ? ' fit' : '' %>">
+          <div class="shot<%= ['atari2600', 'nds', 'psp', 'dos'].includes(s.id) ? ' fit' : '' %>">
             <% if (config.hasShot(s.id)) { %><img src="<%= config.shot(s.id) %>" alt="<%= s.credit ? s.credit[0] + ' running in romdev' : 'A frame from romdev\'s ' + s.name + ' example game' %>" loading="lazy"><% } else { %><span class="off"><%= s.name %></span><% } %>
           </div>
           <div class="body">
@@ -40,8 +41,12 @@
             <p><%= s.note %></p>
             <% if (s.credit) { %><p class="credit">Pictured: <a href="<%= s.credit[1] %>" target="_blank" rel="noopener"><%= s.credit[0] %></a> (<%= s.credit[2] %>)</p><% } %>
             <div class="rate">
+              <% if (s.example) { %>
+              <span>Fork <code><%= s.example %></code></span>
+              <% } else { %>
               <span class="r-<%= s.build %>">Build: <%= s.build %></span>
               <% if (s.hack !== '-') { %><span class="r-<%= s.hack %>">Hack: <%= s.hack %></span><% } %>
+              <% } %>
             </div>
           </div>
         </article>
@@ -50,7 +55,7 @@
     </div>
     <% }) %>
 
-    <p class="sub" style="margin-top:48px">The Rizin and Ghidra analysis engine works on every system except sync32, whatever the Hack rating. Decompiler output is most readable on ARM (GBA) and 68000 (Genesis), good on Z80 and the MIPS and SH-4 consoles, and rough on the 6502 family.</p>
+    <p class="sub" style="margin-top:48px">Rizin and Ghidra cover the 15 classics and three 3D consoles. Decompiler output is most readable on ARM (GBA) and 68000 (Genesis), good on Z80 and the MIPS and SH-4 consoles, and rough on the 6502 family.</p>
   </div>
 </section>
 

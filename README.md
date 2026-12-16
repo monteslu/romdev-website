@@ -19,7 +19,7 @@ also rebuild on file changes.
 config.js       # Site config: install command, links, the published version and the system list
 pages/          # EJS templates → HTML pages
   index.ejs     # Hero + how-it-works + feature cards
-  systems.ejs   # system grid (19 systems, PICO-8, wasmcart, jsgame)
+  systems.ejs   # system grid (20 built-in platforms, 4 on-demand plugins, wasmcart, jsgame)
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
 static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents),
@@ -45,6 +45,6 @@ Vercel, or any static host.
 - **Site-wide values** (install command, version, links) live in `config.js`.
 - **Content** is plain EJS in `pages/`. Each page carries its own frontmatter in
   the leading `<%# { ... } %>` comment (title + description for SEO).
-- **The system list** on `pages/systems.ejs` is a data array: add a row to
+- **The system list** in `config.js` is a data array: add a row to
   update the grid.
 - **Styling** is one hand-written stylesheet at `static/css/style.css`.
