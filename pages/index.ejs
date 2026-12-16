@@ -190,13 +190,34 @@ http://127.0.0.1:7331/
       <h2>Neon Pass on Sega Saturn</h2>
       <p class="sub">Tap left or right to switch lanes. Grab twelve gold gems before the red crystals knock out all three shields.</p>
       <p>Fork <code>saturn/default</code> to see how the game works. VDP1 draws the ship and track over a VDP2 bitmap. The SCSP sound chip plays the music and effects.</p>
-      <p>Try five more Saturn starters. Jump through Cloud Reef, fly in Aurora Wing, solve puzzles in Prism Bloom, play Polar Cup or race in Sunline GP.</p>
       <p><a class="more" href="/systems.html#saturn">Explore Sega Saturn</a></p>
     </div>
     <figure class="proof">
       <video controls playsinline preload="none" width="960" height="672" poster="<%= config.shot('saturn') %>" src="/video/neon-pass.mp4" aria-label="Neon Pass gameplay on Sega Saturn"></video>
       <figcaption><a href="/video/neon-pass.mp4">Neon Pass gameplay</a> recorded in romdev with sound (8 seconds).</figcaption>
     </figure>
+  </div>
+  <div class="wrap starters">
+    <h3>More Saturn starters</h3>
+    <p class="muted">Copy a starter ID and ask your agent to fork it.</p>
+    <div class="shelf">
+      <% [
+        ['platformer', 'Cloud Reef', 'A jumper chasing gold stars across floating islands'],
+        ['shmup', 'Aurora Wing', 'A ship firing under an aurora beside a crescent planet'],
+        ['racing', 'Sunline GP', 'A red car racing toward the mountains at sunset'],
+        ['puzzle', 'Prism Bloom', 'Gold and blue tiles on a three-by-three puzzle board'],
+        ['sports', 'Polar Cup', 'Red and blue teams facing off on an ice rink']
+      ].forEach(([genre, title, alt]) => { const id = 'saturn/' + genre; %>
+      <figure>
+        <img src="/img/<%= id %>.png" width="320" height="224" alt="<%= alt %>" loading="lazy">
+        <figcaption>
+          <strong><%= title %></strong>
+          <button data-copy="<%= id %>" aria-label="Copy <%= id %>">Copy</button>
+          <code><%= id %></code>
+        </figcaption>
+      </figure>
+      <% }) %>
+    </div>
   </div>
 </section>
 
