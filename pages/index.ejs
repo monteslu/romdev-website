@@ -2,7 +2,7 @@
 {
   "title": "Real retro games, made by your coding agent",
   "nav": "home",
-  "description": "Build and play games on 24 platforms with your coding agent. Start with NES, Game Boy or PICO-8, or load DOS, PSP, PlayStation 2 and Nintendo DS on demand."
+  "description": "Build and play games on 24 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
@@ -20,7 +20,7 @@
   <div class="wrap">
     <div>
       <h1><%= config.tagline %></h1>
-      <p class="lede">romdev gives your agent the compilers, emulators and debuggers to build a game, play it and see what needs fixing. Start with 20 built-in platforms, from the Atari&nbsp;2600 to PICO-8. <a href="/systems.html#tier-plugin">DOS, PSP, PlayStation&nbsp;2 and Nintendo&nbsp;DS</a> download on first use with romdevtools <%= config.version %> or later.</p>
+      <p class="lede">Make a platformer for Game&nbsp;Boy, a DOS arcade game or a 3D racer for PlayStation&nbsp;2. Your coding agent can build the game, play it and inspect each frame with romdev&rsquo;s compilers, emulators and debuggers. <a href="/systems.html">Explore all <%= config.platformCount %> platforms</a>.</p>
       <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
       <p class="or">Or just tell your agent: <b>&ldquo;Use https://romdev.org to make me a Game&nbsp;Boy game.&rdquo;</b> The <a href="/llms.txt" target="_blank" rel="noopener">setup steps</a> are written for it.</p>
       <div class="ctas">
@@ -50,7 +50,7 @@
       <li>
         <div class="run-text">
           <h3>It forks a working game</h3>
-          <p>Never a blank file. Every classic platform has a platformer, shoot-&rsquo;em-up, puzzle, sports and racing game to start from, with the hardware setup already right.</p>
+          <p>Pick a game close to your idea. The Game Boy platformer already handles scrolling, jumping and collisions, so you can start by changing the level.</p>
 <pre><b>examples</b>({op:'fork', example:'gb/platformer',
           name:'catfish', path:'catfish'})
 <span class="c">{ "platform": "gb", "forkedFrom": "gb/platformer",

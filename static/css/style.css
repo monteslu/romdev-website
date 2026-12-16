@@ -223,6 +223,7 @@ pre .c { color: var(--on-plum-2); }
 
 /* ---------- features page ---------- */
 .jump { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.system-groups { flex-wrap: wrap; }
 .jump a { flex: none; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
 .jump a:hover { border-color: var(--red); }
 .jump a b { color: var(--ink-2); font-weight: 500; margin-left: 4px; }
