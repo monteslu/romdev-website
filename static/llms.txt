@@ -1,6 +1,6 @@
 # romdev
 
-> romdev 0.168.0 gives coding agents 25 game platforms including PICO-8 and Sega Saturn. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
+> romdev 0.169.0 gives coding agents 25 game platforms including PICO-8 and Sega Saturn. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
 
 ## Setup (for a coding agent)
 
@@ -57,7 +57,11 @@ Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Gam
 ## System guides
 Each system has a guide at https://romdev.org/systems/{id}/ using the romdev platform ID. Examples include https://romdev.org/systems/nes/ and https://romdev.org/systems/saturn/. Use the starter IDs with examples, and query platform capabilities before selecting debugging or analysis tools.
 
-## Cartridge scenes in 0.168.0
+## Discover Game Genie codes by replay
+
+On GB, GBC, SNES LoROM/HiROM and mapper 0 NES, pause before the event with cheats off. Use cheats({op:"discover", strategy:"redirect", trials:8}) with controller steps to trigger it. Supply the active ROM bank for larger Game Boy cartridges. Use a fresh outputDir and record:true for paired clips. Check the gameplay effect before sharing codes. See https://github.com/monteslu/romdev/blob/v0.169.0/packages/romdevtools/src/platforms/_guides/ROMHACKING_PLAYBOOK.md#discover-game-genie-redirects
+
+## Cartridge scenes
 
 Use encodeArt with stage "scene3d", intent "homebrew", a platform and a new absolute outputDir. Choose sceneMode "ridge" to generate an editable landscape for nes, snes, genesis, gbc, c64, pce, atari2600 or atari7800. Omit path and views. Call loadMedia with the returned arguments and read controls. See https://romdev.org/features.html#scene3d and https://github.com/monteslu/retro-3d-ridge for the technique and source.
 
