@@ -23,7 +23,7 @@ pages/          # EJS templates → HTML pages
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
 static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents),
-                # fonts/ (Jost, Pixelify Sans, JetBrains Mono: latin woff2, SIL OFL, self-hosted),
+                # fonts/ (Jost, Chakra Petch, Pixelify Sans, JetBrains Mono: latin woff2, SIL OFL, self-hosted),
                 # img/games/ (frames of romdev's example games, captured through romdev),
                 # video/ (gameplay with sound recorded through romdev),
                 # img/loop/ (the home page session: gb/platformer forked, edited and played
@@ -57,3 +57,7 @@ Run `npm run build` to generate the system routes, sitemap and static site. Depl
 For a release, set the version in config.js, then run `npm run catalog -- ../romdev` with a matching romdev checkout and its workspace dependencies installed. This reads the official examples and capabilities through the tool registry, without starting a server. Review changes to starter IDs, target support and documentation paths.
 
 Use romdev gameplay captures in `static/img/<system>/<genre>.png`. Matching MP4s in `static/video/<system>/<genre>.mp4` enable playback. The build checks for a frame for each of the five genres. Neon Pass also uses the homepage recording. Test a gallery selection and its copyable prompt after changing media.
+
+## Social preview
+
+Run `node scripts/social-card.cjs` with Playwright and Chromium available to render `static/img/og.png` from the site fonts, current platform count and six game captures. This optional step is separate from the site build. Refresh the preview URL in `partials/header.ejs` when the artwork changes.

@@ -1,8 +1,9 @@
 /* romdev: console-plastic grey, deep plum screens, one red accent.
-   Pixelify Sans for titles, Jost for text, JetBrains Mono for commands. */
+   Chakra Petch for titles, Pixelify Sans for the logo, Jost for text, JetBrains Mono for commands. */
 
-/* Self-hosted variable fonts (latin), all SIL Open Font License. */
+/* Self-hosted fonts (latin), all SIL Open Font License. */
 @font-face { font-family: 'Jost'; font-weight: 400 600; font-display: swap; src: url(/fonts/jost.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-weight: 700; font-display: swap; src: url(/fonts/chakra-petch.woff2) format('woff2'); }
 @font-face { font-family: 'Pixelify Sans'; font-weight: 700; font-display: swap; src: url(/fonts/pixelify-sans.woff2) format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrains-mono.woff2) format('woff2'); }
 
@@ -38,8 +39,8 @@ a:hover { color: var(--red-text); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--plum); color: #fff; padding: 10px 16px; border-radius: 8px; }
 .skip:focus { top: 12px; color: #fff; }
-h1, h2, h3 { font-family: 'Pixelify Sans', 'Jost', sans-serif; font-weight: 700; margin: 0; }
-h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.02; letter-spacing: -0.5px; }
+h1, h2, h3 { font-family: 'Chakra Petch', 'Jost', sans-serif; font-weight: 700; margin: 0; }
+h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.1; text-wrap: balance; }
 h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; }
 h3 { font-size: 21px; line-height: 1.2; }
 p { margin: 0; }
@@ -132,7 +133,7 @@ nav a[aria-current] { border-color: var(--red); }
 
 /* ---------- how a game gets made: a real session ---------- */
 .ask { display: flex; gap: 14px; align-items: baseline; font-size: clamp(20px, 2.2vw, 26px); font-style: italic; color: #fff; margin-bottom: clamp(24px, 3vw, 40px); }
-.ask span { flex: none; font: 700 15px/1 'Pixelify Sans', sans-serif; font-style: normal; color: var(--plum); background: #f2b31b; padding: 6px 9px; border-radius: 6px; transform: translateY(-3px); }
+.ask span { flex: none; font: 700 15px/1 'Chakra Petch', sans-serif; font-style: normal; color: var(--plum); background: #f2b31b; padding: 6px 9px; border-radius: 6px; transform: translateY(-3px); }
 .run { list-style: none; margin: 0; padding: 0; counter-reset: run; display: grid; gap: 18px; }
 .run > li {
   counter-increment: run; position: relative;
@@ -142,7 +143,7 @@ nav a[aria-current] { border-color: var(--red); }
 }
 .run > li::before {
   content: counter(run); position: absolute; left: clamp(20px, 2.4vw, 32px); top: clamp(18px, 2.4vw, 28px);
-  font: 700 clamp(30px, 3.4vw, 44px)/1 'Pixelify Sans', sans-serif; color: #ff6b7d;
+  font: 700 clamp(30px, 3.4vw, 44px)/1 'Chakra Petch', sans-serif; color: #ff6b7d;
 }
 .run > li.last { grid-template-columns: minmax(0, 1fr); }
 .run-text { display: grid; gap: 12px; align-content: start; align-self: start; }
@@ -163,7 +164,7 @@ nav a[aria-current] { border-color: var(--red); }
 /* ---------- figures ---------- */
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .fig { border-top: 3px solid var(--ink); padding-top: 18px; display: grid; gap: 8px; }
-.fig b { font: 700 clamp(44px, 6vw, 76px)/1 'Pixelify Sans', sans-serif; }
+.fig b { font: 700 clamp(44px, 6vw, 76px)/1 'Chakra Petch', sans-serif; }
 .fig b em { font-style: normal; color: var(--red); }
 
 /* ---------- make / take apart ---------- */
@@ -188,7 +189,7 @@ nav a[aria-current] { border-color: var(--red); }
 /* ---------- connect ---------- */
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .way { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; align-content: start; }
-.way .kind { font: 700 15px/1 'Pixelify Sans', sans-serif; color: var(--red-text); }
+.way .kind { font: 700 15px/1 'Chakra Petch', sans-serif; color: var(--red-text); }
 .way p { color: var(--ink-2); }
 pre {
   margin: 0; overflow-x: auto;
@@ -222,11 +223,8 @@ pre .c { color: var(--on-plum-2); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
 .sys { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .sys .shot { position: relative; aspect-ratio: 4 / 3; background: var(--plum) radial-gradient(rgba(255,255,255,.07) 1.2px, transparent 1.4px) 0 0 / 10px 10px; display: grid; place-items: center; }
-.sys .shot .off { font: 700 22px/1.1 'Pixelify Sans', sans-serif; color: var(--on-plum-2); text-align: center; padding: 16px; }
+.sys .shot .off { font: 700 22px/1.1 'Chakra Petch', sans-serif; color: var(--on-plum-2); text-align: center; padding: 16px; }
 .sys .body { padding: 18px 18px 20px; display: grid; gap: 8px; align-content: start; }
-/* Keep pixel lettering, but use Jost for easily confused model numbers. */
-@font-face { font-family: 'System Digits'; font-weight: 600; font-display: swap; src: url(/fonts/jost.woff2) format('woff2'); unicode-range: U+0030-0039; }
-.sys h3 { font-family: 'System Digits', 'Pixelify Sans', 'Jost', sans-serif; }
 .sys .meta { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); font-size: 15px; }
 .sys .kit { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-2); }
 .sys p { font-size: 16px; }
@@ -277,8 +275,10 @@ footer small { color: var(--on-plum-2); font-size: 14px; display: block; margin-
   .mosaic .tile:nth-child(n+7) { display: none; }
   .shelf, .starters .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cmd { font-size: 16px; }
+  .more { white-space: normal; }
 }
 @media (max-width: 380px) {
+  .cmd { gap: 6px; padding-inline: 8px; font-size: 14px; }
   .starters button { grid-row: 3; grid-column: 1 / -1; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -289,7 +289,7 @@ footer small { color: var(--on-plum-2); font-size: 14px; display: block; margin-
 .show.flip .show-pic { order: 2; }
 .show-text { display: grid; gap: 16px; align-content: center; }
 .show-text p { font-size: 18px; }
-.eyebrow { font: 700 16px/1 'Pixelify Sans', sans-serif; color: var(--red-text); }
+.eyebrow { font: 700 16px/1 'Chakra Petch', sans-serif; color: var(--red-text); }
 .plum .eyebrow { color: #ff8f9c; }
 .calls { display: flex; flex-wrap: wrap; gap: 8px; }
 .calls code { background: rgba(127,127,160,.16); padding: 4px 8px; border-radius: 6px; font-size: 13.5px; }
@@ -310,7 +310,7 @@ pre.code { font-size: 13.5px; line-height: 1.55; padding: 20px 22px; border-radi
 .ev-labels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; font-size: 13px; color: var(--on-plum-2); text-align: center; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
 .stats div { border-top: 2px solid rgba(255,255,255,.25); padding-top: 10px; display: grid; gap: 4px; }
-.stats b { font: 700 clamp(26px, 3vw, 36px)/1 'Pixelify Sans', sans-serif; color: #fff; }
+.stats b { font: 700 clamp(26px, 3vw, 36px)/1 'Chakra Petch', sans-serif; color: #fff; }
 .stats span { font-size: 14px; color: var(--on-plum-2); }
 .bars { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: grid; gap: 16px; }
 .bar-row { display: grid; grid-template-columns: 9em minmax(0, 1fr) 8.5em; gap: 14px; align-items: center; }
