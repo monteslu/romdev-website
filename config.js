@@ -4,6 +4,7 @@ const systems = [
   // tier: classic | handheld | computer | 3d | new | native. build/hack: the README's ratings ('-' = no romhack tooling beyond analysis)
   { id: 'gb', name: 'Game Boy', year: 1989, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'handheld', note: 'The recommended starting point.' },
   { id: 'gbc', name: 'Game Boy Color', year: 1998, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'handheld', note: 'The Game Boy toolchain plus CGB colour.' },
+  { id: 'amiga', name: 'Amiga 500', year: 1987, kit: 'C / 68000 asm (GCC, GNU assembler)', tier: 'computer', example: 'amiga/default', note: 'Catch falling stars over the bay in Star Ferry. Build a bootable floppy disk and play it in PUAE with no separate firmware.' },
   { id: 'c64', name: 'Commodore 64', year: 1982, kit: 'C / 6502 asm (cc65)', build: 'Easy', hack: '-', tier: 'computer', note: 'Forgiving hardware and decades of documentation. Boots on the open MEGA65 ROMs.' },
   { id: 'sms', name: 'Master System', year: 1985, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: 'Medium', tier: 'classic', note: 'Simple Z80 and VDP; a near twin of the Game Gear.' },
   { id: 'gg', name: 'Game Gear', year: 1990, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: 'Medium', tier: 'handheld', note: 'The Master System VDP with a smaller window and 12-bit colour.' },
@@ -34,21 +35,21 @@ const systems = [
 module.exports = {
   title: 'romdev',
   tagline: 'Your coding agent makes real retro games.',
-  description: 'Build and play games on 25 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2.',
+  description: 'Build and play games on 26 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2.',
   install: 'npx romdevtools',
   npm: 'https://www.npmjs.com/package/romdevtools',
   github: 'https://github.com/monteslu/romdev',
   discord: 'https://discord.gg/y7fBeNWBrX',
   mcp: 'http://127.0.0.1:7331/mcp',
   // the published npm version this site describes, and its tool count
-  version: '0.169.0',
+  version: '0.170.0',
   tools: 38,
   systems,
   platformCount: systems.filter(s => s.tier !== 'native').length,
   // frames from romdev's own example games, captured through romdev (static/img/games)
   // the two 3D frames are WebP (a sixth of the PNG's size); the pixel-art frames stay lossless PNG
   shot: (id) => `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
-  hasShot: (id) => ['saturn', 'nds', 'dos', 'psp', 'ps2', 'gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
+  hasShot: (id) => ['amiga', 'saturn', 'nds', 'dos', 'psp', 'ps2', 'gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
 };
 
 module.exports.hardware = require('./data/hardware');

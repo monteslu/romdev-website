@@ -11,6 +11,7 @@ const titles=desc=>{
 };
 const edits={platformer:'change the jump height',shmup:'add a new enemy wave',racing:'change the course',sports:'tune the opponent',puzzle:'change the scoring rules',default:'add a bonus pickup'};
 const games=Object.keys(genres).map(key=>c?.games.find(g=>g.genre===key)).filter(Boolean).map(g=>({key:g.genre,title:titles(g.description),example:g.example,src:'/img/'+g.example+'.png',clip:config.video(g.example)}));
+if(id==='amiga')games.unshift({key:'default',title:'Star Ferry',example:'amiga/default',src:config.shot(id)});
 if(id==='saturn')games.unshift({key:'default',title:'Neon Pass',example:'saturn/default',src:config.shot(id),clip:'/video/neon-pass.mp4'});
 if(!c) games.push({key:'default',title:s.credit[0],src:config.shot(id)});
 const first=games[0];

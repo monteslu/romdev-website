@@ -2,7 +2,7 @@
 {
   "title": "Real retro games, made by your coding agent",
   "nav": "home",
-  "description": "Build and play games on 25 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2."
+  "description": "Build and play games on 26 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
@@ -12,7 +12,7 @@
     ['gbc', 'Game Boy Color'], ['saturn', 'Sega Saturn'], ['atari2600', 'Atari 2600'],
     ['genesis', 'Genesis'], ['pico8', 'PICO-8'], ['sync32', 'sync32']
   ];
-  const shelf = ['nes', 'snes', 'genesis', 'psp', 'ps2', 'dos'];
+  const shelf = ['nes', 'snes', 'amiga', 'psp', 'ps2', 'dos'];
   const byId = Object.fromEntries(config.systems.map(s => [s.id, s]));
 %>
 
@@ -32,7 +32,7 @@
     <figure class="screen" style="margin:0">
       <div class="mosaic">
         <% hero.forEach(([id, label]) => { %>
-        <figure class="tile<%= ['atari2600', 'saturn'].includes(id) ? ' fit' : '' %>" style="margin:0"><img src="<%= config.shot(id) %>" alt="A frame from romdev's <%= label %> example game"><figcaption><%= label %></figcaption></figure>
+        <figure class="tile<%= ['atari2600', 'saturn', 'amiga'].includes(id) ? ' fit' : '' %>" style="margin:0"><img src="<%= config.shot(id) %>" alt="A frame from romdev's <%= label %> example game"><figcaption><%= label %></figcaption></figure>
         <% }) %>
       </div>
       <figcaption class="screen-note"><span><span class="led" aria-hidden="true"></span>romdev&rsquo;s own example games, captured through romdev</span><span>forkable, every one</span></figcaption>
@@ -228,7 +228,7 @@ http://127.0.0.1:7331/
     </div>
     <div class="shelf">
       <% shelf.forEach(id => { const s = byId[id]; %>
-      <a class="mini" href="/systems/<%= id %>/"><div class="shot<%= ['atari2600', 'saturn'].includes(id) ? ' fit' : '' %>"><img src="<%= config.shot(id) %>" alt="The <%= s.name %> example game" loading="lazy"></div><span><%= s.name %></span></a>
+      <a class="mini" href="/systems/<%= id %>/"><div class="shot<%= ['atari2600', 'saturn', 'amiga'].includes(id) ? ' fit' : '' %>"><img src="<%= config.shot(id) %>" alt="The <%= s.name %> example game" loading="lazy"></div><span><%= s.name %></span></a>
       <% }) %>
     </div>
   </div>

@@ -10,14 +10,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://romdev.org<%= pageConfig.canonical || (pageConfig.nav === 'home' ? '/' : '/' + pageConfig.nav + '.html') %>">
   <meta property="og:site_name" content="romdev">
-  <meta property="og:image" content="https://romdev.org/img/og.png?v=25">
+  <meta property="og:image" content="https://romdev.org/img/og.png?v=<%= config.platformCount %>">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="romdev: your coding agent makes real retro games. Six frames from romdev's example games.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= pageConfig.title %> | <%= config.title %>">
   <meta name="twitter:description" content="<%= pageConfig.description || config.description %>">
-  <meta name="twitter:image" content="https://romdev.org/img/og.png?v=25">
+  <meta name="twitter:image" content="https://romdev.org/img/og.png?v=<%= config.platformCount %>">
   <meta name="twitter:image:alt" content="romdev: build, play and debug games on <%= config.platformCount %> retro platforms. Six screenshots from example games.">
   <link rel="canonical" href="https://romdev.org<%= pageConfig.canonical || (pageConfig.nav === 'home' ? '/' : '/' + pageConfig.nav + '.html') %>">
   <meta name="theme-color" content="#241c40">

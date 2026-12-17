@@ -19,7 +19,7 @@ also rebuild on file changes.
 config.js       # Site config: install command, links, the published version and the system list
 pages/          # EJS templates → HTML pages
   index.ejs     # Hero + how-it-works + feature cards
-  systems.ejs   # system grid (25 platforms grouped by hardware, plus wasmcart and jsgame)
+  systems.ejs   # system grid (26 platforms grouped by hardware, plus wasmcart and jsgame)
   features.ejs  # The full tool surface
 partials/       # Shared header (nav + fonts) and footer
 static/         # copied to dist/: css/style.css, llms.txt (setup steps for agents),

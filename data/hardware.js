@@ -1,5 +1,6 @@
 // Display, sound and input notes for the starters. The tool matrix lives in catalog.json.
 module.exports = {
+ amiga:['320 × 200, four bitplanes and a Copper list','Paula PCM','D-pad and B for joystick fire','Allow 850 PAL frames for the first preview. Use RetroPad port 0 for Amiga joystick port 2. Read chip RAM through system_ram. The starters boot directly from 880 KiB ADFs with the built-in AROS fallback.'],
  gb:['160 × 144, four shades','Two pulse channels, wave and noise','D-pad, A, B, Start and Select','Keep the player visible while scrolling by updating background tiles just outside the viewport. Schedule VRAM writes during VBlank.'],
  gbc:['160 × 144, banked color tiles','Four Game Boy audio channels','D-pad, A, B, Start and Select','Give foreground objects their own palette. Change the pickup goal in game.h and check the counter after each jump.'],
  nes:['256 × 240, PPU tiles and sprites','Pulse, triangle, noise and DPCM','D-pad, A, B, Start and Select','Edit game.h to change the pickup goal. Inspect OAM when sprites disappear and keep VRAM transfers within VBlank.'],
