@@ -195,8 +195,8 @@
       <h2>Turn a 3D landscape into tiles</h2>
       <p>Walk behind a tree, jump across a stream or turn the camera. How does an NES know which parts of the fox to hide?</p>
       <p>At build time, romdev projects the landscape from several angles and records the depth at each playable position. The cartridge selects a view, scrolls the terrain and hides parts of the sprite using those depth samples.</p>
-      <p>These four captures show the same starting point. The NES uses extra tile data from its MMC5 cartridge. The Genesis transfers the next view into video memory while the current one stays visible.</p>
-      <p><a class="more" href="https://github.com/monteslu/retro-3d-ridge">Explore the code for all eight systems</a></p>
+      <p>These four captures show the same starting point. The NES uses extra tile data from its MMC5 cartridge. The SNES picks from six palettes to match each riverbank to the grass beside it. The Genesis transfers the next view into video memory while the current one stays visible.</p>
+      <p><a class="more" href="https://github.com/monteslu/retro-3d-ridge">Explore the code for all eight systems</a> · <a href="https://github.com/monteslu/retro-3d-ridge/releases/tag/v1.0.2">Hear River Walk on SNES and Genesis</a></p>
       <div><button class="btn" data-copy="Use romdevtools 0.168.0 or newer to generate a playable NES landscape with encodeArt, stage scene3d, sceneMode ridge and intent homebrew in a fresh absolute outputDir. Use the returned loadMedia and controls to run it, then show me a screenshot after rotating the camera.">Copy agent prompt</button></div>
     </div>
   </div>
