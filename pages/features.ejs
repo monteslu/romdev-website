@@ -131,28 +131,6 @@
   </div>
 </section>
 
-<section class="band" id="scene3d">
-  <div class="wrap show">
-    <div class="show-pic outcomes scene-shots">
-      <% for (const [id, name, chip] of [['nes','NES','MMC5'],['snes','SNES','Super FX'],['gbc','Game Boy Color','MBC5'],['genesis','Genesis','VDP']]) { %>
-        <figure>
-          <a href="/systems/<%= id %>/"><img src="/img/ridge/<%= id %>.png" alt="Ridge on <%= name %> at the river crossing" loading="lazy"></a>
-          <figcaption><strong><%= name %></strong> · <%= chip %></figcaption>
-        </figure>
-      <% } %>
-    </div>
-    <div class="show-text">
-      <p class="eyebrow">Cartridge graphics</p>
-      <h2>Turn a 3D landscape into tiles</h2>
-      <p>Walk behind a tree, jump across a stream or turn the camera. How does an NES know which parts of the fox to hide?</p>
-      <p>At build time, romdev projects the landscape from several angles and records the depth at each playable position. The cartridge selects a view, scrolls the terrain and hides parts of the sprite using those depth samples.</p>
-      <p>These four captures show the same starting point. The NES uses extra tile data from its MMC5 cartridge. The Genesis transfers the next view into video memory while the current one stays visible.</p>
-      <p><a class="more" href="https://github.com/monteslu/retro-3d-ridge">Explore the code for all eight systems</a></p>
-      <div><button class="btn" data-copy="Use romdevtools 0.168.0 or newer to generate a playable NES landscape with encodeArt, stage scene3d, sceneMode ridge and intent homebrew in a fresh absolute outputDir. Use the returned loadMedia and controls to run it, then show me a screenshot after rotating the camera.">Copy agent prompt</button></div>
-    </div>
-  </div>
-</section>
-
 <section class="band light" id="playthrough">
   <div class="wrap show flip">
     <div class="show-pic outcomes">
@@ -198,6 +176,28 @@
       <p>Pause the Genesis platformer mid-run and ask what the video chip is drawing. romdev hands back each background plane as a picture, the four live palette lines and every sprite in the table, read straight from the emulator&rsquo;s memory.</p>
       <p class="calls"><code>background({view:'map', plane:'A'})</code> <code>palette({source:'live'})</code> <code>sprites({op:'inspect'})</code></p>
       <p class="muted">There are matching views for tiles, the CPU and the sound chips.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="scene3d">
+  <div class="wrap show">
+    <div class="show-pic outcomes scene-shots">
+      <% for (const [id, name, chip] of [['nes','NES','MMC5'],['snes','SNES','Super FX'],['gbc','Game Boy Color','MBC5'],['genesis','Genesis','VDP']]) { %>
+        <figure>
+          <a href="/systems/<%= id %>/"><img src="/img/ridge/<%= id %>.png" alt="Ridge on <%= name %> at the river crossing" loading="lazy"></a>
+          <figcaption><strong><%= name %></strong> · <%= chip %></figcaption>
+        </figure>
+      <% } %>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Cartridge graphics</p>
+      <h2>Turn a 3D landscape into tiles</h2>
+      <p>Walk behind a tree, jump across a stream or turn the camera. How does an NES know which parts of the fox to hide?</p>
+      <p>At build time, romdev projects the landscape from several angles and records the depth at each playable position. The cartridge selects a view, scrolls the terrain and hides parts of the sprite using those depth samples.</p>
+      <p>These four captures show the same starting point. The NES uses extra tile data from its MMC5 cartridge. The Genesis transfers the next view into video memory while the current one stays visible.</p>
+      <p><a class="more" href="https://github.com/monteslu/retro-3d-ridge">Explore the code for all eight systems</a></p>
+      <div><button class="btn" data-copy="Use romdevtools 0.168.0 or newer to generate a playable NES landscape with encodeArt, stage scene3d, sceneMode ridge and intent homebrew in a fresh absolute outputDir. Use the returned loadMedia and controls to run it, then show me a screenshot after rotating the camera.">Copy agent prompt</button></div>
     </div>
   </div>
 </section>
