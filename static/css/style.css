@@ -406,3 +406,6 @@ pre.code { font-size: 12.5px; }
   .game-shelf span { font-size:11px; }
   .cabinet figcaption { padding-inline:3px; }
 }
+
+.scene-shots img { display:block; aspect-ratio: 5 / 4; background: var(--plum); object-fit: contain; }
+.scene-shots a { display:block; border-radius:8px; }

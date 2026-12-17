@@ -11,6 +11,8 @@
   const sections = [
     ['make', 'Make a game', 'Go from an idea to a playable game without installing a separate toolchain.', [
       ['Fork a working example', 'Each of the 25 game platforms has a platformer, shooter, puzzle, sports and racing game. List them with <code>examples({op:"list",platform:"gbc"})</code>. Fork a game to get editable source, hardware guides and the arguments to run or export it.'],
+      ['Test a starter', 'All 204 examples include a controller replay. Try Moon Harvest on NES, SNES, Game Boy Color, Genesis or DOS. Change the catch speed in <code>game.h</code> and replay the test to see whether the same inputs still win.'],
+      ['Verify a delivery', 'Compare an exported game to a fresh project build with <code>build</code> and <code>output:"verifyDelivery"</code>. The check preserves the existing file.'],
       ['Games to try', 'Collect gems in <a href="/#neon-pass">Neon Pass for Saturn</a>, jump between docks in <a href="/systems.html#dos">Star Ferry for DOS</a>, race mountain roads in <a href="/systems.html#psp">Azure Ridge for PSP</a>, fly through hoops in <a href="/systems.html#ps2">Prism Relay for PS2</a> or catch stars with the stylus in <a href="/systems.html#nds">Starfall for Nintendo DS</a>.'],
       ['Build, run and look in one call', 'Use <code>build</code> with <code>output:"run"</code> and a project path to compile, load and capture a frame. Add <code>play.steps</code> to drive the game before the screenshot.'],
       ['Toolchains', 'Write DOS games in NASM or Smaller C, use the shared SuperH compiler for Saturn and Dreamcast, or build with cc65, SDCC, RGBDS, asar, dasm and GCC for 68000, ARM and MIPS. romdev supplies the tools for the target you choose.'],
@@ -19,6 +21,7 @@
       ['Ship it', 'The output is a standard ROM, disk or cart image. <code>cart</code> wraps, splits and identifies ROM files and packs disk images.']
     ]],
     ['assets', 'Art and sound', 'Bring your own assets and get the platform&rsquo;s native data back.', [
+      ['3D scenes', 'Use <code>encodeArt</code> with <code>stage:"scene3d"</code>. Choose <code>walk</code> for an island or a static GLB, <code>ridge</code> for a <a href="#scene3d">rotating landscape</a>, or <code>turntable</code> to spin a shaded teapot. The NES turntable also accepts a GLB. Each export includes editable source and a cartridge.'],
       ['Built-in assets', 'Start with a sprite or sound cue. Try <code>encodeArt({stage:"pixel",intent:"homebrew",preset:"comet",inline:true})</code> or <code>encodeAudio({target:"gbc",preset:"glide"})</code>.'],
       ['PNG to tiles', '<code>encodeArt</code> quantizes a PNG to the platform&rsquo;s palette and turns it into tiles, tilemaps and palettes, in row order or hardware sprite order.'],
       ['Editor files and other ROMs', '<code>importArt</code> reads Aseprite and LibreSprite, Tiled, GIF and TexturePacker files, or lifts tiles out of a source ROM.'],
@@ -124,6 +127,28 @@
     <div class="head">
       <h1>What romdev does</h1>
       <p class="sub"><%= config.tools %> tools for making, playing, testing and exploring retro games. Every picture on this page is real romdev output, captured from its own example games. The full list of tools is <a href="#kit">further down</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="scene3d">
+  <div class="wrap show">
+    <div class="show-pic outcomes scene-shots">
+      <% for (const [id, name, chip] of [['nes','NES','MMC5'],['snes','SNES','Super FX'],['gbc','Game Boy Color','MBC5'],['genesis','Genesis','VDP']]) { %>
+        <figure>
+          <a href="/systems/<%= id %>/"><img src="/img/ridge/<%= id %>.png" alt="Ridge on <%= name %> at the river crossing" loading="lazy"></a>
+          <figcaption><strong><%= name %></strong> · <%= chip %></figcaption>
+        </figure>
+      <% } %>
+    </div>
+    <div class="show-text">
+      <p class="eyebrow">Cartridge graphics</p>
+      <h2>Turn a 3D landscape into tiles</h2>
+      <p>Walk behind a tree, jump across a stream or turn the camera. How does an NES know which parts of the fox to hide?</p>
+      <p>At build time, romdev projects the landscape from several angles and records the depth at each playable position. The cartridge selects a view, scrolls the terrain and hides parts of the sprite using those depth samples.</p>
+      <p>These four captures show the same starting point. The NES uses extra tile data from its MMC5 cartridge. The Genesis transfers the next view into video memory while the current one stays visible.</p>
+      <p><a class="more" href="https://github.com/monteslu/retro-3d-ridge">Explore the code for all eight systems</a></p>
+      <div><button class="btn" data-copy="Use romdevtools 0.168.0 or newer to generate a playable NES landscape with encodeArt, stage scene3d, sceneMode ridge and intent homebrew in a fresh absolute outputDir. Use the returned loadMedia and controls to run it, then show me a screenshot after rotating the camera.">Copy agent prompt</button></div>
     </div>
   </div>
 </section>
