@@ -10,6 +10,9 @@ assert.ok(fs.readFileSync("dist/llms.txt","utf8").includes(config.version+" give
 for(const key of ["default","color","platformer","shmup","racing","sports","puzzle"]){
   assert.ok(html("/systems/mac/").includes('data-clip="/video/mac/'+key+'.mp4"'),key);
 }
+for(const key of ["platformer","shmup","racing","sports","puzzle"]){
+  assert.ok(html("/systems/atari5200/").includes('data-clip="/video/atari5200/'+key+'.mp4"'),key);
+}
 for (const {id,tier} of config.systems) {
   const route = '/systems/'+id+'/';
   routes.push(route);

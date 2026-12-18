@@ -35,6 +35,8 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
         <h1><%= s.name %></h1>
         <p class="sub"><%= s.note %></p>
         <p class="machine-kit"><%= s.kit %></p>
+        <% if(id==='atari5200'){ %><p><a href="<%= config.github %>/tree/v<%= config.version %>/plugins/atari5200">5200 plugin and setup</a> · <a href="https://github.com/monteslu/retro-3d-ridge#atari-5200">Ridge on a 512 KiB Super Cart</a></p><% } %>
+        <% if(id==='gametank'){ %><p><a href="https://github.com/monteslu/retro-3d-ridge#gametank">See how Ridge uses the GameTank blitter</a></p><% } %>
         <% if(id==='mac'){ %><p><a href="<%= config.github %>/tree/v<%= config.version %>/plugins/mac">Mac plugin and setup</a> · <a href="https://github.com/monteslu/retro-3d-ridge#macintosh-ii-preview">Compare monochrome and color Ridge</a></p><% } %>
         <div class="agent-prompt">
           <h2>Try this with your agent</h2>

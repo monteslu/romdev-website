@@ -1,6 +1,6 @@
 {
-  "version": "0.171.1",
-  "exampleCount": 217,
+  "version": "0.172.0",
+  "exampleCount": 222,
   "systems": {
     "gb": {
       "core": "gambatte",
@@ -961,6 +961,58 @@
           "example": "nes/sports",
           "genre": "sports",
           "description": "COURT CLASH - head-to-head court game: 1P vs a beatable CPU or 2P simultaneous versus, first to 5, battery-backed best CPU win streak."
+        }
+      ]
+    },
+    "atari5200": {
+      "core": "a5200",
+      "languages": [
+        "asm"
+      ],
+      "toolchains": [
+        "atari5200-ca65"
+      ],
+      "cpuFamily": "6502",
+      "renderingKind": "framebuffer",
+      "audioChips": [
+        "POKEY"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/atari5200/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/atari5200/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "atari5200/platformer",
+          "genre": "platformer",
+          "description": "Sunspire • leap between the bluffs to reach the hilltop pennant."
+        },
+        {
+          "example": "atari5200/puzzle",
+          "genre": "puzzle",
+          "description": "Firefly Code • light all nine lamps within six moves."
+        },
+        {
+          "example": "atari5200/racing",
+          "genre": "racing",
+          "description": "Dusk Sprint • steer through eight archways before three misses."
+        },
+        {
+          "example": "atari5200/shmup",
+          "genre": "shmup",
+          "description": "Mist Wing • shoot eight invaders before three escape."
+        },
+        {
+          "example": "atari5200/sports",
+          "genre": "sports",
+          "description": "Moon Volley • score three points in a seaside rally."
         }
       ]
     },
