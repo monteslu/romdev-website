@@ -15,10 +15,7 @@ if(id==='amiga')games.unshift({key:'default',title:'Star Ferry',example:'amiga/d
 if(id==='saturn')games.unshift({key:'default',title:'Neon Pass',example:'saturn/default',src:config.shot(id),clip:'/video/neon-pass.mp4'});
 if(!c) games.push({key:'default',title:s.credit[0],src:config.shot(id)});
 if(id==='mac'){
-  games.push({key:'default',title:'Night Signal',example:'mac/default',src:'/img/mac/default.png',clip:config.video('mac/default')},
-    {key:'color',title:'Aurora',example:'mac/color',src:'/img/mac/color.png',clip:config.video('mac/color')});
-  genres.color='Color demo';
-  edits.color='change the glow from gold to violet when I hold B';
+  games.push({key:'default',title:'Night Signal',example:'mac/default',src:'/img/mac/default.png',clip:config.video('mac/default')});
   edits.default='make the comets accelerate after each hit';
 }
 const first=games[0];

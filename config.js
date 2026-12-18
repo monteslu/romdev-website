@@ -4,7 +4,7 @@ const systems = [
   // tier: classic | handheld | computer | 3d | new | native. build/hack: the README's ratings ('-' = no romhack tooling beyond analysis)
   { id: 'gb', name: 'Game Boy', year: 1989, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'handheld', note: 'The recommended starting point.' },
   { id: 'gbc', name: 'Game Boy Color', year: 1998, kit: 'C / SM83 asm (SDCC, RGBDS)', build: 'Easy', hack: 'Easy', tier: 'handheld', note: 'The Game Boy toolchain plus CGB colour.' },
-  { id: 'mac', name: 'Macintosh II', year: 1987, kit: 'C / 68k assembly (GCC, GNU assembler)', tier: 'computer', example: 'mac/platformer', note: 'Jump between floating islands in Cloud Courier or draw straight to a 32-bit screen in Aurora. The five color games require romdevtools 0.171.1 or newer.' },
+  { id: 'mac', name: 'Macintosh II', year: 1987, kit: 'C / 68k assembly (GCC, GNU assembler)', tier: 'computer', example: 'mac/platformer', note: 'Jump across six islands in Cloud Courier or race through ten gates in Copper Pass. The five color games require romdevtools 0.171.1 or newer.' },
   { id: 'amiga', name: 'Amiga 500', year: 1987, kit: 'C / 68000 asm (GCC, GNU assembler)', tier: 'computer', example: 'amiga/default', note: 'Catch falling stars over the bay in Star Ferry. Build a bootable floppy disk and play it in PUAE with no separate firmware.' },
   { id: 'c64', name: 'Commodore 64', year: 1982, kit: 'C / 6502 asm (cc65)', build: 'Easy', hack: '-', tier: 'computer', note: 'Forgiving hardware and decades of documentation. Boots on the open MEGA65 ROMs.' },
   { id: 'sms', name: 'Master System', year: 1985, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: 'Medium', tier: 'classic', note: 'Simple Z80 and VDP; a near twin of the Game Gear.' },
@@ -27,7 +27,7 @@ const systems = [
   { id: 'dos', name: 'DOS', year: 1981, kit: 'C / x86 asm (Smaller C, NASM)', tier: 'computer', experimental: true, example: 'dos/platformer', note: 'Jump between docks in Star Ferry. Change the pickups and goal in game.h, then test the keyboard controls in DOSBox.' },
   { id: 'psp', name: 'PSP', year: 2004, kit: 'MIPS C (PPSSPP)', tier: '3d', experimental: true, example: 'psp/racing', note: 'Pass cleanly to refill your boost in Azure Ridge. This time trial uses textured 3D graphics and PCM audio. A GPU is required.' },
   { id: 'ps2', name: 'PlayStation 2', year: 2000, kit: 'MIPS C (Play!)', tier: '3d', experimental: true, example: 'ps2/prism', note: 'Fly through twelve rotating hoops in Prism Relay. Explore software 3D on the Emotion Engine, textured graphics and stereo SPU2 music.' },
-  { id: 'nds', name: 'Nintendo DS', year: 2004, kit: 'ARM C (melonDS)', tier: 'handheld', experimental: true, example: 'nds/default', note: 'Track falling stars across both screens in Starfall. Steer with the D-pad or stylus and chain four catches to repair a shield.' },
+  { id: 'nds', name: 'Nintendo DS', year: 2004, kit: 'ARM C (melonDS)', tier: 'handheld', experimental: true, example: 'nds/platformer', note: 'Collect five gems and reach the gate in Cloudbound. Press A or tap the touch screen to jump between islands.' },
   { id: 'sync32', name: 'sync32', year: 2026, kit: 'C (arm-none-eabi, Cortex-M33)', build: 'Easy', hack: '-', tier: 'new', note: 'An open RP2350-based console: a flat framebuffer and a function-pointer ABI. No PPU, tilemaps or banking.' },
   { id: 'pico8', name: 'PICO-8', year: 2015, kit: 'Lua (FAKE-08)', build: 'Easiest', hack: 'Easy', tier: 'new', note: 'Carts are Lua source, so building is packaging and hacking is editing.' },
   { id: 'wasmcart', name: 'wasmcart', year: 2026, kit: 'Any language that targets WebAssembly', build: 'Easy', hack: '-', tier: 'native', note: 'Bring your compiler; romdev runs, measures, inspects and packs the .wasc cart, with GL and WebGPU.', credit: ['Bike Mesa', 'https://github.com/monteslu/cartwheel-examples', 'a cartwheel example, MIT'] },
@@ -50,7 +50,7 @@ module.exports = {
   platformCount: systems.filter(s => s.tier !== 'native').length,
   // frames from romdev's own example games, captured through romdev (static/img/games)
   // the two 3D frames are WebP (a sixth of the PNG's size); the pixel-art frames stay lossless PNG
-  shot: (id) => `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
+  shot: (id) => ['atari2600', 'nds', 'pico8'].includes(id) ? `/img/${id}/platformer.png` : `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
   hasShot: (id) => ['mac', 'amiga', 'saturn', 'nds', 'dos', 'psp', 'ps2', 'gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari5200', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
 };
 
