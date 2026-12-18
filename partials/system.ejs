@@ -11,13 +11,15 @@ const titles=desc=>{
 };
 const edits={platformer:'change the jump height',shmup:'add a new enemy wave',racing:'change the course',sports:'tune the opponent',puzzle:'change the scoring rules','3d':'change the guardian encounter and show a full turn of the camera',default:'add a bonus pickup'};
 const games=Object.keys(genres).map(key=>c?.games.find(g=>g.genre===key)).filter(Boolean).map(g=>({key:g.genre,title:titles(g.description),example:g.example,src:'/img/'+g.example+'.png',clip:config.video(g.example)}));
-if(id==='amiga')games.unshift({key:'default',title:'Star Ferry',example:'amiga/default',src:config.shot(id)});
-if(id==='saturn')games.unshift({key:'default',title:'Neon Pass',example:'saturn/default',src:config.shot(id),clip:'/video/neon-pass.mp4'});
 if(!c) games.push({key:'default',title:s.credit[0],src:config.shot(id)});
-if(id==='mac'){
-  games.push({key:'default',title:'Night Signal',example:'mac/default',src:'/img/mac/default.png',clip:config.video('mac/default')});
-  edits.default='make the comets accelerate after each hit';
+for(const [example,title] of Object.entries(config.bonus)){
+  if(!example.startsWith(id+'/'))continue;
+  const special=['amiga/default','saturn/default','psp/default'].includes(example);
+  const entry={key:'default',example,title,src:special?config.shot(id):'/img/'+example+'.png',clip:example==='saturn/default'?'/video/neon-pass.mp4':config.video(example)};
+  if(['amiga/default','saturn/default'].includes(example))games.unshift(entry);
+  else games.push(entry);
 }
+if(id==='mac')edits.default='make the comets accelerate after each hit';
 const first=games[0];
 const prompt=g=>config.agentSetup+' '+(c?'Use romdev to fork '+g.example+' into a new project. Build and play it, then '+edits[g.key]+'. Test the controls and show me a gameplay screenshot.':'Load my '+s.name+' game in romdev. Test the controls, capture a gameplay frame and report frame timing.');
 const views=['inspectSprites','inspectPalette','inspectBackground'].filter(has).map(k=>({inspectSprites:'sprites',inspectPalette:'palette',inspectBackground:'background layers'})[k]);
@@ -38,7 +40,7 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
         <div class="agent-prompt">
           <h2>Try this with your agent</h2>
           <p id="prompt"><%= prompt(first) %></p>
-          <button class="copy" id="copy-prompt" data-copy="<%= prompt(first) %>">Copy prompt</button>
+          <button class="copy" id="copy-prompt" data-copy="<%= prompt(first) %>">Make your own · Copy prompt</button>
           <a class="more" href="#tools">Tools and guides</a>
         </div>
       </div>
@@ -51,23 +53,24 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
           <strong id="game-title"><%= first.title %></strong>
           <% if(c){ %><code id="game-id"><%= first.example %></code><% }else{ %><a href="<%= s.credit[1] %>"><%= s.credit[2] %></a><% } %>
         </figcaption>
+        <% if(c){ %><%- include(partials+'player.ejs',{c,id,s,first}) %><% } %>
       </figure>
     </div>
     <% if(c){ %>
       <% if(games.some(g=>g.key==='3d')){ %>
       <p><strong>3D on <%= s.name %></strong> · Choose Fox Hollow to turn the camera and hunt for treasure. The game uses a landscape technique inspired by <a href="https://www.bxfoundry.com/bx3d/">Benj Edwards’ BX3D</a>. <a class="more" href="/features.html#scene3d">How the views work</a></p>
       <% } %>
-      <div class="library-head"><h2>Starter games</h2><span>Choose a game to preview it and update the prompt.</span></div>
-      <div class="game-shelf" style="--count:<%= games.length %>">
+      <div class="library-head"><h2>Starter games</h2><span>Choose a game to play, download or customize.</span></div>
+      <div class="game-shelf" style="--count:<%= Math.min(6,games.length) %>">
         <% games.forEach((g,i)=>{ %>
-          <a href="<%= g.clip || g.src %>" data-title="<%= g.title %>" data-clip="<%= g.clip %>" data-id="<%= g.example %>" data-prompt="<%= prompt(g) %>" aria-current="<%= i===0 %>" aria-controls="display">
+          <a href="<%= g.clip || g.src %>" data-rom="<%= config.rom(g.example) %>" data-title="<%= g.title %>" data-clip="<%= g.clip %>" data-id="<%= g.example %>" data-prompt="<%= prompt(g) %>" aria-current="<%= i===0 %>" aria-controls="display">
             <img src="<%= g.src %>" alt="<%= g.title %> gameplay">
             <span><%= genres[g.key] || 'Arcade' %><% if(g.clip){ %> &nbsp; &#9654; Video<% } %></span>
             <strong><%= g.title %></strong>
           </a>
         <% }) %>
       </div>
-      <script src="/gallery.js" defer></script>
+      <script src="/gallery.js" type="module"></script>
     <% } %>
   </div>
 </section>

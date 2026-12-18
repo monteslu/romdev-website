@@ -1,0 +1,237 @@
+{
+  "host": {
+    "pkg": "romdev-core-host",
+    "version": "0.14.3",
+    "integrity": "sha512-2QviFLgjmJluYs4dGAN3ZMzYes5eXIkiwfFzKwBqg9rc/CDaXA/4wgMkYKHSYsCBS3qLt+g/ZbfqTEyOBGYnQw==",
+    "license": "MIT",
+    "platforms": []
+  },
+  "fceumm": {
+    "pkg": "romdev-core-fceumm",
+    "version": "0.13.3",
+    "integrity": "sha512-iYHr1h4niXLCMpTGSsKHwKJSQZpBAdLE5wMechXT2paCn13FMIfCBvyglCeg0XIMGWNXx4E9Sk4JNLgqnVmH9g==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "nes"
+    ]
+  },
+  "gambatte": {
+    "pkg": "romdev-core-gambatte",
+    "version": "0.12.3",
+    "integrity": "sha512-+NMytUt8gkX1hch33IBa84nYH+4uprdPLbDkiUdxFc5/SOfKHP13ka5d/GaFWrj1/NOjjg6Rsx6E+/Mf/YkktA==",
+    "license": "GPL-2.0-only",
+    "platforms": [
+      "gb",
+      "gbc"
+    ]
+  },
+  "stella2014": {
+    "pkg": "romdev-platform-atari2600",
+    "version": "0.10.3",
+    "integrity": "sha512-rOck4PGVczAgFi/1IHuIELQclUxRoLPNgsuBZbl39rJkuvOoIv3Q/SGwL9cZ4r94Vp4KP3eowRoTexMRMoeYwQ==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "atari2600"
+    ]
+  },
+  "prosystem": {
+    "pkg": "romdev-core-prosystem",
+    "version": "0.10.3",
+    "integrity": "sha512-RMR3VwUpAFHRmCtA63m0XsiIUtJVMxEdiFQBtJYdATgrLB+uYtyp03ZpYAfDoYX8+o/WlwuZ8/VLQQk5E6YWkQ==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "atari7800"
+    ]
+  },
+  "handy": {
+    "pkg": "romdev-core-handy",
+    "version": "0.9.3",
+    "integrity": "sha512-bzY3UXihcMojnTtX5lacmyLhLtLRMDzRTdKMxbcqdHy0HnCKAdE16QHZEASRclGdy33ZI8dpj9eEZ6rgala5iw==",
+    "license": "Zlib",
+    "platforms": [
+      "lynx"
+    ]
+  },
+  "genesis_plus_gx": {
+    "pkg": "romdev-core-gpgx",
+    "version": "0.15.3",
+    "integrity": "sha512-KkiHjJr4IpxtiHaj4GzO+7yBA9/V40MZNK/J2Syh1hOUzaSDE4vhHGTkiD5gCmzdLZtgqinOBzIDSPfTj+4IIA==",
+    "license": "SEE LICENSE IN README.md",
+    "platforms": [
+      "sms",
+      "gg",
+      "genesis"
+    ]
+  },
+  "snes9x": {
+    "pkg": "romdev-platform-snes",
+    "version": "0.12.3",
+    "integrity": "sha512-0ET8l1x9TzcrdZba49iXJs4LMeqoiEjgdbFKbApa1ztiPrxbyzpjjqbbLa1m+gCCtNKDNx2OrPGHaSROuSGk+Q==",
+    "license": "SEE LICENSE IN README.md",
+    "platforms": [
+      "snes"
+    ]
+  },
+  "mgba": {
+    "pkg": "romdev-platform-gba",
+    "version": "0.14.3",
+    "integrity": "sha512-4wmk21HZ2bnrK52EOqgbW8pveJG3iGJqpYJTW068yERn94945cUX3VbH8xWZC3NeZwmVmznN3I0oy1h98WBYeQ==",
+    "license": "SEE LICENSE IN README.md",
+    "platforms": [
+      "gba"
+    ]
+  },
+  "vice_x64": {
+    "pkg": "romdev-core-vice",
+    "version": "0.12.2",
+    "integrity": "sha512-UzzdQxneLvS9TuqIBlp6s3JpSQmriu8YOGWoRPFRbmGFS+9A/rtK1a4Rni0wtwOXLKciRf9VeLAHccF0RuPvxw==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "c64"
+    ]
+  },
+  "geargrafx": {
+    "pkg": "romdev-core-geargrafx",
+    "version": "0.10.3",
+    "integrity": "sha512-Z0WFpIqUZ48JD/BHhHE2Vc7dzOI11M6tyMDOF7pDpLeI8e40GizALs8NdeXuyrYHjN8cMRcuuftpFwox/QO0fQ==",
+    "license": "GPL-3.0-or-later",
+    "platforms": [
+      "pce"
+    ]
+  },
+  "bluemsx": {
+    "pkg": "romdev-core-bluemsx",
+    "version": "0.9.3",
+    "integrity": "sha512-lOfZx5RKLfRohW0+2mRsGNXW29cDIxTkefTp6dnHqJDB1Pg1Fv0fYw2mWmDkd/PLnzlueP0iyfblbKkM28DaUg==",
+    "license": "BSD-3-Clause",
+    "platforms": [
+      "msx"
+    ]
+  },
+  "gametank": {
+    "pkg": "romdev-core-gametank",
+    "version": "0.5.3",
+    "integrity": "sha512-xtsp96napmZmT6scH10uXcEh/KtLihKP0suqsES2QidIJyYlk6TYGjLcZbNIZdHYDt0zj8ofACiIFMbeZ7Ntnw==",
+    "license": "MIT",
+    "platforms": [
+      "gametank"
+    ]
+  },
+  "fake08": {
+    "pkg": "romdev-core-fake08",
+    "version": "0.1.2",
+    "integrity": "sha512-hbBtjATil1ht60ykqtsaW3sAM6UdXPRzINc/naIi5FRr9GCsLYICwaxlCtiU95dWLa9uOlfK2sNidP8axjLuhw==",
+    "license": "MIT",
+    "platforms": [
+      "pico8"
+    ]
+  },
+  "s32core": {
+    "pkg": "romdev-core-s32core",
+    "version": "0.2.2",
+    "integrity": "sha512-aYT95fwxPZzl4BhWtMwnZGIrtMXCj9/Em3bWHvKAKpspZQbli+zCrimWiMXMyzMCaqftrJCmltPpnxjwZsDEaQ==",
+    "license": "MIT",
+    "platforms": [
+      "sync32"
+    ]
+  },
+  "parallel_n64": {
+    "pkg": "romdev-core-parallel-n64",
+    "version": "0.3.2",
+    "integrity": "sha512-eeWyDCAjKFk6TwTqqc39Nntt/+cpuoZbM88OuXofRu3vzMXrSb/9csnnRmOf92vIOPuTVROlUrA8X3uVz9r4lA==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "n64"
+    ]
+  },
+  "beetle_psx_hw": {
+    "pkg": "romdev-core-beetle-psx-hw",
+    "version": "0.3.3",
+    "integrity": "sha512-ssJA1RUPysUOfLyeDyvqUaN7lXIximi4F5B2p1betEK80RQqkYbBKP7doKbpljMZ+gXm2tnL+7RXO9WnCu5HOw==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "ps1"
+    ]
+  },
+  "flycast": {
+    "pkg": "romdev-core-flycast",
+    "version": "0.4.2",
+    "integrity": "sha512-SntB+hFs+HmBg85jztR/E/Pb3ETVSFBWqrQocxcbxnBaMzjR0lfxvGNDCZH+KLES9HKllAKlWC55DIcZuKrthQ==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "dreamcast"
+    ]
+  },
+  "dosbox": {
+    "pkg": "romdev-plugin-dos",
+    "version": "0.4.0",
+    "integrity": "sha512-m7bcU/LeNllDyQw0VPund/8BsrKNgI2YmhF14EszQkvUdHCtynKGbFK58MixlUx3xtJP/WMqL+NyT8qLT9OH4w==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "dos"
+    ]
+  },
+  "ppsspp": {
+    "pkg": "romdev-platform-psp",
+    "version": "0.2.0",
+    "integrity": "sha512-GdbwijryWvWPlFtoIXUwPNs/tgVPSEz5ukVk+q8Ye9mR6+d7RsSkP+UnTxQRjqgqcF5C7rzv4NqDGHaBRl/Y6g==",
+    "license": "GPL-2.0-or-later",
+    "platforms": [
+      "psp"
+    ]
+  },
+  "playprobe": {
+    "pkg": "romdev-plugin-ps2",
+    "version": "0.4.0",
+    "integrity": "sha512-6DTR3Od/2qiomgYkjmEG3UVOpZNETVdYC7+DsHQAAhVrO8pHiaIKnQ3uREcDL7zxXdlTRcjyyHjUvndqJTmrLQ==",
+    "license": "SEE LICENSE IN LICENSE",
+    "platforms": [
+      "ps2"
+    ]
+  },
+  "melonds": {
+    "pkg": "romdev-plugin-nds",
+    "version": "0.2.0",
+    "integrity": "sha512-i8NU6WJ6QRaAMB+W51e5HUbFELFKctEfPCXWDV5C00ZvGVC66G6cQKaD1EavQ2pqmAuL1nmnEuWq/Fb/GoErtw==",
+    "license": "(GPL-3.0-or-later AND MIT)",
+    "platforms": [
+      "nds"
+    ]
+  },
+  "yabause": {
+    "pkg": "romdev-plugin-saturn",
+    "version": "0.1.0",
+    "integrity": "sha512-+Bdu3Pss2Y1dpOCJ4HSRRgIGcsLgdC0cyXa3I7KrHe86PUQAP8x7pCoKY6z0LzynSCjhzu/cfevdIo8u/Ivo5g==",
+    "license": "GPL-2.0-only",
+    "platforms": [
+      "saturn"
+    ]
+  },
+  "puae": {
+    "pkg": "romdev-plugin-amiga",
+    "version": "0.1.0",
+    "integrity": "sha512-v4cOIKNC+haHyjO/rBYL0b3JDOWJHdwZlA2jnoWKQZCy2KDHFMDsRM38SUsjdlCskY09gPK2YE9VNyPq7ZTHAw==",
+    "license": "GPL-2.0-only",
+    "platforms": [
+      "amiga"
+    ]
+  },
+  "minivmac": {
+    "pkg": "romdev-plugin-mac",
+    "version": "0.3.0",
+    "integrity": "sha512-o0GkanYSY5pfHo1aZjFf5R4aY6wb+6NYQAQpXSbf9cc2ygiAXi9CWjlpjpiuKSkTYFXl15XgF8FWlmN9zztf4g==",
+    "license": "GPL-2.0-only",
+    "platforms": [
+      "mac"
+    ]
+  },
+  "a5200": {
+    "pkg": "romdev-plugin-atari5200",
+    "version": "0.1.0",
+    "integrity": "sha512-GhMCXN1xSyFfqu+WRvU7MnXqC8Df5qxt1bRkg7tBIu4vbq13wgLL3Co8lDlo7xJugpndk7tqnm+Uw93KgrJsxQ==",
+    "license": "GPL-2.0-only",
+    "platforms": [
+      "atari5200"
+    ]
+  }
+}

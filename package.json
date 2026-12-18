@@ -5,13 +5,19 @@
     "build": "sitemill build",
     "start": "sitemill serve",
     "dev": "sitemill serve & node --watch-path=pages --watch-path=partials --watch-path=static --watch-path=config.js -e 'require(\"sitemill\").build(require(\"./config\"))'",
-    "prebuild": "node scripts/pages.js",
-    "prestart": "node scripts/pages.js",
-    "predev": "node scripts/pages.js",
+    "prebuild": "node scripts/pages.js && node scripts/cores.mjs",
+    "prestart": "node scripts/pages.js && node scripts/cores.mjs",
+    "predev": "node scripts/pages.js && node scripts/cores.mjs",
+    "games": "node scripts/build-games.mjs",
     "catalog": "node scripts/catalog.mjs",
-    "test": "npm run build && node scripts/check.js"
+    "test": "npm run build && node scripts/check.js",
+    "test:play": "node scripts/check-play.mjs",
+    "test:frames": "node scripts/check-frames.mjs"
   },
   "dependencies": {
     "sitemill": "^0.4.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.0"
   }
 }

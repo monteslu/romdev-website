@@ -1,0 +1,39 @@
+<div class="playbar">
+  <% if(config.player[c.core]){ %><button class="launch" id="launch" type="button">▶ Play now</button><% } %>
+  <a id="download" href="<%= config.rom(first.example) %>" download>Download ROM</a>
+  <button id="share-game" type="button">Copy link</button>
+</div>
+<% if(!config.player[c.core]){ %>
+<p class="native-note">Play this game in romdev with a GPU. Browser playback is unavailable for <%= s.name %>.</p>
+<% }else{ %>
+<dialog id="player" data-platform="<%= id %>" data-core="<%= c.core %>" aria-labelledby="playing">
+  <div class="player-body">
+  <div class="player-head"><strong id="playing"></strong><button id="leave" type="button" aria-label="Close game">✕</button></div>
+  <div class="play-stage">
+    <canvas tabindex="0" aria-label="Game screen"></canvas>
+    <div id="message" role="status">Loading…</div>
+  </div>
+  <div class="play-controls">
+    <button id="pause-game" type="button">Pause</button>
+    <button id="restart" type="button">Restart</button>
+    <label>Sound <input id="volume" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    <button id="enlarge" type="button">Fullscreen</button>
+  </div>
+  <div class="touchpad">
+    <div class="cross">
+      <% for(const [key,text] of Object.entries({up:'↑',left:'←',right:'→',down:'↓'})){ %>
+      <button type="button" data-button="<%= key %>" aria-label="<%= key %>"><%= text %></button><% } %>
+    </div>
+    <div class="middle">
+      <button type="button" data-button="start">Start</button>
+      <button type="button" data-button="select">Select</button>
+    </div>
+    <div class="face">
+      <% for(const key of ['y','x','b','a']){ %><button type="button" data-button="<%= key %>"><%= key.toUpperCase() %></button><% } %>
+    </div>
+  </div>
+  <p id="controls"></p>
+  <small><%= s.name %> · <a href="/player-credits.html#<%= c.core %>" target="_blank" rel="noopener">Emulator credits</a></small>
+  </div>
+</dialog>
+<% } %>

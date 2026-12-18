@@ -409,3 +409,62 @@ pre.code { font-size: 12.5px; }
 
 .scene-shots img { display:block; aspect-ratio: 5 / 4; background: var(--plum); object-fit: contain; }
 .scene-shots a { display:block; border-radius:8px; }
+
+/* Cartridge player */
+.playbar,.player-head,.play-controls,.touchpad { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.playbar { border-top:1px solid #544970; margin:10px 6px 0; padding:14px 0 4px; flex-wrap:wrap; }
+.playbar button,#player button,.playbar a { font:600 16px Jost,sans-serif; color:var(--on-plum); cursor:pointer; }
+.playbar button,#player button { background:transparent; border:0; border-radius:10px; min-height:42px; padding:0 10px; }
+.playbar .launch { background:#f6d85f; color:#211838; padding:0 20px; font-size:18px; }
+.playbar .launch:hover { background:#fff0b1 }
+.playbar a:hover,.playbar #share-game:hover { color:#f6d85f }
+.native-note { font-size:15px; color:var(--on-plum-2); margin:8px }
+#player { color:var(--on-plum); background:var(--plum); width:min(96vw,920px); max-width:none; max-height:98dvh; padding:0 16px 12px; border:none; border-radius:18px; margin:auto; overscroll-behavior:contain; }
+#player::backdrop { background:#0b061beb; }
+.player-body:fullscreen { width:100vw; height:100dvh; max-height:none; border-radius:0 }
+.player-body { background:var(--plum); display:flex; flex-direction:column; }
+body:has(#player[open]) { overflow:hidden; }
+.player-head { padding:5px 0 }
+.play-stage { position:relative; display:grid; background:#090710; height:min(65dvh,65vw); min-height:120px; border-radius:8px; overflow:hidden; }
+.player-body:fullscreen .play-stage { flex:1; }
+.play-stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; outline:none; touch-action:none; }
+.play-stage #message:not([hidden]) { display:grid; position:absolute; inset:0; place-items:center; background:#060316bc; padding:8px; text-align:center; }
+.play-controls { flex-wrap:wrap; justify-content:center; margin:12px 0 6px; }
+#player .play-controls button,#player .touchpad button { background:#463a69; }
+#player button:hover { background:#564879; }
+.play-controls label { display:flex; align-items:center; gap:8px; }
+.play-controls input { width:90px; accent-color:#ffe778; }
+#player p,#player small { margin:3px auto; text-align:center; font-size:15px; }
+#player small,#player small a { color:var(--on-plum-2); font-size:13px; }
+.touchpad { display:none; touch-action:none; user-select:none; -webkit-user-select:none; margin:6px auto; width:min(100%,510px); }
+.touchpad .cross { display:grid; grid-template-columns:repeat(3,1fr); }
+.cross button:first-child,.cross button:last-child { grid-column:2; }
+.cross [data-button=left] { grid-area:2/1 }
+.cross [data-button=right] { grid-area:2/3 }
+.cross [data-button=down] { grid-row:3 }
+.touchpad .face,.touchpad .middle { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.touchpad .middle { grid-template-columns:1fr }
+#player .face button { background:#bc2440; border-radius:50%; }
+#player .touchpad button { min-width:clamp(33px,10vw,54px); padding:0 5px; }
+#player .touchpad button.pressed { background:#f6d85f; color:#271e43; }
+@media (any-pointer:coarse),(max-width:640px) {
+  .touchpad { display:flex; }
+  #player { padding:0 8px 6px }
+  #player p { font-size:13px }
+  .play-controls { gap:4px; margin:5px 0 }
+  .play-controls input { width:58px }
+  #player .play-controls button,.play-controls label,.playbar button,.playbar a { font-size:14px; padding:0 5px; }
+  .playbar .launch { padding:0 9px; font-size:16px }
+  .playbar { gap:4px; margin-inline:0 }
+  .play-stage { height:min(48dvh,82vw); }
+  #player[data-platform=nds] .play-stage { height:48dvh; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  #player .touchpad { display:contents }
+  #player .cross,#player .face,#player .middle { position:absolute; top:34%; z-index:1; }
+  #player .cross { left:6px }
+  #player .face { right:6px }
+  #player .middle { top:12%; right:5px; grid-template-columns:1fr 1fr; }
+  #player .play-stage { height:calc(100dvh - 120px); margin-inline:18% }
+  #player p,#player small { display:none }
+}

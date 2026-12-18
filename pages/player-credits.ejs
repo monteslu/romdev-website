@@ -1,0 +1,14 @@
+<%# {"title":"Emulator credits","canonical":"/player-credits.html","description":"Browser player cores, source code and licenses."} %>
+<%- include(partials+'header.ejs') %>
+<section class="band"><div class="wrap">
+<h1>Emulator credits</h1>
+<p>Play uses romdev’s WebAssembly builds. The browser downloads the selected game and its emulator when you press Play. All emulation runs on your device.</p>
+<p>See the <a href="<%= config.github %>/tree/v<%= config.version %>/packages/romdevtools/scripts">core build recipes and source revisions</a>, <a href="<%= config.github %>/tree/v<%= config.version %>/plugins">plugin sources</a> and <a href="https://github.com/monteslu/romdev-website/blob/main/scripts/cores.mjs">browser adaptations</a>. C64 uses <a href="https://github.com/MEGA65/open-roms">MEGA65 Open ROMs</a>. MSX uses C-BIOS.</p>
+<% for(const [key,entry] of Object.entries(config.player)){ %>
+<article id="<%= key %>">
+  <h2><%= key==='host'?'romdev host':entry.platforms.map(id=>config.systems.find(s=>s.id===id).name).join(' · ') %></h2>
+  <p><a href="https://www.npmjs.com/package/<%= entry.pkg %>/v/<%= entry.version %>"><%= entry.pkg %> <%= entry.version %></a> · <%= entry.license %> · <a href="/play/<%= key %>/README.md">Package notes</a></p>
+</article>
+<% } %>
+</div></section>
+<%- include(partials+'footer.ejs') %>

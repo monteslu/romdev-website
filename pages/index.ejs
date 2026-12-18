@@ -20,7 +20,7 @@
   <div class="wrap">
     <div>
       <h1><%= config.tagline %></h1>
-      <p class="lede">Make a platformer for Game&nbsp;Boy, a DOS arcade game or a 3D racer for PlayStation&nbsp;2. Your coding agent can build the game, play it and inspect each frame with romdev&rsquo;s compilers, emulators and debuggers. <a href="/systems.html">Explore all <%= config.platformCount %> platforms</a>.</p>
+      <p class="lede">Make a platformer for Game&nbsp;Boy, a DOS arcade game or a 3D racer for PlayStation&nbsp;2. Your coding agent can build the game, play it and inspect each frame with romdev&rsquo;s compilers, emulators and debuggers. <a href="/systems.html">Play <%= config.gameCount %> games across <%= config.platformCount %> platforms</a>.</p>
       <div class="cmd"><span class="dollar">$</span><span class="c"><%= config.install %></span><button class="copy" data-copy="<%= config.install %>">Copy</button></div>
       <p class="or">Or just tell your agent: <b>&ldquo;Use romdev to make me a Game&nbsp;Boy game. <%= config.agentSetup %>&rdquo;</b> The <a href="/llms.txt" target="_blank" rel="noopener">setup steps</a> are written for it.</p>
       <div class="ctas">
@@ -123,7 +123,7 @@
         <figcaption>Forkable examples on MSX, GameTank and Game&nbsp;Gear.</figcaption>
       </figure>
       <div class="list">
-        <div><h3>Start from a working game</h3><p>Starter projects, a sound API, a music demo and five genres on every game platform plus a 3D adventure on 18 systems, with toolchains from cc65 and SDCC to SGDK, PVSnesLib and libtonc, and 3D helper libraries for PS1 and N64.</p></div>
+        <div><h3>Start from a working game</h3><p><a href="/systems.html">Play a starter in your browser</a>. Choose from five genres on every platform plus a 3D adventure on 18 systems, with toolchains from cc65 and SDCC to SGDK, PVSnesLib and libtonc, and 3D helper libraries for PS1 and N64.</p></div>
         <div><h3>Art and sound in native formats</h3><p>PNGs, Aseprite, Tiled and GIF become tiles, tilemaps and palettes. Audio becomes SNES BRR, Genesis XGM2, GBA maxmod or NES FamiTone2 data.</p></div>
         <div><h3>See it, play it, prove it</h3><p>Screenshots, input scripts and save states; a render check that needs no eyes; golden-checkpoint regression runs; per-frame CPU and GPU timing and a photosensitive-flash check.</p></div>
         <div><h3>WebAssembly and JavaScript games too</h3><p><a href="/systems.html#tier-native">Two runtimes</a> let you play and inspect games without emulating a console. wasmcart runs compiled WebAssembly games. jsgame runs JavaScript games using Canvas or WebGL.</p></div>
@@ -199,7 +199,7 @@ http://127.0.0.1:7331/
   </div>
   <div class="wrap starters">
     <h3>More Saturn starters</h3>
-    <p class="muted">Copy a starter ID and ask your agent to fork it.</p>
+    <p class="muted"><a href="/systems/saturn/">Play the Saturn games</a> or copy a starter ID and ask your agent to fork it.</p>
     <div class="shelf">
       <% [
         ['platformer', 'Cloud Reef', 'A jumper chasing gold stars across floating islands'],

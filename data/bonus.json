@@ -1,0 +1,23 @@
+{
+  "amiga/default":"Star Ferry",
+  "atari2600/gallery_shooter":"Gallery Shooter",
+  "atari2600/paddle":"Paddle Duel",
+  "atari2600/single_screen":"Rock Dodge",
+  "dos/catch_game":"Moon Harvest",
+  "dos/comet":"Comet Run",
+  "dos/default":"Skywire",
+  "gbc/catch_game":"Moon Harvest",
+  "genesis/catch_game":"Moon Harvest",
+  "genesis/shmup_2p":"Rival Pilots",
+  "mac/default":"Night Signal",
+  "msx/catch_game":"Coin Catch",
+  "nds/default":"Starfall",
+  "nes/catch_game":"Moon Harvest",
+  "pce/catch_game":"Fruit Catch",
+  "ps2/default":"Orbit Run",
+  "ps2/prism":"Prism Relay",
+  "psp/default":"Sunset Rush",
+  "saturn/default":"Neon Pass",
+  "sms/shmup_2p":"Rival Pilots",
+  "snes/catch_game":"Moon Harvest"
+}

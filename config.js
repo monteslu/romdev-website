@@ -59,3 +59,16 @@ module.exports.exampleCount = require('./data/catalog.json').exampleCount;
 module.exports.hardware = require('./data/hardware');
 module.exports.catalog = require('./data/catalog.json').systems;
 module.exports.video = id => require('node:fs').existsSync(__dirname+'/static/video/'+id+'.mp4') ? '/video/'+id+'.mp4' : '';
+
+const fs = require('node:fs');
+const bonus=require('./data/bonus.json');
+module.exports.bonus=bonus;
+const player=require('./data/player.json');
+module.exports.player=player;
+module.exports.gameCount=Object.values(module.exports.catalog).reduce((n,s)=>n+s.games.length,0)+Object.keys(bonus).length;
+module.exports.rom=id=>{
+  const [system,key]=id.split('/');
+  const files=fs.readdirSync(__dirname+'/static/roms/'+system).filter(f=>f.startsWith(key+'.'));
+  if(files.length!==1)throw Error('Expected one game file for '+id);
+  return '/roms/'+system+'/'+files[0];
+};

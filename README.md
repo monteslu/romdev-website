@@ -61,3 +61,13 @@ Use romdev gameplay captures in `static/img/<system>/<genre>.png`. Matching MP4s
 ## Social preview
 
 Run `node scripts/social-card.cjs` with Playwright and Chromium available to render `static/img/og.png` from the site fonts, current platform count and six game captures. This optional step is separate from the site build. Refresh the preview URL in `partials/header.ejs` when the artwork changes.
+
+## Browser games
+
+Select a starter on a system page and choose **Play now**. The browser loads one romdev core in a dedicated worker. Closing the player releases it and discards game state. Arrow keys move, Z and X map to B and A, Enter starts and P pauses. Touch controls and gamepads work too. Use **Copy link** to share the selected game, for example [Fox Hollow on Atari 5200](https://romdev.org/systems/atari5200/#fox-hollow).
+
+The build needs Node 22+, tar and npm registry access. It checks the SHA-512 pins in `data/player.json` before extracting cores into the generated `static/play/` directory. Deploy `dist/` with the rules in `static/_headers`. PSP needs cross-origin isolation for its worker threads. PSP, PS1, Nintendo 64 and Dreamcast need WebGL 2.
+
+- Run `npm test` for the build, asset inventory and links. With Playwright Chromium installed, run `npm run test:play` for a desktop and mobile-width smoke test. Run `npm run test:frames` to check for moving frames across the software-rendered games. Check the four WebGL platforms separately on a GPU host.
+- Run `node scripts/cores.mjs --update` against the adjacent romdev checkout to refresh published core pins.
+- Run `npm run games` to rebuild the ROMs through romdev or `npm run games -- atari5200/3d` for one game. Commit the ROMs and matching captures. Only game entries and reviewed playable extras in `data/bonus.json` belong in the gallery. Keep hardware tests, music players and visual demos out.

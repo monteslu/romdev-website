@@ -1,0 +1,7 @@
+/systems/psp/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/console-worker.js
+  Cross-Origin-Embedder-Policy: require-corp
+/play/*
+  Cross-Origin-Embedder-Policy: require-corp

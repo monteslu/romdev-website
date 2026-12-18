@@ -21,7 +21,7 @@
   <div class="wrap">
     <div class="head">
       <h1><%= config.platformCount %> platforms, one server</h1>
-      <p class="sub">For a first game, try <a href="#gb">Game Boy</a> or <a href="#pico8">PICO-8</a>. <b>Build</b> rates the difficulty of making a game. <b>Hack</b> rates the difficulty of changing an existing one. Experimental systems support homebrew with limited debugging.</p>
+      <p class="sub">Pick a system and press <b>Play now</b> to try a game in your browser, or download the ROM. For a first game, try <a href="#gb">Game Boy</a> or <a href="#pico8">PICO-8</a>. <b>Build</b> rates the difficulty of making a game. <b>Hack</b> rates the difficulty of changing an existing one. Experimental systems support homebrew with limited debugging.</p>
       <nav class="jump system-groups" aria-label="System groups">
         <% tiers.forEach(([tier, title]) => { %><a href="#tier-<%= tier %>"><%= title %> <b><%= config.systems.filter(s => s.tier === tier).length %></b></a><% }) %>
       </nav>
@@ -42,7 +42,7 @@
             <p><%= s.note %></p>
             <% if (s.watch) { %><p><a class="more" href="<%= s.watch[1] %>">Watch <%= s.watch[0] %></a></p><% } %>
             <% if (s.credit) { %><p class="credit">Pictured: <a href="<%= s.credit[1] %>" target="_blank" rel="noopener"><%= s.credit[0] %></a> (<%= s.credit[2] %>)</p><% } %>
-            <a class="more" href="/systems/<%= s.id %>/"><%= s.tier==="native" ? "Runtime guide" : "Games and tools" %></a>
+            <a class="more" href="/systems/<%= s.id %>/"><%= s.tier==="native" ? "Runtime guide" : "Play games and explore tools" %></a>
             <div class="rate">
               <% if (s.example) { %>
               <% if (s.experimental) { %><span class="r-Medium">Experimental</span><% } %>

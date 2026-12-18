@@ -3,7 +3,7 @@ const config = require('../config');
 const catalog = require('../data/catalog.json');
 const assert = require('node:assert/strict');
 assert.equal(catalog.version,config.version);
-const urls=['/','/systems.html','/features.html'];
+const urls=['/','/systems.html','/features.html','/player-credits.html'];
 for (const s of config.systems) {
   const info=catalog.systems[s.id];
   const runtime=s.tier==='native';

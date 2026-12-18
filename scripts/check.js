@@ -10,8 +10,8 @@ const featurePrompts = [...html('/features.html').matchAll(/data-copy="([^"]*rom
 assert.equal(featurePrompts.length, 2);
 for (const [,prompt] of featurePrompts) assert.ok(prompt.startsWith(setup));
 const directory = html('/systems.html');
-const routes = ['/', '/systems.html', '/features.html'];
-assert.ok(html("/features.html").includes(config.exampleCount+" examples"));
+const routes = ['/', '/systems.html', '/features.html','/player-credits.html'];
+assert.ok(html("/features.html").includes(config.gameCount+" games"));
 assert.ok(fs.readFileSync("dist/llms.txt","utf8").includes(config.version+" gives coding agents "+config.platformCount+" game platforms"));
 assert.doesNotMatch(html("/systems/mac/"), /mac\/color|Color demo/);
 for(const key of ["default","platformer","shmup","racing","sports","puzzle"]){
@@ -41,6 +41,25 @@ for(const {example} of fox){
   const page = html("/systems/"+example.split("/")[0]+"/");
   assert.ok(page.includes('data-clip="/video/'+example+'.mp4"'),example);
   assert.ok(page.includes('https://www.bxfoundry.com/bx3d/'),example);
+}
+const exposed=new Set();
+for(const [platform,system] of Object.entries(config.catalog)){
+  const page=html('/systems/'+platform+'/');
+  const games=system.games.map(g=>g.example).concat(Object.keys(config.bonus).filter(id=>id.startsWith(platform+'/')));
+  assert.equal(!!config.player[system.core],page.includes('id="launch"'),platform);
+  for(const id of games) {
+    const path=config.rom(id);
+    assert.ok(page.includes('data-rom="'+path+'"'),id);
+    assert.ok(fs.statSync('dist'+path).size>0,id);
+    exposed.add(path.slice(6));
+  }
+}
+const files=fs.readdirSync('dist/roms',{recursive:true}).filter(f=>f.includes('/'));
+assert.deepEqual(new Set(files),exposed,'Only playable games belong in the download folder');
+assert.equal(exposed.size,config.gameCount);
+for(const core of Object.keys(config.player)) {
+  for(const file of core==='host'?['LibretroHost.js']:['core.js','core.wasm'])
+    assert.ok(fs.statSync('dist/play/'+core+'/'+file).size>0,core);
 }
 const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
 let count=0;
