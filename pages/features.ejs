@@ -43,7 +43,7 @@
       ['Is it rendering?', 'Use <code>frame({op:"verify"})</code> to check the picture. For a movement test, have <code>input</code> review a region of the screen or track a distinctive pixel on the player as you steer.'],
       ['Golden regression runs', '<code>regression</code> records observations at checkpoints of an input script, then re-runs it after a change and reports what moved.'],
       ['Play until something happens', '<code>runUntil</code> steps until a memory value or the screen matches a condition; <code>recordSession</code> samples screenshots and memory over a run.'],
-      ['Frame timing', 'Measure wall and CPU time with <code>frame({op:"timing",frames:120})</code>. GPU timestamps are available on supported renderers. Compare two variants in one run or profile sync32 CPU cycles by function.'],
+      ['Frame timing', 'Check your <a href="#performance">frame rate target</a>. Measure wall and CPU time with <code>frame({op:"timing",frames:120})</code>. GPU timestamps are available on supported renderers. Compare two variants in one run or profile sync32 CPU cycles by function.'],
       ['Photosensitive flashes', 'Use <code>frame({op:"flash"})</code> to flag potentially hazardous flashes in a captured sequence. Repeat for different levels and effects.'],
       ['Record a range', '<code>frame({op:"video",frames:480,path:"/tmp/game.mp4"})</code> captures eight seconds at 60 Hz with game sound. Use <code>frame({op:"record"})</code> for raw frames.']
     ]],
@@ -247,7 +247,7 @@
   </div>
 </section>
 
-<section class="band show-band">
+<section class="band show-band" id="performance">
   <div class="wrap show flip">
     <div class="show-pic">
       <div class="bars">
@@ -255,19 +255,21 @@
         <div class="bar-row">
           <span class="bar-name"><%= name %></span>
           <div class="bar-track"><i class="p95" style="width:<%= (p95 / 8.33 * 100).toFixed(1) %>%"></i><i class="p50" style="width:<%= (p50 / 8.33 * 100).toFixed(1) %>%"></i></div>
-          <span class="bar-val"><b><%= p50.toFixed(1) %></b> / <%= p95.toFixed(1) %> ms</span>
+          <span class="bar-val"><b><%= p50.toFixed(2) %></b> / <%= p95.toFixed(2) %> ms</span>
         </div>
         <% }) %>
-        <div class="bar-axis"><span>0</span><span>8.33 ms = 120 fps</span></div>
+        <div class="bar-axis"><span>0</span><span>8.33 ms = 120 FPS</span></div>
         <p class="bar-key"><i class="k50"></i> median &nbsp; <i class="k95"></i> 95th percentile &nbsp;&middot;&nbsp; 240 frames, 1080p, WebGPU, Radeon 890M</p>
       </div>
     </div>
     <div class="show-text">
-      <p class="eyebrow">Measure</p>
-      <h2>Know where the frame time goes</h2>
-      <p>Bike Mesa, a 3D WebAssembly game, timed over 240 frames in one call: wall clock, CPU and GPU per frame, with the GPU&rsquo;s own timestamp queries and the card it ran on.</p>
-      <p class="calls"><code>frame({op:'timing'})</code> <code>frame({op:'flash'})</code></p>
-      <p class="muted">A/B variants interleave in the same run, and the flash check tests a stretch of play against photosensitivity limits.</p>
+      <p class="eyebrow">Game development</p>
+      <h2>Build for a steady frame rate</h2>
+      <p>At 60 FPS, each frame gets 16.7 milliseconds. At 30 FPS, it gets 33.3. Ask your agent to replay the busiest enemy wave before and after a change. Did the slowest frames get faster? Do the same shots still hit?</p>
+      <p>For a retro game, count how often the action updates. If the camera moves every other frame on a 60 Hz display, that&rsquo;s 30 updates per second. A recording at 60 FPS can hide that distinction.</p>
+      <p>In Bike Mesa, a WebGPU game, 95% of the 240 frames romdev measured finished within 8.02 ms. That fits the 8.33 ms budget for 120 FPS on the Radeon 890M.</p>
+      <p class="muted">When you run a ROM, frame timing measures the computer running the emulator. Use game state and frame-by-frame comparisons to check how often the game itself advances.</p>
+      <button class="btn" data-copy="<%= config.agentSetup %> Use romdev to test my game for a steady frame rate. Replay a busy scene with the same inputs from the same starting state. Check how often the game updates over 240 frames using a game counter or visible movement. Report any stalls separately from emulator timing. Try one optimization, repeat the test and compare gameplay and screenshots.">Copy performance test prompt</button>
     </div>
   </div>
 </section>

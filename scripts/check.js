@@ -6,8 +6,11 @@ const html = url => fs.readFileSync('dist'+url+(url.endsWith('/')?'index.html':'
 const setup = config.agentSetup;
 assert.ok(setup.includes(origin+'/llms.txt'));
 assert.ok(html('/').includes(setup));
-const featurePrompts = [...html('/features.html').matchAll(/data-copy="([^"]*romdevtools [^"]*)"/g)];
-assert.equal(featurePrompts.length, 2);
+const featurePrompts = [...html('/features.html').matchAll(/class="btn" data-copy="([^"]+)"/g)];
+assert.equal(featurePrompts.length, 3);
+const features = html('/features.html');
+assert.ok(features.indexOf('id="performance"') > features.indexOf('id="playthrough"'));
+assert.ok(features.includes('Copy performance test prompt'));
 for (const [,prompt] of featurePrompts) assert.ok(prompt.startsWith(setup));
 const directory = html('/systems.html');
 const routes = ['/', '/systems.html', '/features.html','/player-credits.html'];
