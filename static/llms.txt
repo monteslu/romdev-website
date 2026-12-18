@@ -1,6 +1,6 @@
 # romdev
 
-> romdev 0.170.0 gives coding agents 26 game platforms including PICO-8, Sega Saturn and Amiga 500. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
+> romdev 0.171.1 gives coding agents 27 game platforms including PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
 
 ## Setup (for a coding agent)
 
@@ -25,9 +25,10 @@ Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Gam
 
 ## On-demand platforms
 
-19 platforms come with the base installation. romdev fetches pinned npm packages for six others as needed. Before going offline, use `platform({op:"resolve",platform:"dos"})` for each desired plugin. Check `platform({op:"capabilities",platform})` for debugging limits.
+19 platforms come with the base installation. romdev fetches pinned npm packages for eight others as needed. Before going offline, use `platform({op:"resolve",platform:"dos"})` for each desired plugin. Check `platform({op:"capabilities",platform})` for debugging limits.
 
 - Dreamcast (dreamcast) — starters, guides and debugging tools are included. The first build fetches SuperH GCC. Running or resolving also fetches Flycast. GPU required.
+- Macintosh II (mac) — use romdevtools 0.171.1 or newer for mac/platformer, mac/shmup, mac/puzzle, mac/sports and mac/racing. Check the running version before forking. If the available package is older, see https://github.com/monteslu/romdev/tree/v0.171.1/plugins/mac. Use mac/default for monochrome and mac/color for 32-bit QuickDraw. Build freestanding C or 68k assembly and pass platform "mac" when loading the resulting MacBinary .bin. The preview runs romdev homebrew without booting Mac OS. See https://romdev.org/systems/mac/.
 - Amiga 500 (amiga, romdevtools 0.170.0 or later) — amiga/default (Star Ferry), amiga/platformer (Cloud Courier), amiga/shmup (Umbra Patrol), amiga/puzzle (Lantern Key), amiga/sports (Breakwater), amiga/racing (Copper Pass). Build a bootable ADF in C or 68000 assembly. Use build(game.testGameplay) for 850 PAL boot frames and joystick input. Fire is b. Inspect 68000 registers with cpu({op:"read"}) and chip RAM via system_ram. https://romdev.org/systems/amiga/
 - Sega Saturn (saturn, requires romdevtools 0.166.0 or later) — saturn/default (Neon Pass), saturn/platformer (Cloud Reef), saturn/shmup (Aurora Wing), saturn/puzzle (Prism Bloom), saturn/sports (Polar Cup) and saturn/racing (Sunline GP). Big-endian SH-2 C, VDP1, VDP2 and SCSP. Single-track homebrew ISO for Yabause software rendering with BIOS emulation (HLE). Physical console boot is unverified.
 - DOS (dos) — dos/default, dos/platformer, dos/comet, dos/plasma. VGA, PC speaker and keyboard chords.

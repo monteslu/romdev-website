@@ -14,6 +14,13 @@ const games=Object.keys(genres).map(key=>c?.games.find(g=>g.genre===key)).filter
 if(id==='amiga')games.unshift({key:'default',title:'Star Ferry',example:'amiga/default',src:config.shot(id)});
 if(id==='saturn')games.unshift({key:'default',title:'Neon Pass',example:'saturn/default',src:config.shot(id),clip:'/video/neon-pass.mp4'});
 if(!c) games.push({key:'default',title:s.credit[0],src:config.shot(id)});
+if(id==='mac'){
+  games.push({key:'default',title:'Night Signal',example:'mac/default',src:'/img/mac/default.png',clip:config.video('mac/default')},
+    {key:'color',title:'Aurora',example:'mac/color',src:'/img/mac/color.png',clip:config.video('mac/color')});
+  genres.color='Color demo';
+  edits.color='change the glow from gold to violet when I hold B';
+  edits.default='make the comets accelerate after each hit';
+}
 const first=games[0];
 const prompt=g=>c?'Use romdev to fork '+g.example+' into a new project. Build and play it, then '+edits[g.key]+'. Test the controls and show me a gameplay screenshot.':'Load my '+s.name+' game in romdev. Test the controls, capture a gameplay frame and report frame timing.';
 const views=['inspectSprites','inspectPalette','inspectBackground'].filter(has).map(k=>({inspectSprites:'sprites',inspectPalette:'palette',inspectBackground:'background layers'})[k]);
@@ -28,6 +35,7 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
         <h1><%= s.name %></h1>
         <p class="sub"><%= s.note %></p>
         <p class="machine-kit"><%= s.kit %></p>
+        <% if(id==='mac'){ %><p><a href="<%= config.github %>/tree/v<%= config.version %>/plugins/mac">Mac plugin and setup</a> · <a href="https://github.com/monteslu/retro-3d-ridge#macintosh-ii-preview">Compare monochrome and color Ridge</a></p><% } %>
         <div class="agent-prompt">
           <h2>Try this with your agent</h2>
           <p id="prompt"><%= prompt(first) %></p>

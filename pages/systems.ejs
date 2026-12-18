@@ -2,7 +2,7 @@
 {
   "title": "Systems",
   "nav": "systems",
-  "description": "Browse 26 game platforms by hardware, plus two game runtimes. See gameplay, toolchains and starter projects for each system."
+  "description": "Browse 27 game platforms by hardware, plus two game runtimes. See gameplay, toolchains and starter projects for each system."
 }
 %>
 <%- include(partials + 'header.ejs', { config, pageConfig }) %>
@@ -10,10 +10,10 @@
   const tiers = [
     ['classic', 'Classic consoles', 'Try a side-scroller on the NES, build a puzzle game on the Super Nintendo or start your first ROM hack on the Genesis.'],
     ['handheld', 'Handhelds', 'Start small with four shades of grey on Game Boy, add colour on Game Boy Color or design around two screens and a stylus on Nintendo DS.'],
-    ['computer', 'Computers', 'Boot a floppy on the Amiga 500, explore the Commodore 64 and MSX, or combine VGA graphics and PC speaker sound in a DOS game.'],
+    ['computer', 'Computers', 'Draw in color on Macintosh II, boot an Amiga floppy, or build games for the Commodore 64, MSX and DOS.'],
     ['3d', '3D consoles', 'Try a time trial on PSP or fly through hoops on PlayStation 2. Nintendo 64, PlayStation, Dreamcast and PSP use your GPU. Saturn and the PS2 examples render in software.'],
     ['new', 'New and fantasy', 'Write a Lua game for PICO-8 or draw straight to the framebuffer in C on sync32.'],
-    ['native', 'Game runtimes', 'wasmcart runs compiled WebAssembly games. jsgame runs JavaScript games. Neither emulates console hardware. Both use the same input, frame stepping and screenshot tools as the 26 game platforms.']
+    ['native', 'Game runtimes', 'wasmcart runs compiled WebAssembly games. jsgame runs JavaScript games. Neither emulates console hardware. Both use the same input, frame stepping and screenshot tools as the 27 game platforms.']
   ];
 %>
 
@@ -33,7 +33,7 @@
       <div class="grid">
         <% config.systems.filter(s => s.tier === tier).forEach(s => { %>
         <article class="sys" id="<%= s.id %>">
-          <a href="/systems/<%= s.id %>/" class="shot<%= ['atari2600', 'nds', 'psp', 'dos', 'saturn', 'amiga'].includes(s.id) ? ' fit' : '' %>">
+          <a href="/systems/<%= s.id %>/" class="shot<%= ['atari2600', 'nds', 'psp', 'dos', 'saturn', 'amiga', 'mac'].includes(s.id) ? ' fit' : '' %>">
             <% if (config.hasShot(s.id)) { %><img src="<%= config.shot(s.id) %>" alt="<%= s.credit ? s.credit[0] + ' running in romdev' : 'A frame from romdev\'s ' + s.name + ' example game' %>" loading="lazy"><% } else { %><span class="off"><%= s.name %></span><% } %>
           </a>
           <div class="body">

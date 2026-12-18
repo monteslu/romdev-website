@@ -19,7 +19,7 @@ async function call(name,args){
   return res.result;
 }
 const {examples}=await call('examples',{op:'list'});
-const catalog={version,systems:{}};
+const catalog={version,exampleCount:examples.length,systems:{}};
 for(const {id:platform,tier} of config.systems){
   if(tier==='native')continue;
   const info=await call('platform',{op:'list',platform,slim:true});

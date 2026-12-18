@@ -1,5 +1,6 @@
 {
-  "version": "0.170.0",
+  "version": "0.171.1",
+  "exampleCount": 217,
   "systems": {
     "gb": {
       "core": "gambatte",
@@ -134,6 +135,57 @@
           "example": "gbc/sports",
           "genre": "sports",
           "description": "HUE HUSTLE - Game Boy Color versus court game (paddle-and-ball lineage) to the full contract: press-start title, 1P vs a beatable chase-AI CPU, first-to-5 match flow into a result screen, a PRNG +/-1 rally spin so an idle match provably ENDS, GB APU ch1 music + ch2 SFX, window-layer fixed HUD - and the GBC SIGNATURE: TRUE per-tile color. The two paddles are told apart by distinct CGB OBJ PALETTE (azure you / red CPU via OCPS), not DMG shade; the court is a real color scene (teal floor / gold rails / violet net) as CGB palettes assigned per BG cell through the VRAM bank-1 attribute map. Longest 1P win streak persists to battery SRAM (MBC1+RAM+BATTERY, magic+checksum, verified across power cycles). HUD/result commits write bank-0 tiles only and stage text out of the vblank slice. dataLoc 0xC200. 1P by design (link-cable 2P not emulatable single-instance)."
+        }
+      ]
+    },
+    "mac": {
+      "core": "minivmac",
+      "languages": [
+        "c",
+        "asm"
+      ],
+      "toolchains": [
+        "mac-m68k-gcc"
+      ],
+      "cpuFamily": "m68k",
+      "renderingKind": "framebuffer",
+      "audioChips": [],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/mac/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/mac/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "mac/platformer",
+          "genre": "platformer",
+          "description": "Cloud Courier • leap across six islands to reach the flag."
+        },
+        {
+          "example": "mac/puzzle",
+          "genre": "puzzle",
+          "description": "Lantern Key • solve three cross-flipping lantern boards."
+        },
+        {
+          "example": "mac/racing",
+          "genre": "racing",
+          "description": "Copper Pass • boost through ten gates before time runs out."
+        },
+        {
+          "example": "mac/shmup",
+          "genre": "shmup",
+          "description": "Umbra Patrol • intercept ten raiders above the moon."
+        },
+        {
+          "example": "mac/sports",
+          "genre": "sports",
+          "description": "Breakwater • return the ball and score five goals."
         }
       ]
     },
