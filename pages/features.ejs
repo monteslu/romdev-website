@@ -249,6 +249,30 @@
 
 <section class="band show-band" id="performance">
   <div class="wrap show flip">
+    <div class="show-text">
+      <p class="eyebrow">Retro game development</p>
+      <h2>Keep the action smooth</h2>
+      <p>Both versions of Fox Hollow take about four seconds to turn the camera all the way around. Why does the Master System turn look smoother?</p>
+      <p>On the NES, the camera advances every fourth frame, about 15 times a second. The Master System prepares the next view offscreen and switches every other frame. You get 30 smaller steps per second, even though both systems refresh at about 60 Hz.</p>
+      <p><strong>Test your own game.</strong> Aiming for 30 FPS? Look for a new position every two frames on a 60 Hz system. Have your agent replay a crowded scene, track a moving sprite and flag longer gaps. After a code change, replay the same inputs to see if the hitch is gone and the jumps still land.</p>
+      <button class="btn" data-copy="<%= config.agentSetup %> Use romdev to check my retro game for slowdown. Replay a busy scene with continuous movement. Track an in-game update counter or sprite position over 240 frames. Identify the normal update interval and show the longest unexpected gaps. Check for intentional pauses. Try one optimization, replay the same inputs from the same starting state and compare timing, gameplay and screenshots. Keep host emulator timing separate.">Copy performance test prompt</button>
+    </div>
+    <div class="show-pic outcomes camera-clips">
+      <% for (const [id, name, rate] of [['nes','NES',15],['sms','Master System',30]]) { %>
+        <figure>
+          <video controls muted playsinline loop preload="none" poster="/img/<%= id %>/3d.png" src="/video/<%= id %>/3d.mp4" aria-label="Fox Hollow camera turn on <%= name %>"></video>
+          <figcaption><a href="/systems/<%= id %>/#fox-hollow">Play on <%= name %></a><br>~<%= rate %> camera updates/sec</figcaption>
+        </figure>
+      <% } %>
+    </div>
+  </div>
+  <div class="wrap show">
+    <div class="show-text">
+      <p class="eyebrow">WebAssembly and WebGPU</p>
+      <h3>Where does the frame time go?</h3>
+      <p>For WebGPU games, romdev can measure CPU and GPU time separately. In Bike Mesa, 95% of 240 frames finished within 8.02 ms on a Radeon 890M. That fits the 8.33 ms budget for 120 FPS.</p>
+      <p class="muted">For ROMs, these timings measure the computer running the emulator. Use the game&rsquo;s own updates to judge how smoothly it plays.</p>
+    </div>
     <div class="show-pic">
       <div class="bars">
         <% timing.forEach(([name, p50, p95]) => { %>
@@ -261,15 +285,6 @@
         <div class="bar-axis"><span>0</span><span>8.33 ms = 120 FPS</span></div>
         <p class="bar-key"><i class="k50"></i> median &nbsp; <i class="k95"></i> 95th percentile &nbsp;&middot;&nbsp; 240 frames, 1080p, WebGPU, Radeon 890M</p>
       </div>
-    </div>
-    <div class="show-text">
-      <p class="eyebrow">Game development</p>
-      <h2>Build for a steady frame rate</h2>
-      <p>At 60 FPS, each frame gets 16.7 milliseconds. At 30 FPS, it gets 33.3. Ask your agent to replay the busiest enemy wave before and after a change. Did the slowest frames get faster? Do the same shots still hit?</p>
-      <p>For a retro game, count how often the action updates. If the camera moves every other frame on a 60 Hz display, that&rsquo;s 30 updates per second. A recording at 60 FPS can hide that distinction.</p>
-      <p>In Bike Mesa, a WebGPU game, 95% of the 240 frames romdev measured finished within 8.02 ms. That fits the 8.33 ms budget for 120 FPS on the Radeon 890M.</p>
-      <p class="muted">When you run a ROM, frame timing measures the computer running the emulator. Use game state and frame-by-frame comparisons to check how often the game itself advances.</p>
-      <button class="btn" data-copy="<%= config.agentSetup %> Use romdev to test my game for a steady frame rate. Replay a busy scene with the same inputs from the same starting state. Check how often the game updates over 240 frames using a game counter or visible movement. Report any stalls separately from emulator timing. Try one optimization, repeat the test and compare gameplay and screenshots.">Copy performance test prompt</button>
     </div>
   </div>
 </section>
