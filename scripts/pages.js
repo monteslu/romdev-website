@@ -9,7 +9,7 @@ for (const s of config.systems) {
   const runtime=s.tier==='native';
   assert.ok(require('../data/hardware')[s.id],s.id);
   if (!runtime) {
-    assert.equal(info.games.length,5);
+    assert.equal(info.games.length, info.games.some(g=>g.genre==='3d') ? 6 : 5);
     for(const g of info.games) assert.ok(fs.existsSync('static/img/'+g.example+'.png'),g.example);
   }
   const route='/systems/'+s.id+'/';

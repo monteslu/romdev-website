@@ -56,7 +56,7 @@ Run `npm run build` to generate the system routes, sitemap and static site. Depl
 
 For a release, set the version in config.js, then run `npm run catalog -- ../romdev` with a matching romdev checkout and its workspace dependencies installed. This reads the official examples and capabilities through the tool registry, without starting a server. Review changes to starter IDs, target support and documentation paths.
 
-Use romdev gameplay captures in `static/img/<system>/<genre>.png`. Matching MP4s in `static/video/<system>/<genre>.mp4` enable playback. The build checks for a frame for each of the five genres. Neon Pass also uses the homepage recording. Test a gallery selection and its copyable prompt after changing media.
+Use romdev gameplay captures in `static/img/<system>/<genre>.png`. Matching MP4s in `static/video/<system>/<genre>.mp4` enable playback. The build checks every genre for a screenshot and the 18 Fox Hollow starters for gameplay clips. Neon Pass also uses the homepage recording. Test a gallery selection and its copyable prompt after changing media.
 
 ## Social preview
 

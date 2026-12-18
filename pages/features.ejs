@@ -10,7 +10,7 @@
   // Every item below maps to a tool and operation in the published romdevtools (config.version).
   const sections = [
     ['make', 'Make a game', 'Go from an idea to a playable game without installing a separate toolchain.', [
-      ['Fork a working example', 'Each of the '+config.platformCount+' game platforms has a platformer, shooter, puzzle, sports and racing game. List them with <code>examples({op:"list",platform:"gbc"})</code>. Fork a game to get editable source, hardware guides and the arguments to run or export it.'],
+      ['Fork a working example', 'Each of the '+config.platformCount+' game platforms has a platformer, shooter, puzzle, sports and racing game. On 18 systems you can also fork Fox Hollow, a <a href="#scene3d">3D adventure</a>. List them with <code>examples({op:"list",platform:"gbc"})</code>. Fork a game to get editable source, hardware guides and the arguments to run or export it.'],
       ['Test a starter', 'All '+config.exampleCount+' examples include a controller replay. Try Moon Harvest on NES, SNES, Game Boy Color, Genesis or DOS. Change the catch speed in <code>game.h</code> and replay the test to see whether the same inputs still win.'],
       ['Verify a delivery', 'Compare an exported game to a fresh project build with <code>build</code> and <code>output:"verifyDelivery"</code>. The check preserves the existing file.'],
       ['Games to try', 'Collect gems in <a href="/#neon-pass">Neon Pass for Saturn</a>, jump between docks in <a href="/systems.html#dos">Star Ferry for DOS</a>, race mountain roads in <a href="/systems.html#psp">Azure Ridge for PSP</a>, fly through hoops in <a href="/systems.html#ps2">Prism Relay for PS2</a> or tap to jump between islands in <a href="/systems/nds/">Cloudbound for Nintendo DS</a>.'],
@@ -24,7 +24,7 @@
       ['Ship it', 'The output is a standard ROM, disk or cart image. <code>cart</code> wraps, splits and identifies ROM files and packs disk images.']
     ]],
     ['assets', 'Art and sound', 'Bring your own assets and get the platform&rsquo;s native data back.', [
-      ['3D scenes', 'Use <code>encodeArt</code> with <code>stage:"scene3d"</code>. Choose <code>walk</code> for an island or a static GLB, <code>ridge</code> for a <a href="#scene3d">rotating landscape</a>, or <code>turntable</code> to spin a shaded teapot. The NES turntable also accepts a GLB. Each export includes editable source and a cartridge.'],
+      ['3D scenes', 'Use <code>encodeArt</code> with <code>stage:"scene3d"</code>. Choose <code>walk</code> for an island or a static GLB, <code>ridge</code> for a <a href="#scene3d">rotating landscape</a>, <code>flight</code> for a river shooter on NES or Atari 2600, or <code>turntable</code> to spin a shaded teapot. The NES turntable also accepts a GLB. Each export includes editable source and a cartridge.'],
       ['Built-in assets', 'Start with a sprite or sound cue. Try <code>encodeArt({stage:"pixel",intent:"homebrew",preset:"comet",inline:true})</code> or <code>encodeAudio({target:"gbc",preset:"glide"})</code>.'],
       ['PNG to tiles', '<code>encodeArt</code> quantizes a PNG to the platform&rsquo;s palette and turns it into tiles, tilemaps and palettes, in row order or hardware sprite order.'],
       ['Editor files and other ROMs', '<code>importArt</code> reads Aseprite and LibreSprite, Tiled, GIF and TexturePacker files, or lifts tiles out of a source ROM.'],
@@ -198,8 +198,10 @@
       <p class="eyebrow">Cartridge graphics</p>
       <h2>Turn a 3D landscape into tiles</h2>
       <p>Walk behind a tree, jump across a stream or turn the camera. How does an NES know which parts of the fox to hide?</p>
-      <p>At build time, romdev projects the landscape from several angles and records the depth at each playable position. The cartridge selects a view, scrolls the terrain and hides parts of the sprite using those depth samples.</p>
+      <p>Inspired by <a href="https://www.bxfoundry.com/bx3d/">Benj Edwards’ BX3D</a>, romdev projects the landscape from several angles and records the depth at each playable position. The cartridge selects a view, scrolls the terrain and hides parts of the sprite using those depth samples.</p>
       <p>These four captures show the same starting point. The NES uses extra tile data from its MMC5 cartridge. The SNES picks from six palettes to match each riverbank to the grass beside it. The Genesis transfers the next view into video memory while the current one stays visible.</p>
+      <p><strong>Play Fox Hollow.</strong> Find the keys, return to the blue arch and jump on the crowned bat. Compare the <a href="/systems/nes/#fox-hollow">NES adventure</a> with the <a href="/systems/sms/#fox-hollow">Master System</a> and <a href="/systems/gg/#fox-hollow">Game Gear</a> versions. The Sega ports prepare the next view offscreen and turn through 128 angles at about 30 updates per second.</p>
+      <div><button class="btn" data-copy="Use romdevtools 0.174.0 or newer to fork nes/3d into a fresh project. Run the Fox Hollow replay, rotate the camera, then show me a gameplay video.">Copy Fox Hollow prompt</button></div>
       <p>Two more ports show how the same landscape fits different hardware. The <a href="/systems/atari5200/">Atari 5200</a> switches between 60 views stored on a Super Cart. The <a href="/systems/gametank/">GameTank</a> blitter draws 96 views from a shared set of tiles.</p>
       <p><a class="more" href="https://github.com/monteslu/retro-3d-ridge">Explore Ridge on 19 systems</a> · <a href="https://github.com/monteslu/retro-3d-ridge/releases/tag/v1.0.2">Hear River Walk on SNES and Genesis</a></p>
       <div><button class="btn" data-copy="Use romdevtools 0.168.0 or newer to generate a playable NES landscape with encodeArt, stage scene3d, sceneMode ridge and intent homebrew in a fresh absolute outputDir. Use the returned loadMedia and controls to run it, then show me a screenshot after rotating the camera.">Copy agent prompt</button></div>

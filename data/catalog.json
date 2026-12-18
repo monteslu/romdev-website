@@ -1,6 +1,6 @@
 {
-  "version": "0.172.0",
-  "exampleCount": 222,
+  "version": "0.174.0",
+  "exampleCount": 240,
   "systems": {
     "gb": {
       "core": "gambatte",
@@ -67,6 +67,11 @@
           "example": "gb/sports",
           "genre": "sports",
           "description": "CAROM COAST - head-to-head court game to the full contract (the monochrome DMG take on a versus paddle game): press-start title, 1P vs a beatable chase-AI CPU, first-to-5 match flow into a result screen, GB APU ch1 melody + ch2 SFX. The ball 'caroms' - rail ricochets + edge-deflection where it strikes your paddle; a +/-1 PRNG spin guarantees an idle rally ENDS (no infinite limit cycle). Paddles told apart by SHADE on the 4-grey DMG (you black OBP0, CPU lighter OBP1). Window-layer fixed HUD; score/record/result-text ride the vblank COMMIT queue (<=5 cells/frame - a full line dropped in one batch). Longest 1P win streak persists to battery SRAM (MBC1+RAM+BATTERY, magic+checksum, verified across power cycles). 1P by design - link-cable 2P unemulatable single-instance (noted in-file)."
+        },
+        {
+          "example": "gb/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -135,6 +140,11 @@
           "example": "gbc/sports",
           "genre": "sports",
           "description": "HUE HUSTLE - Game Boy Color versus court game (paddle-and-ball lineage) to the full contract: press-start title, 1P vs a beatable chase-AI CPU, first-to-5 match flow into a result screen, a PRNG +/-1 rally spin so an idle match provably ENDS, GB APU ch1 music + ch2 SFX, window-layer fixed HUD - and the GBC SIGNATURE: TRUE per-tile color. The two paddles are told apart by distinct CGB OBJ PALETTE (azure you / red CPU via OCPS), not DMG shade; the court is a real color scene (teal floor / gold rails / violet net) as CGB palettes assigned per BG cell through the VRAM bank-1 attribute map. Longest 1P win streak persists to battery SRAM (MBC1+RAM+BATTERY, magic+checksum, verified across power cycles). HUD/result commits write bank-0 tiles only and stage text out of the vblank slice. dataLoc 0xC200. 1P by design (link-cable 2P not emulatable single-instance)."
+        },
+        {
+          "example": "gbc/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -186,6 +196,11 @@
           "example": "mac/sports",
           "genre": "sports",
           "description": "Breakwater • return the ball and score five goals."
+        },
+        {
+          "example": "mac/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -239,6 +254,11 @@
           "example": "amiga/sports",
           "genre": "sports",
           "description": "Breakwater • return the ball and score five goals."
+        },
+        {
+          "example": "amiga/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -306,6 +326,11 @@
           "example": "c64/sports",
           "genre": "sports",
           "description": "DELTA DUEL - complete C64 head-to-head court sports (paddle-and-ball lineage): title shell with 1P-vs-beatable-CPU / 2P-SIMULTANEOUS-versus select (P1 control port 2, P2 control port 1), first-to-5 match flow into a result screen, beatable chase-AI CPU, a +/-1 PRNG deflection spin so idle 1P rallies provably END, best 1P-vs-CPU win-streak record persisted via 1541 disk save when run from a .d64 (in-session as a bare .prg), 2-voice SID music with the filter sweep + SFX, raster-IRQ split fixed HUD. Paddles + ball are VIC-II HARDWARE SPRITES (9th-X-bit staging for the right paddle past X=255); the court is static screen-RAM chars painted once per match (no per-frame repaint)."
+        },
+        {
+          "example": "c64/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -374,6 +399,11 @@
           "example": "sms/sports",
           "genre": "sports",
           "description": "DEUCE DASH - head-to-head court sports to the full contract: title shell with 1P-vs-CPU / 2P-versus select, a beatable chase-AI CPU, 2P simultaneous versus (P2 on PORT B via sms_joypad_read_p2), first-to-5 match flow into a result screen, PSG music + SFX. A +/-1 PRNG deflection spin guarantees idle rallies END (no infinite limit cycle). Longest 1P win streak persists to Sega-mapper cart RAM (verified across power-cycle on 64KB; in-session only at 32KB). Fixed HUD under the SMS line-IRQ split."
+        },
+        {
+          "example": "sms/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -442,6 +472,11 @@
           "example": "gg/sports",
           "genre": "sports",
           "description": "BAFFLE BOUNCE - head-to-head court sports to the full contract, fit to the GG's 160x144 visible window (VIS_* offset idiom): title shell with 1P-vs-CPU / 2P-versus select, a beatable chase-AI CPU, 2P SIMULTANEOUS versus (P2 on PORT B via gg_joypad_read_p2 - gpgx wires the SMS second pad for GG), first-to-5 match flow into a result screen, PSG music + SFX. A +/-1 PRNG deflection spin guarantees idle rallies END. Longest 1P win streak persists to Sega-mapper cart RAM (verified across power-cycle on 64KB; in-session only at 32KB). Fixed HUD under the GG line-IRQ split (split at full-frame scanline 47, not the SMS's 23). 12-bit CRAM palette."
+        },
+        {
+          "example": "gg/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -507,6 +542,11 @@
           "example": "msx/sports",
           "genre": "sports",
           "description": "SPARK SWAT - complete MSX head-to-head court sports (screen 2): title shell with 1P-vs-beatable-CPU / 2P-simultaneous-versus select (P2 = joystick port 2), first-to-5 match flow into a result screen, longest-win-streak record, PSG tune-table music + SFX, and the MSX signature - screen-2 per-row color (banded court + a one-tile net 'pulse' gradient). A +/-1 PRNG deflection spin guarantees idle 1P rallies END. Record is in-session only (bundled bluemsx build exposes no SAVE_RAM - noted in-file)."
+        },
+        {
+          "example": "msx/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -576,6 +616,11 @@
           "example": "genesis/sports",
           "genre": "sports",
           "description": "VOLT VOLLEY - complete versus court game: title shell with 1P-vs-CPU and 2P simultaneous versus (P2 on controller 2), first to 5 with a result screen, beatable half-speed CPU, PRNG spin so rallies never loop, battery-SRAM best-CPU-win-streak record under a hardware-fixed WINDOW-plane HUD, PSG music + SFX."
+        },
+        {
+          "example": "genesis/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -644,6 +689,11 @@
           "example": "snes/sports",
           "genre": "sports",
           "description": "NET SURGE - complete versus court game: title shell with 1P-vs-CPU and 2P simultaneous versus (padsCurrent(0)/(1)), first to 5 with a result screen, beatable CPU, PRNG rally spin (deterministic rallies provably end), battery-SRAM best-CPU-win-streak record, SPC music + SFX with the init-race idiom."
+        },
+        {
+          "example": "snes/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -709,6 +759,11 @@
           "example": "pce/sports",
           "genre": "sports",
           "description": "SPIKE SURGE - complete PC Engine versus court game (paddle-and-ball lineage): title/1P-vs-CPU/2P-simultaneous-versus shell, first-to-5 match flow with a result screen, beatable chase-AI CPU, PRNG rally spin so idle matches provably END, in-session best-win-streak record (a bare HuCard can't save - BRAM is peripheral-only; documented in-file), 3-song PSG music + SFX. Real 2P simultaneous versus: P2 on the TurboTap (host-enabled port 1, verified). Court is the VDC BAT tilemap; paddles + ball are SATB sprites."
+        },
+        {
+          "example": "pce/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -774,6 +829,11 @@
           "example": "gba/sports",
           "genre": "sports",
           "description": "RALLY ROVER - complete GBA versus court game (paddle-and-ball lineage): press-start title, 1P vs a beatable CPU (chases at a third your speed with a dead-zone - steep edge-deflections beat it), first-to-5 match flow into a result screen, a PRNG +/-1 rally spin so an idle match provably ENDS (the deterministic-versus footgun, taught in-file), DMA/PSG music + SFX, vivid 15-bit court (blue vs red teams via OBJ palbank, white net/rails/ball). Persistent RECORD = longest win streak vs the CPU in cartridge SRAM ('SRAM_V' marker, byte-wide bus, magic+checksum, verified across power cycles). KEY IDIOM: the score is surfaced onto hardware as BG score-pip tiles so headless verification reads it from VRAM (GBA C globals are not host-readable). 1P by design - link-cable 2P not emulatable single-instance (noted in-file)."
+        },
+        {
+          "example": "gba/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -836,6 +896,11 @@
           "example": "lynx/sports",
           "genre": "sports",
           "description": "PULSE PARRY - complete Lynx versus court game fit to 160x102: 1P vs a beatable chase-AI CPU (deflect at the paddle edge to out-angle it), first-to-5 -> result screen, a PRNG +/-1 rally spin so an idle match provably ENDS, in-session win-streak record, MIKEY 4-voice music + SFX. The Lynx signature Suzy HARDWARE sprite scaling is woven in two ways: the ball is a scaling SCB sprite whose HSIZE/VSIZE tracks its speed (fast volleys loom larger), and the result screen pops the winner glyph to ~2.0x then eases back. 1P only (ComLynx needs a second physical Lynx); no save (handy exposes no SAVE_RAM - probed; cart EEPROM is the real path)."
+        },
+        {
+          "example": "lynx/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -893,6 +958,11 @@
           "example": "gametank/sports",
           "genre": "sports",
           "description": "RALLY - play the CPU or move the second pad to take over. Aim with the paddle edges and race to seven points."
+        },
+        {
+          "example": "gametank/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -961,6 +1031,11 @@
           "example": "nes/sports",
           "genre": "sports",
           "description": "COURT CLASH - head-to-head court game: 1P vs a beatable CPU or 2P simultaneous versus, first to 5, battery-backed best CPU win streak."
+        },
+        {
+          "example": "nes/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -1013,6 +1088,11 @@
           "example": "atari5200/sports",
           "genre": "sports",
           "description": "Moon Volley • score three points in a seaside rally."
+        },
+        {
+          "example": "atari5200/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -1072,6 +1152,11 @@
           "example": "atari7800/sports",
           "genre": "sports",
           "description": "FLUX FENCE - complete Atari 7800 versus court game (paddle-and-ball lineage): title/1P-vs-beatable-CPU/2P-simultaneous-versus shell (P2 on joystick port 1), first-to-5 match flow with a result screen, PRNG rally spin so an idle match always ENDS, two-voice TIA music with SFX voice-stealing, in-session record (longest 1P-vs-CPU win streak). The two paddles, the ball, and the dashed centre net are all MARIA display-list objects emitted into the per-scanline pool - a court is the sparse/easy case of the same object budget the 7800 shmup spends on a swarm. CAVEATS: no hardware tilemap; prosystem has no HSC, so the record is in-session only (the HSC path is documented in-file). #pragma optimize(on) is load-bearing."
+        },
+        {
+          "example": "atari7800/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },
@@ -1132,6 +1217,11 @@
           "example": "atari2600/sports",
           "genre": "sports",
           "description": "RAPID RALLY - Play against the CPU or another player. Hold fire on contact for a power return. Includes rally records, score-mode digits, two-line rendering and TIA music."
+        },
+        {
+          "example": "atari2600/3d",
+          "genre": "3d",
+          "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
         }
       ]
     },

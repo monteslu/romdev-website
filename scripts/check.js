@@ -26,6 +26,13 @@ for (const {id,tier} of config.systems) {
     assert.ok(page.includes('fork '+game.example+' into'),game.example);
   }
 }
+const fox = Object.values(config.catalog).flatMap(c=>c.games.filter(g=>g.genre==="3d"));
+assert.equal(fox.length,18);
+for(const {example} of fox){
+  const page = html("/systems/"+example.split("/")[0]+"/");
+  assert.ok(page.includes('data-clip="/video/'+example+'.mp4"'),example);
+  assert.ok(page.includes('https://www.bxfoundry.com/bx3d/'),example);
+}
 const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
 let count=0;
 for (const route of routes) {

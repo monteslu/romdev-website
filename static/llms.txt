@@ -1,6 +1,6 @@
 # romdev
 
-> romdev 0.172.0 gives coding agents 28 game platforms including Atari 5200, PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
+> romdev 0.174.0 gives coding agents 28 game platforms including Atari 5200, PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
 
 ## Setup (for a coding agent)
 
@@ -66,6 +66,8 @@ On GB, GBC, SNES LoROM/HiROM and mapper 0 NES, pause before the event with cheat
 
 ## Cartridge scenes
 
-Use encodeArt with stage "scene3d", intent "homebrew", a platform and a new absolute outputDir. Choose sceneMode "ridge" to generate an editable landscape for nes, snes, genesis, gbc, c64, pce, atari2600 or atari7800. Omit path and views. Call loadMedia with the returned arguments and read controls. See https://romdev.org/features.html#scene3d and https://github.com/monteslu/retro-3d-ridge for the technique and source.
+For a 3D adventure, use examples({op:"fork",example:"nes/3d",name:"Fox Hollow",path:"/absolute/new-game"}). Replace nes with any Ridge platform below. Run build with the returned testGameplay. Read controls and goal before editing the native source. The game uses a technique inspired by Benj Edwards’ BX3D (https://www.bxfoundry.com/bx3d/).
 
-For a static GLB, use sceneMode "walk" with path on nes, snes, gbc, c64 or atari7800. Use "turntable" for a rotating teapot on the Ridge platforms except atari2600. Only NES turntables accept a custom model.
+Use encodeArt with stage "scene3d", intent "homebrew", a platform and a new absolute outputDir. Choose sceneMode "ridge" to generate an editable landscape for nes, snes, genesis, gb, gbc, gba, sms, gg, c64, pce, atari2600, atari5200, atari7800, lynx, msx, gametank, amiga or mac. Omit path and views. Call loadMedia with the returned arguments and read controls. See https://romdev.org/features.html#scene3d and https://github.com/monteslu/retro-3d-ridge for the technique and source.
+
+For a static GLB, use sceneMode "walk" with path on nes, snes, gbc, c64 or atari7800. Use "turntable" for a rotating teapot on nes, snes, genesis, gbc, c64, pce or atari7800. Choose "flight" on nes or atari2600 to fly a river course. Only NES turntables accept a custom model.

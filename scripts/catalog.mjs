@@ -25,7 +25,8 @@ for(const {id:platform,tier} of config.systems){
   const info=await call('platform',{op:'list',platform,slim:true});
   const {cpuFamily,ops,memoryRegions,audioChips,renderingKind}=await call('platform',{op:'capabilities',platform});
   const games=examples.filter(e=>e.kind==='game'&&e.example.startsWith(platform+'/')).map(({example,genre,description})=>({example,genre,description}));
-  assert.equal(new Set(games.map(g=>g.genre)).size,5,platform);
+  const genres=new Set(games.map(g=>g.genre));
+  for(const id of ["shmup","sports","racing","platformer","puzzle"]) assert.ok(genres.has(id),platform+"/"+id);
   const guides={};
   for(const name of ['MENTAL_MODEL','TROUBLESHOOTING']){
     const file=['packages/romdevtools/src/platforms/'+platform,'plugins/'+platform,'plugins/dos/src/platforms/'+platform,'packages/romdevtools/scripts/psp'].map(dir=>dir+'/'+name+'.md').find(path=>existsSync(join(root,path)));

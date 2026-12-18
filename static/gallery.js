@@ -22,6 +22,19 @@ for (const link of choices) link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   selectGame(link);
+  if (link.dataset.id.endsWith('/3d') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const video = document.querySelector('#display video');
+    if (video) video.play().catch(() => {}); // Controls remain available if playback is blocked.
+  }
   if (document.querySelector('#display').getBoundingClientRect().top < 0)
     document.querySelector('.cabinet').scrollIntoView({block:'center'});
 });
+
+// Deep links select the matching controller replay and copyable agent prompt.
+function showAdventure() {
+  if (location.hash !== '#fox-hollow') return;
+  const game = document.querySelector('.game-shelf a[data-id$="/3d"]');
+  if (game) selectGame(game);
+}
+showAdventure();
+window.addEventListener('hashchange', showAdventure);

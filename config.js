@@ -44,7 +44,7 @@ module.exports = {
   discord: 'https://discord.gg/y7fBeNWBrX',
   mcp: 'http://127.0.0.1:7331/mcp',
   // the published npm version this site describes, and its tool count
-  version: '0.172.0',
+  version: '0.174.0',
   tools: 38,
   systems,
   platformCount: systems.filter(s => s.tier !== 'native').length,

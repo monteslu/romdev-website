@@ -4,12 +4,12 @@ const id=pageConfig.system, s=config.systems.find(x=>x.id===id), c=config.catalo
 const [screen,sound,pad,tip]=config.hardware[id];
 const repo=config.github+'/blob/v'+config.version+'/';
 const has=op=>c?.ops.includes(op);
-const genres={platformer:'Platformer',shmup:'Shooter',racing:'Racing',puzzle:'Puzzle',sports:'Sports'};
+const genres={platformer:'Platformer',shmup:'Shooter',racing:'Racing',puzzle:'Puzzle',sports:'Sports','3d':'3D adventure'};
 const titles=desc=>{
   const name=desc.split(/ - | • |, |\. /)[0];
   return name.toUpperCase()===name ? name.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()).replace(/\bGt\b/,'GT') : name;
 };
-const edits={platformer:'change the jump height',shmup:'add a new enemy wave',racing:'change the course',sports:'tune the opponent',puzzle:'change the scoring rules',default:'add a bonus pickup'};
+const edits={platformer:'change the jump height',shmup:'add a new enemy wave',racing:'change the course',sports:'tune the opponent',puzzle:'change the scoring rules','3d':'change the guardian encounter and show a full turn of the camera',default:'add a bonus pickup'};
 const games=Object.keys(genres).map(key=>c?.games.find(g=>g.genre===key)).filter(Boolean).map(g=>({key:g.genre,title:titles(g.description),example:g.example,src:'/img/'+g.example+'.png',clip:config.video(g.example)}));
 if(id==='amiga')games.unshift({key:'default',title:'Star Ferry',example:'amiga/default',src:config.shot(id)});
 if(id==='saturn')games.unshift({key:'default',title:'Neon Pass',example:'saturn/default',src:config.shot(id),clip:'/video/neon-pass.mp4'});
@@ -27,7 +27,7 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
 <section class="band machine">
   <div class="wrap">
     <div class="trail"><a href="/systems.html#<%= id %>">&larr; All systems</a> <span><%= c ? s.year : 'Runtime' %> &nbsp; / &nbsp; <%= id %></span></div>
-    <div class="machine-top">
+    <div class="machine-top"<% if(games.some(g=>g.key==='3d')){ %> id="fox-hollow"<% } %>>
       <div class="intro">
         <h1><%= s.name %></h1>
         <p class="sub"><%= s.note %></p>
@@ -54,6 +54,9 @@ const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);
       </figure>
     </div>
     <% if(c){ %>
+      <% if(games.some(g=>g.key==='3d')){ %>
+      <p><strong>3D on <%= s.name %></strong> · Choose Fox Hollow to turn the camera and hunt for treasure. The game uses a landscape technique inspired by <a href="https://www.bxfoundry.com/bx3d/">Benj Edwards’ BX3D</a>. <a class="more" href="/features.html#scene3d">How the views work</a></p>
+      <% } %>
       <div class="library-head"><h2>Starter games</h2><span>Choose a game to preview it and update the prompt.</span></div>
       <div class="game-shelf" style="--count:<%= games.length %>">
         <% games.forEach((g,i)=>{ %>
