@@ -470,5 +470,3 @@ body:has(#player[open]) { overflow:hidden; }
 }
 
 #performance .show + .show { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
-.camera-clips video { display: block; width: 100%; aspect-ratio: 8 / 7; object-fit: contain; background: #090710; border-radius: 8px; image-rendering: pixelated; }
-@media (max-width: 540px) { .camera-clips { grid-template-columns: 1fr; } }

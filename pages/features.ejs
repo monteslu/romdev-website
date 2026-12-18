@@ -248,30 +248,25 @@
 </section>
 
 <section class="band show-band" id="performance">
-  <div class="wrap show flip">
+  <div class="wrap show">
     <div class="show-text">
       <p class="eyebrow">Retro game development</p>
       <h2>Keep the action smooth</h2>
-      <p>Both versions of Fox Hollow take about four seconds to turn the camera all the way around. Why does the Master System turn look smoother?</p>
-      <p>On the NES, the camera advances every fourth frame, about 15 times a second. The Master System prepares the next view offscreen and switches every other frame. You get 30 smaller steps per second, even though both systems refresh at about 60 Hz.</p>
-      <p><strong>Test your own game.</strong> Aiming for 30 FPS? Look for a new position every two frames on a 60 Hz system. Have your agent replay a crowded scene, track a moving sprite and flag longer gaps. After a code change, replay the same inputs to see if the hitch is gone and the jumps still land.</p>
-      <button class="btn" data-copy="<%= config.agentSetup %> Use romdev to check my retro game for slowdown. Replay a busy scene with continuous movement. Track an in-game update counter or sprite position over 240 frames. Identify the normal update interval and show the longest unexpected gaps. Check for intentional pauses. Try one optimization, replay the same inputs from the same starting state and compare timing, gameplay and screenshots. Keep host emulator timing separate.">Copy performance test prompt</button>
+      <p>Set a target of 30 or 60 FPS. With romdev, your agent can replay the same controller inputs, step through individual frames and track sprite positions or game counters to spot slowdowns.</p>
+      <p>After an optimization, run the same test again. Compare how often the game updates, check for missed frames and use screenshots and game state to verify that the gameplay still works.</p>
     </div>
-    <div class="show-pic outcomes camera-clips">
-      <% for (const [id, name, rate] of [['nes','NES',15],['sms','Master System',30]]) { %>
-        <figure>
-          <video controls muted playsinline loop preload="none" poster="/img/<%= id %>/3d.png" src="/video/<%= id %>/3d.mp4" aria-label="Fox Hollow camera turn on <%= name %>"></video>
-          <figcaption><a href="/systems/<%= id %>/#fox-hollow">Play on <%= name %></a><br>~<%= rate %> camera updates/sec</figcaption>
-        </figure>
-      <% } %>
+    <div class="show-text">
+      <p class="eyebrow">Performance testing</p>
+      <p>Use <code>input</code> for repeatable playthroughs, <code>memory</code> to follow game state and <code>frame</code> to compare what appears on screen.</p>
+      <p class="muted">For ROMs, frame timing measures the computer running the emulator. Track the game&rsquo;s own updates to judge how smoothly it plays.</p>
+      <button class="btn" data-copy="<%= config.agentSetup %> Use romdev to check my retro game for slowdown. Replay a busy scene with continuous movement. Track an in-game update counter or sprite position over 240 frames. Identify the normal update interval and show the longest unexpected gaps. Check for intentional pauses. Try one optimization, replay the same inputs from the same starting state and compare timing, gameplay and screenshots. Keep host emulator timing separate.">Copy performance test prompt</button>
     </div>
   </div>
   <div class="wrap show">
     <div class="show-text">
       <p class="eyebrow">WebAssembly and WebGPU</p>
       <h3>Where does the frame time go?</h3>
-      <p>For WebGPU games, romdev can measure CPU and GPU time separately. In Bike Mesa, 95% of 240 frames finished within 8.02 ms on a Radeon 890M. That fits the 8.33 ms budget for 120 FPS.</p>
-      <p class="muted">For ROMs, these timings measure the computer running the emulator. Use the game&rsquo;s own updates to judge how smoothly it plays.</p>
+      <p>Measure how much time each frame spends on the CPU and GPU with <code>frame({op:"timing"})</code>. Compare two variants in one run and check whether slower frames still fit your FPS target. GPU timing is available on supported renderers.</p>
     </div>
     <div class="show-pic">
       <div class="bars">
@@ -283,7 +278,7 @@
         </div>
         <% }) %>
         <div class="bar-axis"><span>0</span><span>8.33 ms = 120 FPS</span></div>
-        <p class="bar-key"><i class="k50"></i> median &nbsp; <i class="k95"></i> 95th percentile &nbsp;&middot;&nbsp; 240 frames, 1080p, WebGPU, Radeon 890M</p>
+        <p class="bar-key"><i class="k50"></i> median &nbsp; <i class="k95"></i> 95th percentile &nbsp;&middot;&nbsp; Bike Mesa, 240 frames, 1080p, WebGPU, Radeon 890M</p>
       </div>
     </div>
   </div>
