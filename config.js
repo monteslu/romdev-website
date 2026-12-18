@@ -39,6 +39,7 @@ module.exports = {
   tagline: 'Your coding agent makes real retro games.',
   description: 'Build and play games on 28 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2.',
   install: 'npx romdevtools',
+  agentSetup: 'If romdev is unavailable, follow the setup instructions at https://romdev.org/llms.txt first.',
   npm: 'https://www.npmjs.com/package/romdevtools',
   github: 'https://github.com/monteslu/romdev',
   discord: 'https://discord.gg/y7fBeNWBrX',

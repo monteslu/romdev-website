@@ -3,6 +3,12 @@ const fs = require('node:fs');
 const config = require('../config');
 const origin = 'https://romdev.org';
 const html = url => fs.readFileSync('dist'+url+(url.endsWith('/')?'index.html':''),'utf8');
+const setup = config.agentSetup;
+assert.ok(setup.includes(origin+'/llms.txt'));
+assert.ok(html('/').includes(setup));
+const featurePrompts = [...html('/features.html').matchAll(/data-copy="([^"]*romdevtools [^"]*)"/g)];
+assert.equal(featurePrompts.length, 2);
+for (const [,prompt] of featurePrompts) assert.ok(prompt.startsWith(setup));
 const directory = html('/systems.html');
 const routes = ['/', '/systems.html', '/features.html'];
 assert.ok(html("/features.html").includes(config.exampleCount+" examples"));
@@ -20,10 +26,13 @@ for (const {id,tier} of config.systems) {
   assert.ok(directory.includes('href="'+route+'"'),route);
   const page = html(route);
   assert.ok(page.includes('rel="canonical" href="'+origin+route+'"'),route);
+  const prompt = page.match(/<p id="prompt">([^<]+)<\/p>/)?.[1];
+  assert.ok(prompt?.startsWith(setup), route);
+  assert.ok(page.includes('data-copy="'+prompt+'"'), route);
   if(tier==='native')continue;
   for(const game of config.catalog[id].games){
     assert.ok(page.includes('data-id="'+game.example+'"'),game.example);
-    assert.ok(page.includes('fork '+game.example+' into'),game.example);
+    assert.ok(page.includes('data-prompt="'+setup+' Use romdev to fork '+game.example+' into'),game.example);
   }
 }
 const fox = Object.values(config.catalog).flatMap(c=>c.games.filter(g=>g.genre==="3d"));
