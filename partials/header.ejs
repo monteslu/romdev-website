@@ -21,7 +21,8 @@
   <meta name="twitter:image:alt" content="romdev: build, play and debug games on <%= config.platformCount %> retro platforms. Six screenshots from example games.">
   <link rel="canonical" href="https://romdev.org<%= pageConfig.canonical || (pageConfig.nav === 'home' ? '/' : '/' + pageConfig.nav + '.html') %>">
   <meta name="theme-color" content="#241c40">
-  <link rel="alternate" type="text/plain" href="/llms.txt" title="Setup steps for coding agents">
+<% if (pageConfig.nav === 'home') { %>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"romdev","alternateName":["romdevtools","romdev MCP server"],"url":"https://romdev.org/","description":"<%= pageConfig.description %>","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/monteslu/romdev","https://www.npmjs.com/package/romdevtools"]}</script>
+<% } %>  <link rel="alternate" type="text/plain" href="/llms.txt" title="Setup steps for coding agents">
   <link rel="preload" href="/fonts/chakra-petch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
