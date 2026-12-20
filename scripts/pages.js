@@ -13,8 +13,8 @@ for (const s of config.systems) {
     for(const g of info.games) assert.ok(fs.existsSync('static/img/'+g.example+'.png'),g.example);
   }
   const route='/systems/'+s.id+'/';
-  const meta={nav:'systems',system:s.id,canonical:route,title:s.name+' game development',
-    description:runtime ? s.note : 'Make '+s.name+' games with romdev. Browse playable starters, screenshots, '+s.kit+', debugging tools and hardware guides.'};
+  const meta={nav:'systems',system:s.id,canonical:route,title:s.name+' homebrew game development',
+    description:runtime ? s.note : 'Make '+s.name+' homebrew games with your coding agent and romdev. Playable starters, screenshots, '+s.kit+', debugging tools and hardware guides.'};
   fs.mkdirSync('pages'+route,{recursive:true});
   fs.writeFileSync('pages'+route+'index.ejs','<%# '+JSON.stringify(meta)+' %>\n<%- include(partials + "system.ejs") %>\n');
   urls.push(route);
