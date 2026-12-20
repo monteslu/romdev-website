@@ -1,6 +1,6 @@
 # romdev
 
-> romdev 0.174.0 gives coding agents 28 game platforms including Atari 5200, PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
+> romdev 0.174.1 gives coding agents 28 game platforms including Atari 5200, PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
 
 ## Setup (for a coding agent)
 

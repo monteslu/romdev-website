@@ -54,6 +54,14 @@ for(const [platform,system] of Object.entries(config.catalog)){
     const path=config.rom(id);
     assert.ok(page.includes('data-rom="'+path+'"'),id);
     assert.ok(fs.statSync('dist'+path).size>0,id);
+    if (id === 'atari2600/3d') {
+      const rom = fs.readFileSync('dist'+path);
+      assert.equal(rom.length, 128 * 1024, 'Fox Hollow 3F size');
+      const reset = rom.readUInt16LE(rom.length - 4);
+      assert.ok(reset !== 0xffff && (reset & 0x1fff) >= 0x1800, '3F fixed bank must be last');
+      assert.ok(rom.subarray(-2048).includes(Buffer.from([0x85, 0x3f])), '3F bank switch');
+      assert.ok(rom.toString('latin1').split('CDF').length <= 3, 'conflicting CDF signature');
+    }
     exposed.add(path.slice(6));
   }
 }

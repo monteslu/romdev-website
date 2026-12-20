@@ -27,8 +27,8 @@
   },
   "stella2014": {
     "pkg": "romdev-platform-atari2600",
-    "version": "0.10.3",
-    "integrity": "sha512-rOck4PGVczAgFi/1IHuIELQclUxRoLPNgsuBZbl39rJkuvOoIv3Q/SGwL9cZ4r94Vp4KP3eowRoTexMRMoeYwQ==",
+    "version": "0.10.4",
+    "integrity": "sha512-UpJQ9oCaVga5HOPU7F43kJphqSVuyo/Vzb0gLmyagSRXoCp4gDk5XH3AJHyNBiJT81Q3YE5n7f1sThnJFXqjSQ==",
     "license": "GPL-2.0-or-later",
     "platforms": [
       "atari2600"
