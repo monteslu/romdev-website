@@ -14,12 +14,15 @@ assert.ok(features.includes('Copy performance test prompt'));
 for (const [,prompt] of featurePrompts) assert.ok(prompt.startsWith(setup));
 const directory = html('/systems.html');
 assert.ok(fs.existsSync('dist/src/prism.c'));
-for(const example of ['ps1/shmup','n64/platformer','ps2/prism']){
+for(const example of ['ps1/shmup','n64/platformer','ps2/prism','snes/racing']){
   const page=html('/systems/'+example.split('/')[0]+'/');
   assert.ok(directory.includes('src="/img/'+example+'.png"'),example);
   assert.ok(page.includes('id="game-id">'+example+'</code>'),example);
   assert.ok(page.includes('poster="/img/'+example+'.png" src="/video/'+example+'.mp4"'),example);
   assert.ok(page.includes('id="download" href="'+config.rom(example)+'"'),example);
+}
+for(const key of ["platformer","shmup","racing","sports","puzzle","3d","catch_game"]){
+  assert.ok(html("/systems/snes/").includes('data-clip="/video/snes/'+key+'.mp4"'),key);
 }
 const routes = ['/', '/systems.html', '/features.html','/player-credits.html'];
 assert.ok(html("/features.html").includes(config.gameCount+" games"));

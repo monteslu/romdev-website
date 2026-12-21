@@ -11,7 +11,7 @@ const systems = [
   { id: 'gg', name: 'Game Gear', year: 1990, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: 'Medium', tier: 'handheld', note: 'The Master System VDP with a smaller window and 12-bit colour.' },
   { id: 'msx', name: 'MSX / MSX2', year: 1983, kit: 'C / Z80 asm (SDCC)', build: 'Easy', hack: '-', tier: 'computer', note: 'Z80 with the TMS9918/V9938 VDPs. Runs on the open C-BIOS.' },
   { id: 'genesis', name: 'Genesis / Mega Drive', year: 1988, kit: 'C (SGDK) / 68000 asm', build: 'Medium', hack: 'Easy', tier: 'classic', note: 'Flat 68000 addressing and no bank switching make it the easiest to hack.' },
-  { id: 'snes', name: 'Super Nintendo', year: 1990, kit: 'C (PVSnesLib) / 65816 asm (asar)', build: 'Medium', hack: 'Medium', tier: 'classic', note: 'The mental model lists the PVSnesLib traps that render nothing.' },
+  { id: 'snes', example: 'snes/racing', name: 'Super Nintendo', year: 1990, kit: 'C (PVSnesLib) / 65816 asm (asar)', build: 'Medium', hack: 'Medium', tier: 'classic', note: 'The mental model lists the PVSnesLib traps that render nothing.' },
   { id: 'pce', name: 'PC Engine', year: 1987, kit: 'C / HuC6280 asm (cc65)', build: 'Medium', hack: '-', tier: 'classic', note: 'romdev ships a direct-register helper library; HuCards need no BIOS.' },
   { id: 'gba', name: 'Game Boy Advance', year: 2001, kit: 'C (libtonc, libgba)', build: 'Medium', hack: '-', tier: 'handheld', note: '32-bit ARM with a large hardware surface, and the most readable decompiler output.' },
   { id: 'lynx', name: 'Atari Lynx', year: 1989, kit: 'C / 6502 asm (cc65)', build: 'Medium', hack: '-', tier: 'handheld', note: 'The Suzy/Mikey sprite engine, with few references.' },
@@ -36,7 +36,7 @@ const systems = [
 ];
 
 const featured = Object.fromEntries(systems
-  .filter(s => ['ps1', 'n64', 'ps2'].includes(s.id))
+  .filter(s => ['ps1', 'n64', 'ps2', 'snes'].includes(s.id))
   .map(s => [s.id, s.example]));
 
 module.exports = {

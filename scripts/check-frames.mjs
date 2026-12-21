@@ -77,7 +77,9 @@ for (const g of games) {
       }),
     g,
   );
-  const [width, height, colors, changes] = res.split(' ').map(Number);
+  const [width, height, colors, changes, peak] = res.split(' ').map(Number);
+  // Reject silent or overloaded mixes in the bundled SNES games.
+  if (g.platform === "snes" && !(peak > 500 && peak < 31000)) process.exitCode = 1;
   if (!(width > 0 && height > 0 && colors > 1 && changes > 1)) process.exitCode = 1;
   console.log(g.rom, res.replaceAll('\n', ' '));
 }
