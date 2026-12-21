@@ -35,12 +35,16 @@ if (update) {
   }
   await writeFile(pin, JSON.stringify(manifest, null, 2) + '\n');
 }
-async function stage([core, { pkg, version, integrity }]) {
+async function stage([core, { pkg, version, integrity, releaseTag }]) {
   const archive = pkg + '-' + version + '.tgz',
     cache = join('node_modules/.cache/romdev', archive);
   await mkdir('node_modules/.cache/romdev', { recursive: true });
   const bytes = await readFile(cache).catch(async () => {
-    const res = await fetch('https://registry.npmjs.org/' + pkg + '/-/' + archive);
+    // A new plugin can be staged from the release archive while npm propagates.
+    const url = releaseTag
+      ? 'https://github.com/monteslu/romdev/releases/download/' + releaseTag + '/' + archive
+      : 'https://registry.npmjs.org/' + pkg + '/-/' + archive;
+    const res = await fetch(url);
     if (!res.ok) throw Error(archive + ' ' + res.status);
     return Buffer.from(await res.arrayBuffer());
   });
@@ -60,7 +64,7 @@ async function stage([core, { pkg, version, integrity }]) {
     if (core === 'vice_x64') paths.push('package/roms');
     const notices = execFileSync('tar', ['-tzf', cache], { encoding: 'utf8' })
       .split('\n')
-      .filter((p) => /^package\/(?:licen[cs]e|notice|copying)[^/]*\/?$/i.test(p));
+      .filter((p) => /^package\/(?:licen[cs]e|notice|copying|ATARI800-COPYING|EMSCRIPTEN-LICENSE)[^/]*\/?$/i.test(p));
     execFileSync('tar', [
       '-xzf',
       cache,

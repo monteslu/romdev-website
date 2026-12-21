@@ -21,7 +21,7 @@ try {
   page.on('console', (msg) => {
     if (msg.type() === 'error') console.log('err', msg.text().slice(0, 165));
   });
-  for (const p of ['nes', 'gb', 'dos', 'mac', 'nds', 'sms', 'atari5200']) {
+  for (const p of ['nes', 'gb', 'dos', 'mac', 'nds', 'sms', 'atari5200', 'atari800']) {
     await page.setViewportSize({ width: p === 'nes' ? 1200 : 390, height: 845 });
     await page.goto(
       'http://localhost/systems/' + p + '/' + (p === 'nes' || p === 'atari5200' ? '#fox-hollow' : ''),

@@ -233,5 +233,15 @@
     "platforms": [
       "atari5200"
     ]
+  },
+  "atari800": {
+    "pkg": "romdev-plugin-atari800",
+    "releaseTag": "v0.176.0",
+    "version": "0.1.0",
+    "integrity": "sha512-zDtybUNk2bWeomvWMhEHvuKPYjUpmRk9k8Mc0o9wRu3XhxhIZ5qxb4usue+oULL2Ppka+jqYG7UKgu/xeToiRA==",
+    "license": "GPL-2.0-only",
+    "platforms": [
+      "atari800"
+    ]
   }
 }

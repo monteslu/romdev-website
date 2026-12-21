@@ -1,6 +1,6 @@
 # romdev
 
-> romdev 0.174.1 gives coding agents 28 game platforms including Atari 5200, PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
+> romdev 0.176.0 gives coding agents 29 game platforms including Atari 8-bit computers, Atari 5200, PICO-8, Sega Saturn, Amiga 500 and Macintosh II. Two additional runtimes run WebAssembly carts (wasmcart) and JavaScript games (jsgame) directly. They share the input, screenshot and debugging tools with the emulators.
 
 ## Setup (for a coding agent)
 
@@ -28,6 +28,7 @@ Easiest platforms for a first game: Game Boy, Game Boy Color, Master System, Gam
 19 platforms come with the base installation. romdev fetches pinned npm packages for eight others as needed. Before going offline, use `platform({op:"resolve",platform:"dos"})` for each desired plugin. Check `platform({op:"capabilities",platform})` for debugging limits.
 
 - Dreamcast (dreamcast) — starters, guides and debugging tools are included. The first build fetches SuperH GCC. Running or resolving also fetches Flycast. GPU required.
+- Atari 8-bit computers (atari800) — fork atari800/platformer, atari800/shmup, atari800/sports, atari800/puzzle or atari800/racing. Build a .car and allow 240 frames for startup. Use the D-pad and B to fire. The default is an NTSC 800XL. The computer plugin also boots .xex programs and bootable .atr disks.
 - Atari 5200 (atari5200) — requires romdevtools 0.172.0 or newer. Fork atari5200/platformer, atari5200/shmup, atari5200/puzzle, atari5200/sports or atari5200/racing. Assemble with ca65 and load the .a52 with romdev. The plugin includes internal Altirra firmware. See https://romdev.org/systems/atari5200/.
 - Macintosh II (mac) — use romdevtools 0.171.1 or newer for mac/platformer, mac/shmup, mac/puzzle, mac/sports and mac/racing. Check the running version before forking. If the available package is older, see https://github.com/monteslu/romdev/tree/v0.171.1/plugins/mac. Use mac/default for the monochrome shooter Night Signal. Build freestanding C or 68k assembly and pass platform "mac" when loading the resulting MacBinary .bin. The preview runs romdev homebrew without booting Mac OS. See https://romdev.org/systems/mac/.
 - Amiga 500 (amiga, romdevtools 0.170.0 or later) — amiga/default (Star Ferry), amiga/platformer (Cloud Courier), amiga/shmup (Umbra Patrol), amiga/puzzle (Lantern Key), amiga/sports (Breakwater), amiga/racing (Copper Pass). Build a bootable ADF in C or 68000 assembly. Use build(game.testGameplay) for 850 PAL boot frames and joystick input. Fire is b. Inspect 68000 registers with cpu({op:"read"}) and chip RAM via system_ram. https://romdev.org/systems/amiga/

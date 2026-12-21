@@ -1,6 +1,6 @@
 {
-  "version": "0.174.1",
-  "exampleCount": 240,
+  "version": "0.176.0",
+  "exampleCount": 245,
   "systems": {
     "gb": {
       "core": "gambatte",
@@ -1036,6 +1036,58 @@
           "example": "nes/3d",
           "genre": "3d",
           "description": "Fox Hollow - rotate a 3D landscape, find treasure and jump on guardians across three rounds."
+        }
+      ]
+    },
+    "atari800": {
+      "core": "atari800",
+      "languages": [
+        "asm"
+      ],
+      "toolchains": [
+        "atari800-ca65"
+      ],
+      "cpuFamily": "6502",
+      "renderingKind": "framebuffer",
+      "audioChips": [
+        "POKEY"
+      ],
+      "ops": [
+        "build",
+        "run",
+        "screenshot",
+        "cpuState"
+      ],
+      "regions": [],
+      "guides": {
+        "MENTAL_MODEL": "plugins/atari800/MENTAL_MODEL.md",
+        "TROUBLESHOOTING": "plugins/atari800/TROUBLESHOOTING.md"
+      },
+      "games": [
+        {
+          "example": "atari800/platformer",
+          "genre": "platformer",
+          "description": "Sunspire • leap between the bluffs to reach the hilltop pennant."
+        },
+        {
+          "example": "atari800/puzzle",
+          "genre": "puzzle",
+          "description": "Firefly Code • light all nine lamps within six moves."
+        },
+        {
+          "example": "atari800/racing",
+          "genre": "racing",
+          "description": "Dusk Sprint • steer through eight archways before three misses."
+        },
+        {
+          "example": "atari800/shmup",
+          "genre": "shmup",
+          "description": "Mist Wing • shoot eight invaders before three escape."
+        },
+        {
+          "example": "atari800/sports",
+          "genre": "sports",
+          "description": "Moon Volley • score three points in a seaside rally."
         }
       ]
     },
