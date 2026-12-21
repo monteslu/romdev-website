@@ -20,8 +20,13 @@ for(const [example,title] of Object.entries(config.bonus)){
   else games.push(entry);
 }
 if(id==='mac')edits.default='make the comets accelerate after each hit';
+const featuredIndex=games.findIndex(g=>g.example && g.example===config.featured[id]);
+if(featuredIndex>0) games.unshift(...games.splice(featuredIndex,1));
 const first=games[0];
-const prompt=g=>config.agentSetup+' '+(c?'Use romdev to fork '+g.example+' into a new project. Build and play it, then '+edits[g.key]+'. Test the controls and show me a gameplay screenshot.':'Load my '+s.name+' game in romdev. Test the controls, capture a gameplay frame and report frame timing.');
+// The gallery previews the updated ship ahead of the next PS2 plugin release.
+const prismSource='https://romdev.org/src/prism.c';
+const preview=g=>g.example==='ps2/prism'?'Replace main.c with the gallery version from '+prismSource+'. ':'';
+const prompt=g=>config.agentSetup+' '+(c?'Use romdev to fork '+g.example+' into a new project. '+preview(g)+'Build and play it, then '+(g.example==='ps2/prism'?'change the gate spacing':edits[g.key])+'. Test the controls and show me a gameplay screenshot.':'Load my '+s.name+' game in romdev. Test the controls, capture a gameplay frame and report frame timing.');
 const views=['inspectSprites','inspectPalette','inspectBackground'].filter(has).map(k=>({inspectSprites:'sprites',inspectPalette:'palette',inspectBackground:'background layers'})[k]);
 const classic=['gb','gbc','nes','snes','sms','gg','genesis','gba','c64','lynx','atari2600','atari7800','pce','msx','gametank'].includes(id);
 const recomp=['nes','snes','gb','gbc','gba','sms','gg','genesis'].includes(id);

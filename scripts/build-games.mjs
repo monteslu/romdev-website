@@ -45,6 +45,8 @@ if (!process.argv[2]) {
             .slice(0, 20) || 'Game',
         path: join(dir, 'game'),
       });
+      // Match the gallery preview until the next PS2 plugin release.
+      if (id === 'ps2/prism') await copyFile('static/src/prism.c', fork.sourceFile);
       const build = await call('build', { output: 'project', platform, path: fork.path });
       if (!build.ok) throw Error(build.logTail || JSON.stringify(build).slice(-750));
       const file = id + extname(build.outputPath);

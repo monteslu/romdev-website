@@ -21,8 +21,8 @@ const systems = [
   { id: 'atari5200', name: 'Atari 5200', year: 1982, kit: '6502 assembly (ca65)', tier: 'classic', example: 'atari5200/platformer', note: 'Jump across the bluffs in Sunspire or weave through the gates in Dusk Sprint. The five games require romdevtools 0.172.0 or newer.' },
   { id: 'atari7800', name: 'Atari 7800', year: 1986, kit: 'C / 6502 asm (cc65)', build: 'Hard', hack: 'Hard', tier: 'classic', note: 'MARIA display-list graphics with sparse documentation.' },
   { id: 'atari2600', name: 'Atari 2600', year: 1977, kit: '6502 asm (dasm)', build: 'Hardest', hack: 'Hard', tier: 'classic', note: 'No framebuffer, 128 bytes of RAM, every scanline cycle-counted.' },
-  { id: 'n64', name: 'Nintendo 64', year: 1996, kit: 'C (mips gcc, romdev’s n64.c)', build: 'Hard', hack: '-', tier: '3d', note: 'Real F3DEX2 display lists with a Z-buffer, textures and fog, drawn on your GPU through parallel-n64’s glide64.' },
-  { id: 'ps1', name: 'PlayStation', year: 1994, kit: 'C (mips gcc, romdev’s psx.c)', build: 'Hard', hack: '-', tier: '3d', note: 'GTE-transformed Gouraud and textured polygons with fog, drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.' },
+  { id: 'n64', example: 'n64/platformer', name: 'Nintendo 64', year: 1996, kit: 'C (mips gcc, romdev’s n64.c)', build: 'Hard', hack: '-', tier: '3d', note: 'Real F3DEX2 display lists with a Z-buffer, textures and fog, drawn on your GPU through parallel-n64’s glide64.' },
+  { id: 'ps1', example: 'ps1/shmup', name: 'PlayStation', year: 1994, kit: 'C (mips gcc, romdev’s psx.c)', build: 'Hard', hack: '-', tier: '3d', note: 'GTE-transformed Gouraud and textured polygons with fog, drawn on your GPU through Beetle PSX HW. Boots OpenBIOS, no Sony firmware.' },
   { id: 'saturn', name: 'Sega Saturn', year: 1994, kit: 'SH-2 C (Yabause)', tier: '3d', example: 'saturn/default', note: 'Switch lanes to collect twelve gems in Neon Pass. Build a single-track ISO and play with software rendering and an emulated BIOS (HLE). Physical console boot is unverified.', watch: ['Neon Pass', '/#neon-pass'] },
   { id: 'dreamcast', name: 'Dreamcast', year: 1998, kit: 'C (sh gcc)', build: 'Hard', hack: '-', tier: '3d', note: 'Make a bare-metal C game with GPU graphics and AICA sound. romdev fetches the compiler and Flycast on demand.', credit: ['Gravity Wave', 'https://github.com/richstokes/dreamcast-homebrew', 'Rich Stokes, MIT'] },
   { id: 'dos', name: 'DOS', year: 1981, kit: 'C / x86 asm (Smaller C, NASM)', tier: 'computer', experimental: true, example: 'dos/platformer', note: 'Jump between docks in Star Ferry. Change the pickups and goal in game.h, then test the keyboard controls in DOSBox.' },
@@ -35,7 +35,12 @@ const systems = [
   { id: 'jsgame', name: 'jsgame', year: 2024, kit: 'JavaScript (canvas, WebGL2)', build: 'Easy', hack: '-', tier: 'native', note: 'JavaScript games run like carts, with V8 introspection.', credit: ['adventure-ai', 'https://github.com/monteslu/jsgames', 'from jsgames'] },
 ];
 
+const featured = Object.fromEntries(systems
+  .filter(s => ['ps1', 'n64', 'ps2'].includes(s.id))
+  .map(s => [s.id, s.example]));
+
 module.exports = {
+  featured,
   title: 'romdev',
   tagline: 'Your coding agent makes real retro games.',
   description: 'Build and play games on 29 platforms with your coding agent. Turn an idea into a playable Game Boy platformer, a DOS arcade game or a 3D racer for PlayStation 2.',
@@ -52,7 +57,7 @@ module.exports = {
   platformCount: systems.filter(s => s.tier !== 'native').length,
   // frames from romdev's own example games, captured through romdev (static/img/games)
   // the two 3D frames are WebP (a sixth of the PNG's size); the pixel-art frames stay lossless PNG
-  shot: (id) => ['atari2600', 'nds', 'pico8'].includes(id) ? `/img/${id}/platformer.png` : `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
+  shot: (id) => featured[id] ? `/img/${featured[id]}.png` : ['atari2600', 'nds', 'pico8'].includes(id) ? `/img/${id}/platformer.png` : `/img/games/${id}.${['dreamcast', 'wasmcart'].includes(id) ? 'webp' : 'png'}`,
   hasShot: (id) => ['mac', 'amiga', 'saturn', 'nds', 'dos', 'psp', 'ps2', 'gb', 'gbc', 'c64', 'sms', 'gg', 'msx', 'genesis', 'snes', 'pce', 'gba', 'lynx', 'nes', 'atari5200', 'atari800', 'atari7800', 'atari2600', 'ps1', 'sync32', 'pico8', 'dreamcast', 'wasmcart', 'jsgame', 'gametank', 'n64'].includes(id),
 };
 
